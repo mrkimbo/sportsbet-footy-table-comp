@@ -1,0 +1,14 @@
+<?php
+  $cache_expire = 60*60*24*365;
+  header("Pragma: public");
+  header("Cache-Control: maxage=".$cache_expire);
+  header('Expires: '.gmdate('D, d M Y H:i:s', time()+$cache_expire).' GMT');
+?><!DOCTYPE html>
+<html>
+<head lang="en">
+  <meta charset="UTF-8">
+  <title>FB Channel file</title>
+  <script src="//connect.facebook.net/en_US/all.js"></script>
+</head>
+<body></body>
+</html>
