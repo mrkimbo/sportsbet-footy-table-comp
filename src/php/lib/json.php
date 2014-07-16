@@ -1,4 +1,12 @@
 <?
+/**
+ Error Codes:
+  0 - OK
+  1 - Auth Error
+  2 - SQL Error
+  3 - Security Error
+  4 - Parameter Error / Missing Info
+*/
 // ---------------------------- JSON HELPERS -------------------------------- //
 
 // global output object:
@@ -37,7 +45,7 @@ function hasErrors() {
   return isset($output['error']);
 }
 
-function addToOutput($prop, $val) {
+function addToOutput($prop, $val='') {
   global $output;
   $output[$prop] = $val;
 }

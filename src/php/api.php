@@ -1,21 +1,29 @@
 <?
-//require "lib/facebook.php";
 require "lib/params.php";
 require "lib/validation.php";
 require "lib/db.php";
 require "lib/json.php";
+require "lib/facebook.php";
 
+session_start();
 
 // -- MAIN --
 $success = false;
 $method = $_GET;
 $vars = array();
-$debug = false;
+$debug = true;
 
+// Grab current user's FacebookID from session:
+$fb_id = getFBUserId();
+
+if(is_null($fb_id)) {
+  error(1, 'failed to authorise', true);
+}
+
+// Grab Command from request and execute:
 switch(getCommand()) {
   case 'insert':
     $vars = array(
-      "fb_id" => FILTER_SANITIZE_NUMBER_INT,
       "first_name" => FILTER_SANITIZE_SPECIAL_CHARS,
       "last_name" =>  FILTER_SANITIZE_SPECIAL_CHARS,
       "phone" => FILTER_SANITIZE_SPECIAL_CHARS,
@@ -24,7 +32,13 @@ switch(getCommand()) {
       "entry" => FILTER_SANITIZE_SPECIAL_CHARS
     );
     $params = getParams($vars);
-    $success = insertEntry($params);
+
+    // check entry doesn't already exist for user:
+    if(retrieveEntry($fb_id)){
+      $success = updateEntry($fb_id, $params);
+    } else {
+      $success = insertEntry($fb_id, $params);
+    }
     break;
 
   case 'update':
@@ -36,14 +50,12 @@ switch(getCommand()) {
       "email" => FILTER_SANITIZE_EMAIL,
       "entry" => FILTER_SANITIZE_SPECIAL_CHARS
     );
-    $id = getParam('fb_id', FILTER_SANITIZE_NUMBER_INT);
     $params = getParams($vars);
-    $success = updateEntry($id, $params);
+    $success = updateEntry($fb_id, $params);
     break;
 
   case 'retrieve':
-    $id = getParam('fb_id', FILTER_SANITIZE_NUMBER_INT);
-    $result = retrieveEntry($id);
+    $result = retrieveEntry($fb_id);
     addToOutput('data', $result);
     $success = !is_null($result);
     break;

@@ -2,7 +2,7 @@
 /**
  Error Codes:
   0 - OK
-  1 - Param Content
+  1 - Auth Error
   2 - SQL Error
   3 - Security Error
   4 - Missing Info
@@ -27,11 +27,11 @@ function queryDB($sql) {
   }
 }
 
-function insertEntry($params) {
+function insertEntry($fb_id, $params) {
   $sql = "INSERT INTO entries ".
     "(fb_id, first_name, last_name, phone, state, email, entry) ".
     "VALUES (".
-      "'".$params['fb_id']."',".
+      "'$fb_id',".
       "'".$params['first_name']."',".
       "'".$params['last_name']."',".
       "'".$params['phone']."',".
@@ -40,6 +40,7 @@ function insertEntry($params) {
       "'".$params['entry']."'".
     ");";
 
+  addToOutput('process','insert');
   return queryDB($sql);
 }
 
@@ -55,6 +56,7 @@ function updateEntry($fb_id, $params) {
     "update_count=update_count+1 ".
     "WHERE fb_id=$fb_id;";
 
+  addToOutput('process','update');
   return queryDB($sql);
 }
 
@@ -63,6 +65,7 @@ function retrieveEntry($fb_id) {
 
   $sql = "SELECT first_name, last_name, phone, state, email, entry ".
     "FROM entries WHERE fb_id=$fb_id";
+  addToOutput('process','retrieve');
   $result = queryDB($sql);
 
   if($mysqli->field_count) {
