@@ -10,14 +10,25 @@
 
 // -------------------- INPUT PARAMETER HELPER METHODS ---------------------- //
 
+$post_data = json_decode($HTTP_RAW_POST_DATA, true);
+
+function checkPostData() {
+  global $post_data;
+
+  if(is_null($post_data)) {
+    error(4, 'missing instructions', true);
+  }
+}
+
 // Extract command from POST data:
 function getCommand() {
-  global $method;
-  if(!isset($method['action'])) return NULL;
+  global $post_data;
+
+  if(!isset($post_data['action'])) return NULL;
 
   return strtolower(
     filter_var(
-     $method['action'],
+     $post_data['action'],
       FILTER_SANITIZE_SPECIAL_CHARS
     )
   );
@@ -25,15 +36,14 @@ function getCommand() {
 
 // Extract a param from POST data by name:
 function getParam($name, $filter) {
-  global $method;
-  $v = isset($method[$name]) ? $method[$name] : NULL;
+  global $post_data;
+
+  $v = isset($post_data[$name]) ? $post_data[$name] : NULL;
   return validate($name, $filter ? filter_var($v, $filter) : $v);
 }
 
 // Extract vars from POST data:
 function getParams($varnames) {
-  global $method;
-
   $p = array();
   foreach($varnames as $name => $filter) {
     $p[$name] = getParam($name, $filter);

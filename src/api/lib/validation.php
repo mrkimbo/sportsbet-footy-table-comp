@@ -49,7 +49,7 @@ function validate($name, $value) {
       }
       break;
 
-    case 'entry':
+    case 'selections':
       // check entries are all ints and has at least 10 selections:
       if(!isValidEntry($value)) {
         error(4, "Param {$name} is not a valid email, numeric entry of at least 10 items");

@@ -9,9 +9,11 @@ session_start();
 
 // -- MAIN --
 $success = false;
-$method = $_GET;
 $vars = array();
 $debug = true;
+
+// check for valid JSON post data:
+checkPostData();
 
 // Grab current user's FacebookID from session:
 $fb_id = getFBUserId();
@@ -29,11 +31,12 @@ switch(getCommand()) {
       "phone" => FILTER_SANITIZE_SPECIAL_CHARS,
       "state" => FILTER_SANITIZE_SPECIAL_CHARS,
       "email" => FILTER_SANITIZE_EMAIL,
-      "entry" => FILTER_SANITIZE_SPECIAL_CHARS
+      "selections" => FILTER_SANITIZE_SPECIAL_CHARS
     );
     $params = getParams($vars);
 
-    // check entry doesn't already exist for user:
+    // if entry already exists, just update:
+    // protection against resending insert request twice
     if(retrieveEntry($fb_id)){
       $success = updateEntry($fb_id, $params);
     } else {
@@ -48,7 +51,7 @@ switch(getCommand()) {
       "phone" => FILTER_SANITIZE_SPECIAL_CHARS,
       "state" => FILTER_SANITIZE_SPECIAL_CHARS,
       "email" => FILTER_SANITIZE_EMAIL,
-      "entry" => FILTER_SANITIZE_SPECIAL_CHARS
+      "selections" => FILTER_SANITIZE_SPECIAL_CHARS
     );
     $params = getParams($vars);
     $success = updateEntry($fb_id, $params);

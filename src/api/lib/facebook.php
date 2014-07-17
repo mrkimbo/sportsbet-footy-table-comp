@@ -107,9 +107,16 @@ function getFBUserId() {
 
   // get session and check user:
   $session = getFBSession();
-  if($session instanceof FacebookSession) {
-    saveSession($session);
-    return $session->getUserId();
+  if($session) {
+    try {
+      $session->validate();
+      saveSession($session);
+      return $session->getUserId();
+
+    } catch (Exception $ex) {
+      killSession();
+
+    }
   }
 
   // no current session:

@@ -29,7 +29,7 @@ function queryDB($sql) {
 
 function insertEntry($fb_id, $params) {
   $sql = "INSERT INTO entries ".
-    "(fb_id, first_name, last_name, phone, state, email, entry) ".
+    "(fb_id, first_name, last_name, phone, state, email, selections) ".
     "VALUES (".
       "'$fb_id',".
       "'".$params['first_name']."',".
@@ -37,7 +37,7 @@ function insertEntry($fb_id, $params) {
       "'".$params['phone']."',".
       "'".$params['state']."',".
       "'".$params['email']."',".
-      "'".$params['entry']."'".
+      "'".$params['selections']."'".
     ");";
 
   addToOutput('process','insert');
@@ -51,7 +51,7 @@ function updateEntry($fb_id, $params) {
     "phone='".$params['phone']."',".
     "state='".$params['state']."',".
     "email='".$params['email']."',".
-    "entry='".$params['entry']."',".
+    "selections='".$params['selections']."',".
     "last_update=NOW(),".
     "update_count=update_count+1 ".
     "WHERE fb_id=$fb_id;";
@@ -63,7 +63,7 @@ function updateEntry($fb_id, $params) {
 function retrieveEntry($fb_id) {
   global $mysqli;
 
-  $sql = "SELECT first_name, last_name, phone, state, email, entry ".
+  $sql = "SELECT first_name, last_name, phone, state, email, selections ".
     "FROM entries WHERE fb_id=$fb_id";
   addToOutput('process','retrieve');
   $result = queryDB($sql);
