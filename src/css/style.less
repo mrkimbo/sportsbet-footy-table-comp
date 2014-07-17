@@ -4,13 +4,17 @@ html {
 }
 
 html, body {
-  font-family : Verdana, sans-serif;
+  width       : 100%;
+  margin      : 0;
+
+  font-family : 'Roboto', sans-serif;
   font-size   : 13px;
+  color       : #FFFFFF;
 }
 
-h3 {
+h1, h2, h3 {
   margin : 0 0 5px 0;
-  color  : darkblue;
+  color  : white;
 }
 
 .hidden {
@@ -67,6 +71,21 @@ h3 {
     &:last-child {
       margin : 0;
     }
+  }
+}
+
+#main {
+  position   : relative;
+  width      : 960px;
+  height     : 570px;
+  margin     : auto;
+
+  background : transparent url(../img/blue_curtain-blur-Desktop-repeat.jpg);
+  text-align : center;
+
+  .title-img {
+    position : relative;
+    top      : 113px;
   }
 }
 

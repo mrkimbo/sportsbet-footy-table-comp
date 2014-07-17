@@ -11,6 +11,9 @@
 
   'use strict';
 
+
+
+
   var FBApp = function(devMode) {
 
     // props:
@@ -45,8 +48,9 @@
         version:  'v2.0',
         appId:    this._model.appId,
         cookie:   true,
+        status:   true,
         xfbml:    true,
-        channel:  'http://www.footyshowtable.com/php/channel.php'
+        channel:  'http://www.footyshowtable.com/api/channel.api'
       };
       FB.init(options);
 
@@ -135,11 +139,13 @@
 
       // ** DEV VALUES **
       if(!this._model.isReturningUser) {
+        log(this + '::enterCompetition() - !! USING TEST DATA !!');
         this._model._entry = TEST_ENTRY;
+        this._model._selections = [0,1,2,3,4,5,6,7,8,9];
       }
 
       // Push to server:
-      log(this + '::enterCompetition() - All good to enter');
+      log(this + '::enterCompetition()');
       this._model.save();
     },
 
@@ -156,10 +162,6 @@
       log(this + '::onStatusChange()', response);
       this._statusField.text(response.status);
 
-      // The response object is returned with a status field that lets the
-      // app know the current login status of the person.
-      // Full docs on the response object can be found in the documentation
-      // for FB.getLoginStatus().
       switch(response.status.toLowerCase()) {
         case 'connected':
           this._model.state = FBModel.STATE.app_auth;
@@ -280,7 +282,9 @@
       switch(type.toLowerCase()) {
         case 'retrieve':
           this._returningField.text(this._model.isReturningUser ? 'Yes' : 'No');
-          this._submitBtn.text('Update Entry');
+          if(this._model.isReturningUser) {
+            this._submitBtn.text('Update Entry');
+          }
           break;
       }
 
@@ -322,18 +326,15 @@
     sbPage: '113208555377897'
   };
   var TEST_ENTRY = {
-    firstName: 'teste',
-    lastName: 'pok',
+    first_name: 'teste',
+    last_name: 'pok',
     phone: '999',
     state: 'VIC',
     email: 'kim.holland@sportsbet.com.au',
-    selections: [
-      1,2,3,4,5,6,7,8,9,0
-    ]
   };
 
   // browser tests:
-  // ToDo: Add browser support tests
+  // ToDo: Add browser support tests?
   var ok = true;
   if(!ok) {
 
