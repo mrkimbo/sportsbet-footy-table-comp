@@ -10,7 +10,10 @@
 
 // -------------------- INPUT PARAMETER HELPER METHODS ---------------------- //
 
-$post_data = json_decode($HTTP_RAW_POST_DATA, true);
+// only accept json input:
+$post_data = json_decode(
+  file_get_contents('php://input'), true
+);
 
 function checkPostData() {
   global $post_data;
