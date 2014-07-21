@@ -13,9 +13,10 @@
 
   var Config, $timeout, $scope;
 
-  function Controller(_$scope, $element, _$timeout, _Config, FBModel, AppModel,
-                      Metrics)
-  {
+  function LandingScreenController(
+    _$scope, $element, _$timeout, _Config, FBModel, AppModel, Metrics
+    ) {
+
     // globals:
     Config = _Config;
     $scope = _$scope;
@@ -25,35 +26,87 @@
     this._el = $element;
     this._appModel = AppModel;
     this._fbModel = FBModel;
+    this._enterBtnClicked = false;
 
     // scope refs:
+    $scope.enterApp = angular.bind(this, this.onEnterBtnClick);
 
     this.init();
   }
 
-  Controller.prototype = {
+  LandingScreenController.prototype = {
 
     init: function() {
       this._getElements();
       this._addListeners();
 
-      log(this + '::init() - fbModel.ready: ' + $scope.fbModel.ready);
+      log(this + '::init() - fb state: ' + this._fbModel.state);
+
+      // check fb model not already intialised:
+      if(this._fbModel.state !== Config.State.FB.NOT_SET) {
+        this._onFBStatusChanged();
+      }
     },
 
     _getElements: function() {
       // store references to view elements
+      this._enterBtn = this._el.find('a');
     },
 
     _addListeners: function() {
-      $scope.$on(
-        Config.Event.FB.READY,
-        angular.bind(this, this._onFacebookReady)
+      // watch facebook user state:
+      $scope.$watch(
+        'fbModel.state',
+        angular.bind(this, this._onFBStatusChanged)
       );
     },
 
-    _onFacebookReady: function() {
-      log(this + '::onFacebookReady()');
-      this._appModel.checkForEntry(this._fbModel.getUserId());
+    /**
+     * Handle changed in user's Facebook status:
+     * @private
+     */
+    _onFBStatusChanged: function() {
+      log(this + '::_onFBStatusChanged(' + this._fbModel.state + ')');
+
+      if(this._fbModel.isAuthorised() && this._enterBtnClicked) {
+        this._showSelectionScreen();
+      } else {
+        this._updateEnterBtn(true);
+      }
+    },
+
+    /**
+     * Update view elements as per user state:
+     * @param ready
+     * @private
+     */
+    _updateEnterBtn: function(ready) {
+      log('this.updateEnterBtn()');
+      this._enterBtn.text(ready ? 'GET STARTED' : 'LOADING...');
+      this._enterBtn.toggleClass('disabled', !ready);
+    },
+
+    /**
+     * Handle enter button clicks
+     */
+    onEnterBtnClick: function() {
+      log(this + '::onEnterBtnClick()');
+      this._enterBtnClicked = true;
+
+      if(this._fbModel.isAuthorised()) {
+        this._showSelectionScreen();
+      } else {
+        this._fbModel.login();
+      }
+    },
+
+    /**
+     * Exit to selection screen:
+     * @private
+     */
+    _showSelectionScreen: function() {
+      log(this + '::showSelectionScreen()');
+      this._appModel.viewState = Config.State.Screen.SELECTION;
     },
 
     toString: function() {
@@ -62,10 +115,12 @@
 
   };
 
-  Controller.$inject = [
+  LandingScreenController.$inject = [
     '$scope', '$element', '$timeout',
     'Config', 'FBModel',  'AppModel', 'Metrics'
   ];
-  angular.module('App').controller('LandingScreenController', Controller);
+  angular.module('App').controller(
+    'LandingScreenController', LandingScreenController
+  );
 
 })();

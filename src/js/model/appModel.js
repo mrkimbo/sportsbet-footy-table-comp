@@ -11,15 +11,16 @@
 
   'use strict';
 
-  var APIService, Config, $rootScope;
+  var APIService, Config, $rootScope, $timeout;
 
-  var AppModel = function(_$rootScope, _APIService, _Config) {
+  var AppModel = function(_$rootScope, _$timeout, _APIService, _Config) {
 
     APIService = _APIService;
     Config = _Config;
     $rootScope = _$rootScope;
+    $timeout = _$timeout;
 
-    this.viewState = AppModel.Screen.landing;
+    this.viewState = Config.State.Screen.SELECTION;
     this.isReturningUser = null;
 
     // Form data:
@@ -27,12 +28,6 @@
     this._selections = [];
 
     this.init();
-  };
-
-  AppModel.Screen = {
-    landing: 'html/landing.html',
-    selection: 'html/selection.html',
-    confirmation: 'html/confirm.html'
   };
 
   AppModel.prototype = {
@@ -43,16 +38,16 @@
     },
 
     isLandingScreen: function() {
-      return this.viewState === AppModel.Screen.landing;
+      return this.viewState === Config.State.Screen.LANDING;
     },
     isSelectionScreen: function() {
-      return this.viewState === AppModel.Screen.selection;
+      return this.viewState === Config.State.Screen.SELECTION;
     },
     isConfirmationScreen: function() {
-      return this.viewState === AppModel.Screen.confirmation;
+      return this.viewState === Config.State.Screen.CONFIRMATION;
     },
 
-    checkForEntry: function(fb_id) {
+    checkForEntry: function() {
       APIService.checkForEntry();
     },
 
@@ -68,18 +63,16 @@
 
     addSelection: function(id) {
       this._selections.push(id);
-      //$.event.trigger(FBModel.Event.SELECTION_ADDED, id);
     },
 
     removeSelection: function(id) {
       this._selections.splice(this._selections.indexOf(id), 1);
-      //$.event.trigger(FBModel.Event.SELECTION_REMOVED, id);
     },
 
-    _onAPIResponse: function(responseType, response) {
-      log(this + '::onAPIResponse(' + responseType + ')',response);
+    _onAPIResponse: function(requestType, response) {
+      log(this + '::onAPIResponse(' + requestType + ')',response);
 
-      switch (responseType) {
+      switch (requestType) {
         case 'insert':
           break;
 
@@ -87,7 +80,7 @@
           break;
 
         case 'retrieve':
-          this._isReturningUser = response.success;
+          this.isReturningUser = response.success;
           if (!response.success) break;
 
           // repopulated stored selections:
@@ -101,12 +94,17 @@
           break;
       }
 
-      // dispatch event to notify listeners of model update:
-
+      if(!response.success) {
+        this._onAPIError.apply(this, arguments);
+        return;
+      }
     },
 
-    onAPIError: function() {
+    _onAPIError: function(responseType, response) {
       log(this + '::onAPIError()',arguments);
+
+      // ToDo: handle API non-authentication error
+
     },
 
     toString: function() {
@@ -115,7 +113,7 @@
 
   };
 
-  AppModel.$inject = ['$rootScope', 'APIService', 'Config'];
+  AppModel.$inject = ['$rootScope', '$timeout', 'APIService', 'Config'];
   angular.module('App').service('AppModel', AppModel);
 
 })();

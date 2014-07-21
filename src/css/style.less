@@ -1,29 +1,7 @@
+@import "elements";
+@import "common";
 
-html {
-  font-size : 62.5%;
-}
-
-html, body {
-  width       : 100%;
-  margin      : 0;
-
-  font-family : 'Roboto', sans-serif;
-  font-size   : 13px;
-  color       : #FFFFFF;
-}
-
-h1, h2, h3 {
-  margin : 0 0 5px 0;
-  color  : white;
-}
-
-.hidden {
-  display : none !important;
-}
-
-/* ==========================================================================
-   Browse Happy prompt
-   ========================================================================== */
+// -------------------------- BROWSEHAPPY MESSAGE --------------------------- //
 
 .browsehappy {
   margin     : 0.2em 0;
@@ -32,46 +10,18 @@ h1, h2, h3 {
   padding    : 0.2em 0;
 }
 
-.table {
-  display       : table;
-  position      : relative;
-  width         : 250px;
-  box-sizing    : border-box;
-  border        : 1px solid #CCC;
-  padding       : 10px;
-  margin-bottom : 10px;
+// -------------------------- FB LIKE BUTTON HACK --------------------------- //
 
-  & > div {
-    display : table-row;
+#like-btn span {
+  overflow : hidden;
+}
 
-    & > span {
-      display : table-cell;
-      color   : #333;
+// --------------------------- SHARED PAGE ELEMENTS ------------------------- //
 
-      &:last-child {
-        width       : 40%;
-        text-align  : right;
-        font-weight : bold;
-        color       : #000;
-      }
-    }
-  }
-
-  button {
-    display       : block;
-    width         : 100%;
-    margin-bottom : 10px;
-    padding       : 10px;
-
-    font-weight   : bold;
-    font-size     : 12px;
-
-    cursor        : pointer;
-
-    &:last-child {
-      margin : 0;
-    }
-  }
+#content, *[id$=screen] {
+  position : relative;
+  width    : 100%;
+  height   : 100%;
 }
 
 #main {
@@ -80,71 +30,173 @@ h1, h2, h3 {
   height     : 570px;
   margin     : auto;
 
-  background : transparent url(../img/blue_curtain-blur-Desktop-repeat.jpg);
   text-align : center;
 
   .title-img {
     position : relative;
-    top      : 113px;
+  }
+
+  .footer {
+    position         : absolute;
+    width            : 100%;
+    height           : 170px;
+    bottom           : 0;
+    background-color : #001B3B;
   }
 }
 
-// hack to hide FB Like button dialog:
-#like-btn span {
-  overflow : hidden;
+// ----------------------------- LANDING PAGE  ------------------------------ //
+
+#landing-screen {
+  background : transparent url(../img/blue_curtain-blur-Desktop-repeat.jpg);
+
+  .header {
+    height : 112px;
+  }
+  .footer p {
+    color : #FFFFFF;
+  }
+  .button {
+    width      : 280px;
+    margin-top : 10px;
+  }
 }
 
-#user span:last-child {
-  color : green;
+// break-points:
+
+// ---------------------------- SELECTION PAGE  ----------------------------- //
+
+#selection-screen {
+  background-color : #001B3A;
+
+  .header {
+    height           : 144px;
+    background-color : #014895;
+
+    padding-top      : 24px;
+    p {
+      margin-top : 6px;
+      font-size  : 22px;
+    }
+  }
+
+  .content {
+    position : relative;
+    height   : 426px;
+    width    : 100%;
+  }
 }
 
-.table-cell {
-  display : table-cell;
-}
+#friends {
+  display        : inline-block;
+  width          : 363px;
+  height         : 100%;
 
-.middle {
-  vertical-align : middle;
-}
+  margin-right   : 54px;
+  vertical-align : top;
 
-.center {
-  text-align : center;
-}
+  .search-box {
+    width         : 100%;
+    margin-bottom : 10px;
 
-.info {
-
-}
-
-.buttons {
-
-}
-
-#friend-list {
-  padding  : 0;
-  height   : 300px;
-  overflow : auto;
-
-  li {
-    display         : table;
-    list-style-type : none;
-    margin-bottom   : 5px;
-
-    & > * {
-      display        : table-cell;
-      height         : 100%;
-      vertical-align : middle;
+    .field-container {
+      position         : relative;
+      background-color : #FFFFFF;
     }
 
-    img {
-      position     : relative;
-      box-sizing   : border-box;
-      border       : 1px solid #666;
-      margin-right : 10px;
+    input[type='text'] {
+      width       : 80%;
+      height      : 52px;
+      border      : none;
 
-      cursor       : pointer;
+      font-family : 'Roboto', sans-serif;
+      font-weight : @normal;
+      font-size   : 13px;
+      color       : #B3B3B3;
+    }
+    .icon.search {
+      position : absolute;
+      left     : 10px;
+      top      : 20px;
+    }
+    .icon.clear {
+      position : absolute;
+      right    : 10px;
+      top      : 17px;
 
-      &:hover, &:active, &focus, &.selected {
-        border-color : #CC0000;
+      .transitionProperty(opacity, 150ms, ease-out);
+    }
+  }
+
+  .friend-list {
+    width      : 100%;
+    height     : 350px;
+    border     : 1px solid #CCC;
+
+    overflow-y : auto;
+
+    ul {
+      position : relative;;
+      width    : 100%;
+      height   : auto;
+      margin   : 0;
+      padding  : 0;
+
+      li {
+        width      : 100%;
+        height     : 33px;
+        list-style : none;
+        margin     : 0;
+
+        & > * {
+          .table-cell();
+          .middle();
+
+          &:first-child {
+            width : 50px;
+          }
+        }
+
+        .radio, img {
+          margin : auto;
+          border : none;
+        }
+
+        .avatar {
+          width : 65px;
+        }
+
+        .name {
+
+        }
       }
     }
+
+  }
+
+}
+
+#selections {
+  display        : inline-block;
+  width          : 420px;
+  height         : 100%;
+
+  vertical-align : top;
+
+  .selection-table {
+    width      : 417px;
+    height     : 213px;
+    background : url(../img/table.png) no-repeat;
+
   }
 }
+
+// break-points:
+
+// --------------------------- CONFIRMATION PAGE  --------------------------- //
+
+#confirmation-screen {
+
+}
+
+// break-points:

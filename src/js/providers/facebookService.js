@@ -7,12 +7,13 @@
 
 /* global angular, FB, log */
 
-angular.module('App').service('FacebookService', function(Config) {
+angular.module('App').service('FacebookService', function($rootScope, Config) {
 
   'use strict';
 
   this.statusCallback = null;
-  this.apiCallback = null;
+  this.apiSuccessHandler = null;
+  this.apiErrorHandler = null;
 
   this.init = function(appId) {
     log(this + '::init()');
@@ -43,28 +44,28 @@ angular.module('App').service('FacebookService', function(Config) {
   this.getBasicInfo = function() {
     FB.api(
       '/me',
-      angular.bind(this, _onAPIResponse, 'basic-info')
+      angular.bind(this, _onAPISuccess, 'basic-info')
     );
   };
 
   this.getTaggableFriends = function() {
     FB.api(
       '/me/taggable_friends',
-      angular.bind(this, _onAPIResponse, 'friends')
+      angular.bind(this, _onAPISuccess, 'friends')
     );
   };
 
   this.checkSBLike = function() {
     FB.api(
       '/me/likes/' + Config.ID.sbPage,
-      angular.bind(this, _onAPIResponse, 'check-sb-like')
+      angular.bind(this, _onAPISuccess, 'check-sb-like')
     );
   };
 
   this.checkPermissions = function() {
     FB.api(
       '/me/permissions',
-      angular.bind(this, _onAPIResponse, 'perms')
+      angular.bind(this, _onAPISuccess, 'perms')
     );
   };
 
@@ -73,8 +74,13 @@ angular.module('App').service('FacebookService', function(Config) {
   };
 
 
-  function _onAPIResponse(type, data) {
-    this.apiCallback.apply(null, arguments);
+  function _onAPISuccess(type, data) {
+    this.apiSuccessHandler.apply(null, arguments);
+    $rootScope.$digest();
+  }
+  function _onAPIError(type, data) {
+    this.apiErrorHandler.apply(null, arguments);
+    $rootScope.$digest();
   }
 
 });

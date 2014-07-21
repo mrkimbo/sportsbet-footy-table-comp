@@ -7,7 +7,8 @@
 
 /* global angular, log */
 
-angular.module('App').service('APIService', function($http, Config) {
+angular.module('App').service('APIService', function(
+  $rootScope, $http, Config) {
 
   'use strict';
 
@@ -24,39 +25,70 @@ angular.module('App').service('APIService', function($http, Config) {
    * Save an entry to the db.
    * Don't need to specify insert/update as backend automatically checks
    * for pre-existing entry.
+   * @param {Object} entry
    */
   this.save = function(entry) {
     log(this + '::save()');
 
-    /*$http.post(angular.extend(config, {
-      data: {
-        action: 'retrieve',
-
-      }
-    }))
-      .success(angular.bind(this, _onAPISuccess, 'retrieve'))
-      .error(angular.bind(this, _onAPIError, 'retrieve'));*/
-  };
-
-  this.checkForEntry = function(fb_id) {
-    log(this + '::checkUserEntries()');
-
-    $http(angular.extend(config, { data: { action: 'retrieve' } }))
+    $http(createPayload('insert', entry))
       .success(angular.bind(this, _onAPISuccess, 'retrieve'))
       .error(angular.bind(this, _onAPIError, 'retrieve'));
   };
 
+  /**
+   * Queries DB for pre-existing entry for current user
+   */
+  this.checkForEntry = function() {
+    log(this + '::checkUserEntries()');
 
+    $http(createPayload('retrieve'))
+      .success(angular.bind(this, _onAPISuccess, 'retrieve'))
+      .error(angular.bind(this, _onAPIError, 'retrieve'));
+  };
+
+  /**
+   * Class identifier
+   * @return {string}
+   */
   this.toString = function() {
     return 'APIService';
   };
 
 
+  // --------------------------- PRIVATE HELPERS ---------------------------- //
+  /**
+   * Wrap action and data in 'data' object for posting to API
+   * @param {string} action
+   * @param {Object?} data
+   * @return {Object}
+   */
+  function createPayload(action, data) {
+    return angular.extend(config, {
+      data: angular.extend(data||{}, { 'action': action })
+    });
+  }
+
+  /**
+   * Handle API response.
+   * Executed in APIService scope.
+   * @param {string} type
+   * @param {Object} data
+   * @private
+   */
   function _onAPISuccess(type, data) {
     this.apiSuccessHandler.apply(null, arguments);
   }
+
+  /**
+   * Handle errors returned from calling the API.
+   * Executed in APIService scope.
+   * @param {string} type
+   * @param {Object} data
+   * @private
+   */
   function _onAPIError(type, data) {
     this.apiErrorHandler.apply(null, arguments);
+    $rootScope.$digest();
   }
 
 });

@@ -14,45 +14,49 @@ angular.module('App').value('Config', {
   API: '/api/',
 
   ID: {
-    test: '604792542973649',
-    live: '604289759690594',
+    test  : '604792542973649',
+    live  : '604289759690594',
     sbPage: '113208555377897'
   },
 
   TestEntry: {
     first_name: 'teste',
-    last_name: 'pok',
-    phone: '999',
-    state: 'VIC',
-    email: 'kim.holland@sportsbet.com.au',
+    last_name : 'pok',
+    phone     : '999',
+    state     : 'VIC',
+    email     : 'kim.holland@sportsbet.com.au'
   },
 
   State: {
-    LOADING:  'State:Loading',
-    FALLBACK: 'State:Fallback',
-    PICKER:   'State:Picker',
-    OVERLAY:  'State:Overlay'
+
+    Screen: {
+      LANDING     : 'html/landing.html',
+      SELECTION   : 'html/selection.html',
+      CONFIRMATION: 'html/confirm.html'
+    },
+
+    FB: {
+      NOT_SET : -1,
+      UNKNOWN : 0,
+      FB_AUTH : 1,
+      APP_AUTH: 2
+    }
   },
 
   UserState: {
-    IDLE:     'UserState:Idle',
-    ACTIVE:   'UserState:Active'
+    IDLE    : 'UserState:Idle',
+    ACTIVE  : 'UserState:Active'
   },
 
   Event: {
-    FB: {
-      READY: 'FB:Event:Ready'
+    AppModel: {
+      UPDATE        : 'Event:AppModel:Update'
     },
-
-    DATA_READY:         'Event:DataReady',
-    SELECTION:          'Event:Selection',
-    OVERLAY_OPEN:       'Event:OverlayOpen',
-    OVERLAY_CLOSE:      'Event:OverlayClose',
-    INTERACTION:        'Event:Interaction',
-    STATE_CHANGE:       'Event:StateChange',
-    USER_STATE_CHANGE:  'Event:UserStateChange',
-    IDLE_TIMEOUT:       'Event:IdleTimeout',
-    SCROLL:             'Event:Scroll'
+    FBModel: {
+      READY         : 'Event:Facebook:Ready',
+      STATUS_CHANGED: 'Event:Facebook:StatusChanged',
+      UPDATE        : 'Event:FBModel:Update'
+    }
   }
 
 });
