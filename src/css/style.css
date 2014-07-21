@@ -1,3 +1,9 @@
+/*---------------------------------------------------
+    LESS Elements 0.9
+  ---------------------------------------------------
+    A set of useful LESS mixins
+    More info at: http://lesselements.com
+  ---------------------------------------------------*/
 html {
   font-size: 62.5%;
 }
@@ -6,7 +12,8 @@ body {
   width: 100%;
   margin: 0;
   font-family: 'Roboto', sans-serif;
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 400;
   color: #FFFFFF;
 }
 h1,
@@ -15,69 +22,33 @@ h3 {
   margin: 0 0 5px 0;
   color: white;
 }
+a {
+  text-decoration: none;
+}
 .hidden {
   display: none !important;
 }
-/* ==========================================================================
-   Browse Happy prompt
-   ========================================================================== */
-.browsehappy {
-  margin: 0.2em 0;
-  background: #CCC;
-  color: #000;
-  padding: 0.2em 0;
+* {
+  -ms-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+*:focus {
+  outline: none;
 }
 .table {
   display: table;
   position: relative;
-  width: 250px;
-  box-sizing: border-box;
-  border: 1px solid #CCC;
-  padding: 10px;
-  margin-bottom: 10px;
+  height: 100%;
 }
-.table > div {
+.table-row {
   display: table-row;
-}
-.table > div > span {
-  display: table-cell;
-  color: #333;
-}
-.table > div > span:last-child {
-  width: 40%;
-  text-align: right;
-  font-weight: bold;
-  color: #000;
-}
-.table button {
-  display: block;
   width: 100%;
-  margin-bottom: 10px;
-  padding: 10px;
-  font-weight: bold;
-  font-size: 12px;
-  cursor: pointer;
-}
-.table button:last-child {
-  margin: 0;
-}
-#main {
-  position: relative;
-  width: 960px;
-  height: 570px;
-  margin: auto;
-  background: transparent url(../img/blue_curtain-blur-Desktop-repeat.jpg);
-  text-align: center;
-}
-#main .title-img {
-  position: relative;
-  top: 113px;
-}
-#like-btn span {
-  overflow: hidden;
-}
-#user span:last-child {
-  color: green;
 }
 .table-cell {
   display: table-cell;
@@ -88,31 +59,216 @@ h3 {
 .center {
   text-align: center;
 }
-#friend-list {
-  padding: 0;
-  height: 300px;
-  overflow: auto;
+.left {
+  text-align: left;
 }
-#friend-list li {
-  display: table;
-  list-style-type: none;
-  margin-bottom: 5px;
-}
-#friend-list li > * {
-  display: table-cell;
-  height: 100%;
-  vertical-align: middle;
-}
-#friend-list li img {
+.button {
   position: relative;
-  box-sizing: border-box;
-  border: 1px solid #666;
-  margin-right: 10px;
+  display: inline-block;
+  height: 40px;
+  border: none;
+  padding: 5px 70px;
+  margin: 0 auto;
+  text-align: center;
+  font-size: 1.6em;
+  line-height: 1.6em;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  color: #000000;
+  background: #FAD701;
+  background: -moz-linear-gradient(top, #fad701 22%, #faa71c 99%);
+  background: -webkit-gradient(linear, left top, left bottom, color-stop(22%, #fad701), color-stop(99%, #faa71c));
+  background: -webkit-linear-gradient(top, #fad701 22%, #faa71c 99%);
+  background: -o-linear-gradient(top, #fad701 22%, #faa71c 99%);
+  background: -ms-linear-gradient(top, #fad701 22%, #faa71c 99%);
+  background: linear-gradient(to bottom, #fad701 22%, #faa71c 99%);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#fad701', endColorstr='#faa71c', GradientType=0);
+  -webkit-border-radius: 4px;
+  -moz-border-radius: 4px;
+  border-radius: 4px;
+  -webkit-box-shadow: 0px 1px 1px #00549e, inset 0px -1px 0px #fad701;
+  -moz-box-shadow: 0px 1px 1px #00549e, inset 0px -1px 0px #fad701;
+  box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.25), inset 0px -1px 0px #fad701;
+  text-shadow: 0px 1px 0px #FAD701;
   cursor: pointer;
 }
-#friend-list li img:hover,
-#friend-list li img:active,
-#friend-list li imgfocus,
-#friend-list li img.selected {
-  border-color: #CC0000;
+.button.disabled {
+  background: #ffd200;
+  background: -webkit-gradient(linear, left bottom, left top, color-stop(0, #fffa7c), color-stop(1, #ffd200));
+  background: -ms-linear-gradient(bottom, #fffa7c, #ffd200);
+  background: -moz-linear-gradient(center bottom, #fffa7c 0%, #ffd200 100%);
+  background: -o-linear-gradient(#ffd200, #fffa7c);
+  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#ffd200', endColorstr='#fffa7c', GradientType=0);
+}
+p {
+  font-size: 16px;
+  margin: 0 auto 10px auto;
+}
+.icon {
+  position: relative;
+  background: url(../img/icons.png) no-repeat;
+}
+.icon.clear {
+  width: 20px;
+  height: 20px;
+  background-position: -56px -8px;
+}
+.icon.search {
+  width: 15px;
+  height: 15px;
+  background-position: 0 -10px;
+}
+.icon.radio {
+  width: 23px;
+  height: 23px;
+  background-position: -119px -5px;
+}
+.icon.radio.selected {
+  background-position: -149px -5px;
+}
+.browsehappy {
+  margin: 0.2em 0;
+  background: #CCC;
+  color: #000;
+  padding: 0.2em 0;
+}
+#like-btn span {
+  overflow: hidden;
+}
+#content,
+*[id$=screen] {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+#main {
+  position: relative;
+  width: 960px;
+  height: 570px;
+  margin: auto;
+  text-align: center;
+}
+#main .title-img {
+  position: relative;
+}
+#main .footer {
+  position: absolute;
+  width: 100%;
+  height: 170px;
+  bottom: 0;
+  background-color: #001B3B;
+}
+#landing-screen {
+  background: transparent url(../img/blue_curtain-blur-Desktop-repeat.jpg);
+}
+#landing-screen .header {
+  height: 112px;
+}
+#landing-screen .footer p {
+  color: #FFFFFF;
+}
+#landing-screen .button {
+  width: 280px;
+  margin-top: 10px;
+}
+#selection-screen {
+  background-color: #001B3A;
+}
+#selection-screen .header {
+  height: 144px;
+  background-color: #014895;
+  padding-top: 24px;
+}
+#selection-screen .header p {
+  margin-top: 6px;
+  font-size: 22px;
+}
+#selection-screen .content {
+  position: relative;
+  height: 426px;
+  width: 100%;
+}
+#friends {
+  display: inline-block;
+  width: 363px;
+  height: 100%;
+  margin-right: 54px;
+  vertical-align: top;
+}
+#friends .search-box {
+  width: 100%;
+  margin-bottom: 10px;
+}
+#friends .search-box .field-container {
+  position: relative;
+  background-color: #FFFFFF;
+}
+#friends .search-box input[type='text'] {
+  width: 80%;
+  height: 52px;
+  border: none;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 400;
+  font-size: 13px;
+  color: #B3B3B3;
+}
+#friends .search-box .icon.search {
+  position: absolute;
+  left: 10px;
+  top: 20px;
+}
+#friends .search-box .icon.clear {
+  position: absolute;
+  right: 10px;
+  top: 17px;
+  -webkit-transition: opacity 150ms ease-out;
+  -moz-transition: opacity 150ms ease-out;
+  -o-transition: opacity 150ms ease-out;
+  transition: opacity 150ms ease-out;
+}
+#friends .friend-list {
+  width: 100%;
+  height: 350px;
+  border: 1px solid #CCC;
+  overflow-y: auto;
+}
+#friends .friend-list ul {
+  position: relative;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+#friends .friend-list ul li {
+  width: 100%;
+  height: 33px;
+  list-style: none;
+  margin: 0;
+}
+#friends .friend-list ul li > * {
+  display: table-cell;
+  vertical-align: middle;
+}
+#friends .friend-list ul li > *:first-child {
+  width: 50px;
+}
+#friends .friend-list ul li .radio,
+#friends .friend-list ul li img {
+  margin: auto;
+  border: none;
+}
+#friends .friend-list ul li .avatar {
+  width: 65px;
+}
+#selections {
+  display: inline-block;
+  width: 420px;
+  height: 100%;
+  vertical-align: top;
+}
+#selections .selection-table {
+  width: 417px;
+  height: 213px;
+  background: url(../img/table.png) no-repeat;
 }

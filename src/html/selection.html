@@ -1,3 +1,40 @@
 <div id="selection-screen" ng-controller="SelectionScreenController">
-  <h1>SELECTION SCREEN</h1>
+  <div class="header">
+    <img src="img/selection-title.png" />
+    <p>Invite 9 of your Facebook friends!</p>
+  </div>
+
+  <div class="content center">
+
+    <div id="friends">
+      <div class="search-box">
+        <div class="field-container">
+          <input id="search-input" type="text" ng-model="friendFilter"
+                 placeholder="Search your friends" />
+          <div class="icon search"></div>
+          <div class="icon clear" ng-style="{opacity: (friendFilter.length > 0 ? 1 : 0)}"></div>
+        </div>
+      </div>
+      <div class="friend-list">
+        <ul class="table">
+          <li class="friend-item table-row" ng-repeat="friend in fbModel.friends">
+            <div>
+              <div class="icon radio"></div>
+            </div>
+            <div class="avatar left"><img src="{{friend.picture.data.url}}" /></div>
+            <div class="name left">{{friend.name}}</div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="selections">
+      <div class="table">
+        <div class="table-cell middle">
+          <div class="selection-table"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
 </div>
