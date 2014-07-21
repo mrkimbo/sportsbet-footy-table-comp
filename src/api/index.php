@@ -60,7 +60,7 @@ switch(getCommand()) {
   case 'retrieve':
     $result = retrieveEntry($fb_id);
     addToOutput('data', $result);
-    $success = !is_null($result);
+    $success = true;
     break;
 
   default:

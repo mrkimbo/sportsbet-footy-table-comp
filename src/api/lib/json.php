@@ -58,6 +58,7 @@ function writeResponse($success) {
   header("Expires: Sat, 26 Jul 1997 05:00:00 GMT"); // Date in the past
   header('Content-type: application/json');
 
+  if(hasErrors()) $success = false;
   addToOutput('success', $success);
   exit(json_encode($output));
 }
