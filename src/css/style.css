@@ -155,8 +155,11 @@ p {
 }
 #main {
   position: relative;
-  width: 960px;
-  height: 570px;
+  width: 100%;
+  height: 100%;
+  max-width: 970px;
+  min-width: 320px;
+  max-height: 570px;
   margin: auto;
   text-align: center;
 }
@@ -164,7 +167,7 @@ p {
   position: relative;
 }
 #main .footer {
-  position: absolute;
+  position: relative;
   width: 100%;
   height: 170px;
   bottom: 0;
@@ -176,12 +179,34 @@ p {
 #landing-screen .header {
   height: 112px;
 }
+#landing-screen .title-img {
+  position: relative;
+  width: 100%;
+  margin: auto;
+}
+#landing-screen .title-img img {
+  width: 448px;
+  margin: auto;
+}
+#landing-screen .footer .table-cell {
+  padding: 20px 10px;
+}
 #landing-screen .footer p {
+  width: 100%;
   color: #FFFFFF;
 }
 #landing-screen .button {
   width: 280px;
   margin-top: 10px;
+}
+@media screen and (max-width: 448px) {
+  #landing-screen .title-img img {
+    width: 100%;
+  }
+  #landing-screen .footer p {
+    width: 70%;
+    font-size: 14px;
+  }
 }
 #selection-screen {
   background-color: #001B3A;

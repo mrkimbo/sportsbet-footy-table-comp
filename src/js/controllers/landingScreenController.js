@@ -81,7 +81,7 @@
      * @private
      */
     _updateEnterBtn: function(ready) {
-      log('this.updateEnterBtn()');
+      //log('this.updateEnterBtn()');
       this._enterBtn.text(ready ? 'GET STARTED' : 'LOADING...');
       this._enterBtn.toggleClass('disabled', !ready);
     },
