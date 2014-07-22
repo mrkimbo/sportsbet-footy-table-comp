@@ -13,7 +13,6 @@ angular.module('App').service('FacebookService', function($rootScope, Config) {
 
   this.statusCallback = null;
   this.apiSuccessHandler = null;
-  this.apiErrorHandler = null;
 
   this.init = function(appId) {
     log(this + '::init()');
@@ -48,6 +47,13 @@ angular.module('App').service('FacebookService', function($rootScope, Config) {
     );
   };
 
+  this.getProfileImage = function() {
+    FB.api(
+      '/me/picture?redirect=0&width=50&height=50',
+      angular.bind(this, _onAPISuccess, 'profile-img')
+    );
+  };
+
   this.getTaggableFriends = function() {
     FB.api(
       '/me/taggable_friends',
@@ -76,10 +82,6 @@ angular.module('App').service('FacebookService', function($rootScope, Config) {
 
   function _onAPISuccess(type, data) {
     this.apiSuccessHandler.apply(null, arguments);
-    $rootScope.$digest();
-  }
-  function _onAPIError(type, data) {
-    this.apiErrorHandler.apply(null, arguments);
     $rootScope.$digest();
   }
 

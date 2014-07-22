@@ -125,15 +125,17 @@
       top      : 17px;
 
       .transitionProperty(opacity, 150ms, ease-out);
+      cursor   : pointer;
     }
   }
 
   .friend-list {
-    width      : 100%;
-    height     : 350px;
-    border     : 1px solid #CCC;
+    width                      : 100%;
+    height                     : 350px;
+    border                     : 1px solid #CCC;
 
-    overflow-y : auto;
+    overflow-y                 : auto;
+    -webkit-overflow-scrolling : touch;
 
     ul {
       position : relative;;
@@ -143,10 +145,17 @@
       padding  : 0;
 
       li {
-        width      : 100%;
-        height     : 33px;
-        list-style : none;
-        margin     : 0;
+        width         : 100%;
+        height        : 50px;
+        list-style    : none;
+        margin        : 0;
+        border-bottom : 1px solid #CCC;
+
+        cursor        : pointer;
+
+        &:last-child {
+          //border : none;
+        }
 
         & > * {
           .table-cell();
@@ -157,13 +166,18 @@
           }
         }
 
-        .radio, img {
+        &.selected {
+          background-color : #FCD900;
+          color            : #001B3B;
+        }
+
+        .radio {
           margin : auto;
-          border : none;
         }
 
         .avatar {
-          width : 65px;
+          width     : 65px;
+          font-size : 0;
         }
 
         .name {
@@ -173,7 +187,6 @@
     }
 
   }
-
 }
 
 #selections {
@@ -184,10 +197,46 @@
   vertical-align : top;
 
   .selection-table {
-    width      : 417px;
-    height     : 213px;
-    background : url(../img/table.png) no-repeat;
+    width  : 417px;
+    height : 213px;
 
+    .selection-table-inner {
+      width : 100%;
+
+      .row {
+        font-size     : 0;
+        margin-bottom : 18px;
+
+        & > * {
+          display      : inline-block;
+          position     : relative;
+          width        : 50px;
+          margin-right : 18px;
+
+          &:last-child {
+            margin-right : 0;
+          }
+        }
+
+        &:nth-child(2) {
+          & > *:first-child, & > *:last-child {
+            bottom : 12px;
+          }
+        }
+      }
+
+      .remove {
+        position : absolute;
+        top      : -12px;
+        left     : -11px;
+
+        cursor   : pointer;
+      }
+
+      .center-img {
+        width : auto;
+      }
+    }
   }
 }
 

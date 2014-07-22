@@ -28,6 +28,17 @@
 
     // scope refs:
     $scope.friendFilter = '';
+    $scope.filteredFriends = [];
+    $scope.clearFilter = function() {
+      $scope.friendFilter = '';
+    };
+
+    $scope.getSeatImage = angular.bind(this, this.getSeatImage);
+    $scope.seatTaken = angular.bind(this, this.seatTaken);
+    $scope.tableIsFull = angular.bind(this, this.tableIsFull);
+    $scope.toggleFriend = angular.bind(this, this.toggleFriend);
+    $scope.clearSeat = angular.bind(this, this.clearSeat);
+    $scope.isFriendSelected = angular.bind(this, this.isFriendSelected);
 
     this.init();
   }
@@ -43,26 +54,127 @@
 
     },
 
-    _fetchUserInfo: function() {
-      if(!this._fbModel.isAuthorised()) return;
-
-      this._fbModel.getUserInfo();
-      this._appModel.checkForEntry();
-    },
-
     _addListeners: function() {
       var _this = this;
 
+      // ** DEV - should already be authorised ** //
       if(!this._fbModel.isAuthorised()) {
         $scope.$watch('fbModel.state', function(newvalue) {
           if (!angular.isDefined(newvalue)) return;
-          _this._fetchUserInfo();
+          if(_this._fbModel.isAuthorised()) {
+            _this._fbModel.fetchUserInfo();
+          }
         });
       }
-      $scope.$watch('appModel.friends', function(newvalue) {
+      $scope.$watch('fbModel.userInfo.profileImg', function(newvalue) {
+        if(!angular.isDefined(newvalue)) return;
+        _this._appModel.selections[4] = {
+          name: _this._fbModel.userInfo.name,
+          img: newvalue
+        };
+      });
+      $scope.$watch('fbModel.friends', function(newvalue) {
         if(!angular.isDefined(newvalue)) return;
         log('friends updated', newvalue);
+        _this._applyFriendFilter();
       });
+      $scope.$watch('friendFilter', function(newvalue) {
+        _this._applyFriendFilter();
+      });
+      $scope.$watchCollection('appModel.selections', function(newvalue) {
+        _this._syncSelections();
+      });
+    },
+
+    /**
+     * Filter friend list based on input
+     * @private
+     */
+    _applyFriendFilter: function() {
+      //log(this + '::applyFriendFilter()');
+      $scope.filteredFriends.length = 0;
+      var input = ($scope.friendFilter||'').toLowerCase();
+      angular.forEach(this._fbModel.friends, function(friend) {
+        if(input === '' || friend.name.toLowerCase().indexOf(input) === 0) {
+          $scope.filteredFriends.push(friend);
+        }
+      });
+      //log($scope.filteredFriends);
+    },
+
+    /**
+     * Triggered on selections change - ensure friend list and slot are in sync
+     * @private
+     */
+    _syncSelections: function() {
+      //log(this + '::syncSelections', this._appModel.selections);
+    },
+
+    /**
+     * Check if friend is selected (from friend-list):
+     * @param {String} id
+     * @return {boolean}
+     */
+    isFriendSelected: function(id) {
+      for(var i=0; i<this._appModel.selections.length; i++) {
+        if(!angular.isDefined(this._appModel.selections[i])) continue;
+        if(this._appModel.selections[i].id === id) {
+          return true;
+        }
+      }
+      return false;
+    },
+
+    /**
+     * Toggle selected state of friend (from friend-list):
+     * @param {Object} friend
+     */
+    toggleFriend: function(friend) {
+      this.isFriendSelected(friend.id) ?
+        this._appModel.deselectFriend(friend) :
+        this._appModel.selectFriend(friend);
+    },
+
+    /**
+     * Retrieve image for slot.
+     * @param {number} seat_idx
+     * @return {string}
+     */
+    getSeatImage: function(seat_idx) {
+      var unselectedImg = 'img/unselected.png';
+      if(seat_idx === 4) {
+        return this._fbModel.isAuthorised() ?
+          this._fbModel.userInfo.profileImg :
+          unselectedImg;
+      }
+
+      return this.seatTaken(seat_idx) ?
+        this._appModel.selections[seat_idx].img :
+        unselectedImg;
+    },
+
+    /**
+     * Check if slot is empty:
+     * @param {number} seat_idx
+     * @return {boolean}
+     */
+    seatTaken: function(seat_idx) {
+      return angular.isDefined(this._appModel.selections[seat_idx]);
+    },
+
+    /**
+     * Clear a seat at the table:
+     * @param {number} seat_idx
+     */
+    clearSeat: function(seat_idx) {
+      delete this._appModel.selections[seat_idx];
+    },
+
+    tableIsFull: function() {
+      for(var i=0; i<this._appModel.selections.length; i++) {
+        if(!this.seatTaken(i)) return false;
+      }
+      return true;
     },
 
     toString: function() {

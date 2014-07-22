@@ -27,6 +27,12 @@ a {
   text-decoration : none;
 }
 
+img {
+  padding : 0;
+  margin  : 0;
+  border  : none;
+}
+
 .hidden {
   display : none !important;
 }
@@ -41,9 +47,10 @@ a {
 }
 
 .table {
-  display  : table;
-  position : relative;
-  height   : 100%;
+  display         : table;
+  position        : relative;
+  height          : 100%;
+  border-collapse : collapse;
 }
 
 .table-row {
@@ -117,9 +124,12 @@ p {
   background : url(../img/icons.png) no-repeat;
   //background-size: ;
 
-  &.close {
-
+  &.remove {
+    width               : 24px;
+    height              : 25px;
+    background-position : -23px -5px;
   }
+
   &.clear {
     width               : 20px;
     height              : 20px;

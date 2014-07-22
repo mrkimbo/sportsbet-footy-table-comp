@@ -25,6 +25,11 @@ h3 {
 a {
   text-decoration: none;
 }
+img {
+  padding: 0;
+  margin: 0;
+  border: none;
+}
 .hidden {
   display: none !important;
 }
@@ -45,6 +50,7 @@ a {
   display: table;
   position: relative;
   height: 100%;
+  border-collapse: collapse;
 }
 .table-row {
   display: table-row;
@@ -108,6 +114,11 @@ p {
 .icon {
   position: relative;
   background: url(../img/icons.png) no-repeat;
+}
+.icon.remove {
+  width: 24px;
+  height: 25px;
+  background-position: -23px -5px;
 }
 .icon.clear {
   width: 20px;
@@ -226,12 +237,14 @@ p {
   -moz-transition: opacity 150ms ease-out;
   -o-transition: opacity 150ms ease-out;
   transition: opacity 150ms ease-out;
+  cursor: pointer;
 }
 #friends .friend-list {
   width: 100%;
   height: 350px;
   border: 1px solid #CCC;
   overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
 }
 #friends .friend-list ul {
   position: relative;
@@ -242,9 +255,11 @@ p {
 }
 #friends .friend-list ul li {
   width: 100%;
-  height: 33px;
+  height: 50px;
   list-style: none;
   margin: 0;
+  border-bottom: 1px solid #CCC;
+  cursor: pointer;
 }
 #friends .friend-list ul li > * {
   display: table-cell;
@@ -253,13 +268,16 @@ p {
 #friends .friend-list ul li > *:first-child {
   width: 50px;
 }
-#friends .friend-list ul li .radio,
-#friends .friend-list ul li img {
+#friends .friend-list ul li.selected {
+  background-color: #FCD900;
+  color: #001B3B;
+}
+#friends .friend-list ul li .radio {
   margin: auto;
-  border: none;
 }
 #friends .friend-list ul li .avatar {
   width: 65px;
+  font-size: 0;
 }
 #selections {
   display: inline-block;
@@ -270,5 +288,33 @@ p {
 #selections .selection-table {
   width: 417px;
   height: 213px;
-  background: url(../img/table.png) no-repeat;
+}
+#selections .selection-table .selection-table-inner {
+  width: 100%;
+}
+#selections .selection-table .selection-table-inner .row {
+  font-size: 0;
+  margin-bottom: 18px;
+}
+#selections .selection-table .selection-table-inner .row > * {
+  display: inline-block;
+  position: relative;
+  width: 50px;
+  margin-right: 18px;
+}
+#selections .selection-table .selection-table-inner .row > *:last-child {
+  margin-right: 0;
+}
+#selections .selection-table .selection-table-inner .row:nth-child(2) > *:first-child,
+#selections .selection-table .selection-table-inner .row:nth-child(2) > *:last-child {
+  bottom: 12px;
+}
+#selections .selection-table .selection-table-inner .remove {
+  position: absolute;
+  top: -12px;
+  left: -11px;
+  cursor: pointer;
+}
+#selections .selection-table .selection-table-inner .center-img {
+  width: auto;
 }

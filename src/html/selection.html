@@ -8,20 +8,22 @@
 
     <div id="friends">
       <div class="search-box">
-        <div class="field-container">
+        <div class="field-container" ng-click="">
           <input id="search-input" type="text" ng-model="friendFilter"
                  placeholder="Search your friends" />
           <div class="icon search"></div>
-          <div class="icon clear" ng-style="{opacity: (friendFilter.length > 0 ? 1 : 0)}"></div>
+          <div class="icon clear" ng-style="{opacity: (friendFilter.length > 0 ? 1 : 0)}"
+            ng-click="clearFilter()"></div>
         </div>
       </div>
       <div class="friend-list">
         <ul class="table">
-          <li class="friend-item table-row" ng-repeat="friend in fbModel.friends">
+          <li class="friend-item table-row" ng-repeat="friend in filteredFriends"
+              ng-click="toggleFriend(friend)" ng-class="{selected: isFriendSelected(friend.id)}">
             <div>
-              <div class="icon radio"></div>
+              <div class="icon radio" ng-class="{selected: isFriendSelected(friend.id)}"></div>
             </div>
-            <div class="avatar left"><img src="{{friend.picture.data.url}}" /></div>
+            <div class="avatar left"><img ng-src="{{friend.picture.data.url}}" /></div>
             <div class="name left">{{friend.name}}</div>
           </li>
         </ul>
@@ -31,7 +33,67 @@
     <div id="selections">
       <div class="table">
         <div class="table-cell middle">
-          <div class="selection-table"></div>
+          <div class="selection-table">
+            <div class="selection-table-inner">
+              <div class="row">
+                <div>
+                  <img ng-src="{{getSeatImage(0)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(0)"
+                       ng-click="clearSeat(0)"></div>
+                </div>
+                <div>
+                  <img ng-src="{{getSeatImage(1)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(1)"
+                       ng-click="clearSeat(1)"></div>
+                </div>
+                <div>
+                  <img ng-src="{{getSeatImage(2)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(2)"
+                       ng-click="clearSeat(2)"></div>
+                </div>
+                <div>
+                  <img ng-src="{{getSeatImage(3)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(3)"
+                       ng-click="clearSeat(3)"></div>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <img ng-src="{{getSeatImage(4)}}"/>
+                </div>
+                <div class="center-img">
+                  <img src="img/table.jpg" width="280"/>
+                </div>
+                <div>
+                  <img ng-src="{{getSeatImage(5)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(5)"
+                       ng-click="clearSeat(5)"></div>
+                </div>
+              </div>
+              <div class="row">
+                <div>
+                  <img ng-src="{{getSeatImage(6)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(6)"
+                       ng-click="clearSeat(6)"></div>
+                </div>
+                <div>
+                  <img ng-src="{{getSeatImage(7)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(7)"
+                       ng-click="clearSeat(7)"></div>
+                </div>
+                <div>
+                  <img ng-src="{{getSeatImage(8)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(8)"
+                       ng-click="clearSeat(8)"></div>
+                </div>
+                <div>
+                  <img ng-src="{{getSeatImage(9)}}"/>
+                  <div class="icon remove" ng-show="seatTaken(9)"
+                       ng-click="clearSeat(9)"></div>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </div>

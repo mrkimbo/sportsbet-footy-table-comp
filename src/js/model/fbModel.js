@@ -41,7 +41,6 @@
 
       FBService.statusCallback = angular.bind(this, this._onStatusChange);
       FBService.apiSuccessHandler = angular.bind(this, this._onAPIResponse);
-      FBService.apiErrorHandler = angular.bind(this, this._onAPIError);
 
       FBService.init(this.appId);
       FBService.getLoginStatus();
@@ -74,13 +73,24 @@
     _onAPIResponse: function(requestType, response) {
       log(this + '::onAPIResponse(' + requestType + ')');
 
+      if(!response || angular.isDefined(response.error)) {
+        this._onAPIError.apply(this, arguments);
+        return;
+      }
+
+      // ToDo: look into promises for handling multiple info requests
+
       switch(requestType) {
         case 'basic-info':
           this.userInfo = response;
+          log(this.userInfo);
+          break;
+
+        case 'profile-img':
+          this.userInfo.profileImg = response.data.url;
           break;
 
         case 'friends':
-          var item;
           this.friends = response.data;
           if(response.paging.hasOwnProperty('next')) {
             // ToDo: Do I need to handle paged friend response?
@@ -114,7 +124,17 @@
       return this.userInfo ? this.userInfo.id : null;
     },
 
-    getUserInfo: function() {
+    getFriendImage: function(fb_id) {
+      if(this.friends) {
+        for (var i = 0; i < this.friends.length; i++) {
+          //if(this.friends.)
+        }
+      }
+      return '';
+    },
+
+    fetchUserInfo: function() {
+      FBService.getProfileImage();
       FBService.getTaggableFriends();
       FBService.checkSBLike();
       FBService.checkPermissions();
@@ -138,16 +158,17 @@
    * Update Facebook Signed Request Toke in cookie in case expired.
    * @param {string} token
    * @param {string} app_id
+   * @return {boolean} process success
    */
   function updateFBCookie(token, app_id) {
     var cookie, items = document.cookie.split(/;[\s]+?/);
     for(var i=0; i<items.length; i++) {
       if(items[i].indexOf('fbsr_' + app_id) === 0) {
         cookie = items[i].split('=');
-        items[i] = cookie[0] + '=' + token;
-        return;
+        return items[i] = cookie[0] + '=' + token, true;
       }
     }
+    return false;
   }
 
   FBModel.$inject = ['$rootScope', 'FacebookService', 'APIService', 'Config'];

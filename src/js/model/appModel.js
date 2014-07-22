@@ -24,8 +24,8 @@
     this.isReturningUser = null;
 
     // Form data:
-    this._entry = null;
-    this._selections = [];
+    this.entry = null;
+    this.selections = new Array(10);
 
     this.init();
   };
@@ -52,27 +52,45 @@
     },
 
     saveEntry: function(entry) {
-      this._entry.phone = this._entry.phone.replace(/[^0-9]/g, '');
-      var data = $.extend(this._entry, {
-        fb_id: this._userInfo.id,
-        selections: this._selections.join(',')
+      this.entry.phone = this.entry.phone.replace(/[^0-9]/g, '');
+      var data = $.extend(this.entry, {
+        selections: this.selections.join(',')
       });
 
       APIService.save(data);
     },
 
-    addSelection: function(id) {
-      this._selections.push(id);
+    selectFriend: function(friend, opt_idx) {
+      this.selections[opt_idx || this._getFirstEmptySlot()] = {
+        name: friend.name,
+        id: friend.id,
+        img: friend.picture.data.url
+      };
     },
 
-    removeSelection: function(id) {
-      this._selections.splice(this._selections.indexOf(id), 1);
+    deselectFriend: function(friend, opt_idx) {
+      for(var i=0; i<this.selections.length; i++) {
+        if(!angular.isDefined(this.selections[i])) continue;
+        if(this.selections[i].id === friend.id) {
+          delete this.selections[i];
+          return true;
+        }
+      }
+      return false;
+    },
+
+    _getFirstEmptySlot: function() {
+      var i = -1;
+      while(++i<this.selections.length) {
+        if(!angular.isDefined(this.selections[i])) return i;
+      }
+      return -1;
     },
 
     _onAPIResponse: function(requestType, response) {
       log(this + '::onAPIResponse(' + requestType + ')',response);
 
-      switch (requestType) {
+      /*switch (requestType) {
         case 'insert':
           break;
 
@@ -92,7 +110,7 @@
 
           log(this + '::onAPIResponse()', this._entry);
           break;
-      }
+      }*/
 
       if(!response.success) {
         this._onAPIError.apply(this, arguments);
