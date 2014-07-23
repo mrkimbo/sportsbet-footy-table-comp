@@ -22,7 +22,7 @@
 
 <!--~ CONTENT -->
 <div id="main" ng-controller="MainController">
-  <div id="content" ng-include="getCurrentScreen()"></div>
+  <div resizable id="content" ng-include="getCurrentScreen()"></div>
 </div>
 
 <!--~ CDN Scripts -->
@@ -30,6 +30,7 @@
 <!-- build:js({.tmp,src}) main.min.js -->
 <script src="js/utils.js"></script>
 <script src="js/app.js"></script>
+<script src="js/directives/resizable.js"></script>
 <script src="js/controllers/mainController.js"></script>
 <script src="js/controllers/landingScreenController.js"></script>
 <script src="js/controllers/selectionScreenController.js"></script>
