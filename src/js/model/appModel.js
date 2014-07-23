@@ -20,7 +20,7 @@
     $rootScope = _$rootScope;
     $timeout = _$timeout;
 
-    this.viewState = Config.State.Screen.SELECTION;
+    this.viewState = Config.State.Screen.LANDING;
     this.isReturningUser = null;
 
     // Form data:
@@ -89,28 +89,6 @@
 
     _onAPIResponse: function(requestType, response) {
       log(this + '::onAPIResponse(' + requestType + ')',response);
-
-      /*switch (requestType) {
-        case 'insert':
-          break;
-
-        case 'update':
-          break;
-
-        case 'retrieve':
-          this.isReturningUser = response.success;
-          if (!response.success) break;
-
-          // repopulated stored selections:
-          angular.forEach(response.data.selections.split(','), function(id) {
-            this.addSelection(id);
-          }, this);
-          this._entry = response.data;
-          delete this._entry.selections;
-
-          log(this + '::onAPIResponse()', this._entry);
-          break;
-      }*/
 
       if(!response.success) {
         this._onAPIError.apply(this, arguments);
