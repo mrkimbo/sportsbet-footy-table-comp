@@ -5,42 +5,47 @@
  * Time: 11:23
  */
 
-/* global log, angular, TweenLite, Quad */
+/* global utils, log, angular, TweenLite, Quad */
 
 (function() {
 
   'use strict';
 
-  var $scope, $timeout, Config;
+  var $scope, $timeout, $window, Config;
 
   function SelectionScreenController(
-    _$scope, _$timeout, $element, _Config, FBModel, AppModel, Metrics) {
+    _$scope, _$timeout, _$window, $element, _Config, FBModel, AppModel, Metrics) {
 
     // globals:
     Config = _Config;
     $scope = _$scope;
     $timeout = _$timeout;
+    $window = _$window;
 
     // class props:
     this._el = $element;
     this._appModel = AppModel;
     this._fbModel = FBModel;
 
-    // scope refs:
+    // scope props:
     $scope.friendFilter = '';
     $scope.filteredFriends = [];
+    $scope.friendListHeight = 0;
     $scope.clearFilter = function() {
       $scope.friendFilter = '';
     };
 
+    // scope methods:
     $scope.getSeatImage = angular.bind(this, this.getSeatImage);
     $scope.seatTaken = angular.bind(this, this.seatTaken);
     $scope.tableIsFull = angular.bind(this, this.tableIsFull);
     $scope.toggleFriend = angular.bind(this, this.toggleFriend);
     $scope.clearSeat = angular.bind(this, this.clearSeat);
     $scope.isFriendSelected = angular.bind(this, this.isFriendSelected);
+    $scope.focusInput = angular.bind(this, this.focusInput);
 
     this.init();
+    this._onResize();
   }
 
   SelectionScreenController.prototype = {
@@ -51,7 +56,9 @@
     },
 
     _getElements: function() {
-
+      log(this + '::getElements()');
+      this._inputField = this._el.find('input')[0];
+      this._friendList = this._el.find('ul').parent()[0];
     },
 
     _addListeners: function() {
@@ -77,6 +84,7 @@
         if(!angular.isDefined(newvalue)) return;
         log('friends updated', newvalue);
         _this._applyFriendFilter();
+        _this._onResize();
       });
       $scope.$watch('friendFilter', function(newvalue) {
         _this._applyFriendFilter();
@@ -84,6 +92,9 @@
       $scope.$watchCollection('appModel.selections', function(newvalue) {
         _this._syncSelections();
       });
+
+      $scope.$watch('windowWidth', angular.bind(this, this._onResize));
+      $scope.$watch('windowHeight', angular.bind(this, this._onResize));
     },
 
     /**
@@ -108,6 +119,19 @@
      */
     _syncSelections: function() {
       //log(this + '::syncSelections', this._appModel.selections);
+    },
+
+    /**
+     * Handle window resize events:
+     * @private
+     */
+    _onResize: function() {
+      $scope.friendListHeight = $scope.windowHeight -
+        utils.getElementOffset(this._friendList).top;
+    },
+
+    focusInput: function() {
+      this._inputField.focus();
     },
 
     /**
@@ -184,8 +208,8 @@
 
 
   SelectionScreenController.$inject = [
-    '$scope', '$timeout', '$element', 'Config',
-    'FBModel', 'AppModel', 'Metrics'
+    '$scope', '$timeout', '$window', '$element',
+    'Config', 'FBModel', 'AppModel', 'Metrics'
   ];
   angular.module('App').controller(
     'SelectionScreenController', SelectionScreenController

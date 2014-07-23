@@ -5,7 +5,7 @@
  * Time: 11:21
  */
 
-/* global log, angular, TweenLite, Quad */
+/* global utils, log, angular, TweenLite, Quad */
 
 (function() {
 
@@ -51,6 +51,7 @@
     _getElements: function() {
       // store references to view elements
       this._enterBtn = this._el.find('a');
+      this._footer = this._el.children()[2];
     },
 
     _addListeners: function() {
@@ -59,6 +60,17 @@
         'fbModel.state',
         angular.bind(this, this._onFBStatusChanged)
       );
+      $scope.$watch('windowWidth', angular.bind(this, this._onResize));
+      $scope.$watch('windowHeight', angular.bind(this, this._onResize));
+    },
+
+    /**
+     * Handle window resize events:
+     * @private
+     */
+    _onResize: function() {
+      this._footer.style.height = $scope.windowHeight -
+        utils.getElementOffset(this._footer).top + 'px';
     },
 
     /**

@@ -1,6 +1,23 @@
 @import "elements";
 @import "common";
 
+@darkblue: #001B3B;
+@lightblue: #014895;
+
+@maxContentWidth: 440px;
+
+html, body {
+  width            : 100%;
+  height           : 100%;
+  background-color : @darkblue;
+}
+
+@media screen and (max-width : 970px) {
+  #main {
+    overflow-y : hidden;
+  }
+}
+
 // -------------------------- BROWSEHAPPY MESSAGE --------------------------- //
 
 .browsehappy {
@@ -18,19 +35,12 @@
 
 // --------------------------- SHARED PAGE ELEMENTS ------------------------- //
 
-#content, *[id$=screen] {
-  position : relative;
-  width    : 100%;
-  height   : 100%;
-}
-
 #main {
   position   : relative;
   width      : 100%;
   height     : 100%;
-  max-width  : 970px;
   min-width  : 320px;
-  max-height : 570px;
+  max-width  : 970px;
   margin     : auto;
 
   text-align : center;
@@ -43,23 +53,28 @@
     position         : relative;
     width            : 100%;
     height           : 170px;
-    bottom           : 0;
-    background-color : #001B3B;
+    background-color : @darkblue;
   }
+}
+
+#content, *[id$=screen] {
+  position : relative;
+  width    : 100%;
+  height   : 100%;
 }
 
 // ----------------------------- LANDING PAGE  ------------------------------ //
 
 #landing-screen {
-  background : transparent url(../img/blue_curtain-blur-Desktop-repeat.jpg);
+  background : url(../img/blue_curtain-blur-Desktop-repeat.jpg) repeat-x;
 
   .header {
-    height : 112px;
+    height : 90px;
   }
   .title-img {
     position : relative;
-    width    : 100%;
     margin   : auto;
+    padding  : 30px 0;
 
     img {
       width  : 448px;
@@ -73,6 +88,9 @@
     p {
       width : 100%;
       color : #FFFFFF;
+      &:first-child {
+        margin-bottom : 0;
+      }
     }
   }
   .button {
@@ -82,14 +100,47 @@
 }
 
 // break-points:
+@media screen and (max-width : 600px ) {
+  #landing-screen {
+    .footer p:nth-child(2) {
+      width : 60%;
+    }
+  }
+}
+
 @media screen and (max-width : 448px) {
+
   #landing-screen {
     .title-img img {
       width : 100%;
     }
     .footer p {
-      width     : 70%;
-      font-size : 14px;
+      font-size : 13px;
+
+      &:nth-child(2) {
+        width : 65%;
+      }
+      &:nth-child(3) {
+        width : 60%;
+      }
+    }
+  }
+}
+
+@media screen and (max-height : 480px) {
+
+  #landing-screen {
+    .title-img {
+      padding : 10px 0;
+    }
+
+    .footer {
+      .table-cell {
+        padding : 10px 10px;
+      }
+      a {
+        margin-top : 0;
+      }
     }
   }
 }
@@ -100,11 +151,16 @@
   background-color : #001B3A;
 
   .header {
-    height           : 144px;
-    background-color : #014895;
+    background-color : @darkblue;
+    padding          : 20px 10px 0px 10px;
 
-    padding-top      : 24px;
+    img {
+      width     : 100%;
+      max-width : 503px;
+    }
+
     p {
+      display    : none;
       margin-top : 6px;
       font-size  : 22px;
     }
@@ -112,22 +168,91 @@
 
   .content {
     position : relative;
-    height   : 426px;
     width    : 100%;
+
+    & > * {
+      display        : block;
+      vertical-align : top;
+    }
   }
 }
 
-#friends {
-  display        : inline-block;
-  width          : 363px;
-  height         : 100%;
+#selections {
+  margin : auto auto 10px auto;
 
-  margin-right   : 54px;
-  vertical-align : top;
+  & > .table {
+    margin : auto;
+  }
+
+  .selection-table {
+    width  : 96%;
+    margin : auto;
+  }
+
+  .selection-table-inner {
+    width : 100%;
+
+    .row {
+      font-size : 0;
+
+      & > * {
+        display        : inline-block;
+        position       : relative;
+        width          : 16.666667%;
+        padding        : 8px 8px;
+
+        vertical-align : middle;
+
+        &.center-img {
+          width : 66.66666666666668%;
+        }
+
+        img {
+          width  : 100%;
+          height : 100%;
+        }
+
+        &:last-child {
+          margin-right : 0;
+        }
+      }
+
+      &:nth-child(2) {
+        & > *:first-child, & > *:last-child {
+          //bottom : 12px;
+        }
+      }
+    }
+  }
+
+  .remove {
+    position : absolute;
+    top      : -5px;
+    left     : -5px;
+
+    cursor   : pointer;
+  }
+}
+
+.center-bar {
+  position         : relative;
+  width            : 100%;
+  height           : 41px;
+  margin           : auto;
+
+  background-color : @lightblue;
+  line-height      : 41px;
+}
+
+#friends {
+  width            : 100%;
+  margin           : auto;
+
+  background-color : #FFFFFF;
 
   .search-box {
     width         : 100%;
-    margin-bottom : 10px;
+    border-bottom : 1px solid #E6E6E6;
 
     .field-container {
       position         : relative;
@@ -161,8 +286,8 @@
 
   .friend-list {
     width                      : 100%;
-    height                     : 350px;
-    border                     : 1px solid #CCC;
+    border                     : 1px solid #C0C0C0;
+    border-width               : 1px 0 0 0;
 
     overflow-y                 : auto;
     -webkit-overflow-scrolling : touch;
@@ -179,8 +304,10 @@
         height        : 50px;
         list-style    : none;
         margin        : 0;
-        border-bottom : 1px solid #CCC;
+        border-bottom : 1px solid #C0C0C0;
 
+        font-size     : 13px;
+        color         : #001B3B;
         cursor        : pointer;
 
         &:last-child {
@@ -219,58 +346,77 @@
   }
 }
 
-#selections {
-  display        : inline-block;
-  width          : 420px;
-  height         : 100%;
+// break-points:
+@media screen and (min-width : 970px) {
 
-  vertical-align : top;
+  #selection-screen {
+    .header {
+      height           : 145px;
+      background-color : @lightblue;
 
-  .selection-table {
-    width  : 417px;
-    height : 213px;
-
-    .selection-table-inner {
-      width : 100%;
-
-      .row {
-        font-size     : 0;
-        margin-bottom : 18px;
-
-        & > * {
-          display      : inline-block;
-          position     : relative;
-          width        : 50px;
-          margin-right : 18px;
-
-          &:last-child {
-            margin-right : 0;
-          }
-        }
-
-        &:nth-child(2) {
-          & > *:first-child, & > *:last-child {
-            bottom : 12px;
-          }
-        }
-      }
-
-      .remove {
-        position : absolute;
-        top      : -12px;
-        left     : -11px;
-
-        cursor   : pointer;
-      }
-
-      .center-img {
-        width : auto;
+      p {
+        display : block;
       }
     }
+
+    .center-bar {
+      display : none;
+    }
+  }
+
+  #selections, #friends {
+    float : right;
+    width : @maxContentWidth;
+
+    &:last-child {
+      margin-right : 30px;
+    }
+  }
+
+  #selections {
+    height : 412px;
+  }
+
+  #friends {
+    background-color : transparent;
+
+    .name {
+      color : #FFFFFF;
+    }
+
+    .friend-list, .friend-list li {
+      border-color : #999999;
+    }
+
+    .friend-list {
+      height       : auto;
+      min-height   : 350px;
+      max-height   : 350px;
+      border-width : 1px;
+    }
+  }
+
+  .search-box {
+    margin-bottom : 10px;
   }
 }
 
-// break-points:
+@media screen and (min-width : 440px) {
+
+  #selections {
+    //margin-bottom : 20px;
+  }
+}
+
+@media screen and (max-height : 320px) {
+  #main {
+    height : auto;
+  }
+
+  .friend-list {
+    height : auto !important;
+  }
+}
 
 // --------------------------- CONFIRMATION PAGE  --------------------------- //
 
