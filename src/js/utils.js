@@ -12,141 +12,15 @@
   /**
    * QuerySelector helpers that automatically return results as iterable arrays
    */
-  Element.prototype.find = document.find = function() {
+  /*Element.prototype.find = document.find = function() {
     return this.querySelector.apply(this, arguments);
   };
   Element.prototype.findAll = document.findAll = function() {
     var r = this.querySelectorAll.apply(this, arguments);
     return r.length ? Array.prototype.constructor.apply(null,r) : [];
-  };
-
-  /**
-   * JS Class inheritance:
-   * @param {Function} superClass
-   */
-  Function.prototype.extends = function(SuperClass) {
-    // copy basic prototype methods from SuperClass into this:
-    this.prototype = new SuperClass();
-    this.constructor = this;
-    this.prototype._super = new SuperClass();
-
-    return this;
-  };
+  };*/
 
   var Utils = {
-
-    /**
-     * MouseEnter/MouseLeave functionality.
-     * @param {HTMLElement} el
-     * @param {Function} overFn
-     * @param {Function} outFn
-     */
-    hover: function(el, overFn, outFn) {
-      var over = false;
-      if(/Array/.test(Object.prototype.toString.call(el))) {
-        el = el[0];
-      }
-
-      var _ovr = function(e) {
-        if(e.target === el || el.contains(e.target)) {
-          if(over) return;
-          over = true;
-          //log('over');
-          overFn.apply(this, arguments);
-        }
-        else
-        {
-          if(!over) return;
-          over = false;
-          //log('out1');
-          outFn.apply(this, arguments);
-        }
-      };
-      var _out = function(e) {
-        if(over && !e.relatedTarget) {
-          over = false;
-          //log('out2: ' + e.type);
-          outFn.apply(this, arguments);
-        }
-      };
-
-      document.addEventListener('mouseover', _ovr);
-      // trap for browser/frame mouseout (relatedTarget == null) //
-      document.addEventListener('mouseout', _out);
-
-      // If on touch device, pause animations if user gets all touchy //
-      if(this.isTouchEnabled()) {
-        document.addEventListener('touchstart', _ovr);
-      }
-    },
-
-    /**
-     * Create delegate function for maintaining scope in callbacks.
-     * @param {Function} fn Function to execute.
-     * @param {Object} selfObj Scope in which to execute the callback.
-     * @param {...*} var_args Arguments to pass to final callback.
-     * @returns {Function}
-     */
-    bind: function(fn, selfObj) {
-      if (arguments.length > 2) {
-        var boundArgs = Array.prototype.slice.call(arguments, 2);
-        return function() {
-          // Prepend the bound arguments to the current arguments.
-          var newArgs = Array.prototype.slice.call(arguments);
-          Array.prototype.unshift.apply(newArgs, boundArgs);
-          return fn.apply(selfObj, newArgs);
-        };
-
-      } else {
-        return function() {
-          return fn.apply(selfObj, arguments);
-        };
-      }
-    },
-
-    /**
-     * From underscore library...
-     * "The cornerstone, an 'each' implementation, aka 'forEach'.
-     *  Handles objects with the built-in 'forEach', arrays, and raw objects.
-     *  Delegates to **ECMAScript 5**'s native `forEach` if available."
-     *
-     * @param {object} obj Object or Array to traverse.
-     * @param {Function} iterator Function to execute
-     * @param {object} context Scope in which to execute iterator function.
-     */
-    each: function(obj, iterator, context) {
-      if(obj === null) return;
-      if (Array.forEach && obj.forEach === Array.forEach) {
-        obj.forEach(iterator, context);
-      } else if (obj.length === +obj.length) {
-        for (var i = 0, l = obj.length; i < l; i++) {
-          if (iterator.call(context, obj[i], i, obj) === {}) {
-            return;
-          }
-        }
-      } else {
-        for (var key in obj) {
-          if (obj.hasOwnProperty(key)) {
-            if (iterator.call(context, obj[key], key, obj) === {}){
-              return;
-            }
-          }
-        }
-      }
-    },
-
-    /**
-     * Forces array type to given parameter.
-     * - if array passed, returns param.
-     * - if non-array passed, returns new array containing param at index 0.
-     * - if nothing passed, returns an empty array.
-     * @param {*} a
-     * @returns {Array}
-     */
-    toArray: function(a) {
-      return (/array/i).test(Object.prototype.toString.call(a)) ? a :
-        typeof a === 'undefined' ? [] : [a];
-    },
 
     /**
      * Check if we're in a mobile browser.
@@ -174,39 +48,6 @@
      */
     isIE: function() {
       return (/MSIE/i).test(navigator.userAgent);
-    },
-
-    /**
-     * Checks if value is defined.
-     * @param {*} val
-     * @returns {boolean}
-     */
-    isDefined: function(v) {
-      return typeof(v) !== 'undefined' && v !== null;
-    },
-
-    isArray: function(v) {
-      return (/array/i).test(Object.prototype.toString.call(v));
-    },
-    isObject: function(v) {
-      return (/object/i).test(Object.prototype.toString.call(v));
-    },
-
-    /**
-     * Checks if supplied property is empty:
-     * @param {*} v Property to check
-     */
-    isEmpty: function(v) {
-      if(this.isArray(v)) {
-        return v.length === 0;
-      }
-      if(this.isObject(v)) {
-        for(var i in v) break;
-        return !this.isDefined(i);
-      }
-
-      // test property has a value:
-      return !this.isDefined(v);
     },
 
     /**
@@ -238,19 +79,15 @@
       }
     },
 
-    /**
-     * Browser safe className toggle function.
-     * @param el
-     * @param cls
-     * @param bOn
-     */
-    toggleClass: function(el, cls, bOn) {
-      if(!el) return;
-      var a = el.className.split(/\s/).filter(function(item) {
-        return item !== '' && item.toLowerCase() !== cls.toLowerCase();
-      });
-      if(bOn) a.push(cls);
-      el.className = a.join(' ');
+    getElementOffset: function( el ) {
+      var _x = 0;
+      var _y = 0;
+      while( el && !isNaN( el.offsetLeft ) && !isNaN( el.offsetTop ) ) {
+        _x += el.offsetLeft - el.scrollLeft;
+        _y += el.offsetTop - el.scrollTop;
+        el = el.offsetParent;
+      }
+      return { top: _y, left: _x };
     }
   };
 
