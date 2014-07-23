@@ -37,10 +37,10 @@
   LandingScreenController.prototype = {
 
     init: function() {
+      log(this + '::init() - fb state: ' + this._fbModel.state);
+
       this._getElements();
       this._addListeners();
-
-      log(this + '::init() - fb state: ' + this._fbModel.state);
 
       // check fb model not already intialised:
       if(this._fbModel.state !== Config.State.FB.NOT_SET) {
@@ -102,7 +102,6 @@
      * Handle enter button clicks
      */
     onEnterBtnClick: function() {
-      log(this + '::onEnterBtnClick()');
       this._enterBtnClicked = true;
 
       if(this._fbModel.isAuthorised()) {
@@ -117,7 +116,7 @@
      * @private
      */
     _showSelectionScreen: function() {
-      log(this + '::showSelectionScreen()');
+      //log(this + '::showSelectionScreen()');
       this._appModel.viewState = Config.State.Screen.SELECTION;
     },
 

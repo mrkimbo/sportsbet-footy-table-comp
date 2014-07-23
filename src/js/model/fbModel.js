@@ -37,13 +37,43 @@
 
     init: function(appId) {
       log(this + '::init(' + appId + ')');
+
       this.appId = appId;
+      this._addFBListeners();
 
       FBService.statusCallback = angular.bind(this, this._onStatusChange);
       FBService.apiSuccessHandler = angular.bind(this, this._onAPIResponse);
 
       FBService.init(this.appId);
       FBService.getLoginStatus();
+    },
+
+    _addFBListeners: function() {
+      var _this = this;
+
+      // Handle FB logout events:
+      FB.Event.subscribe('auth.logout', function(response) {
+        log(_this + '::FBLogout()');
+        window.location.reload();
+      });
+
+      // Handle Sportsbet page like/unlike events:
+      FB.Event.subscribe('edge.create', angular.bind(this, this._onPageLike));
+      FB.Event.subscribe('edge.remove', angular.bind(this, this._onPageUnlike));
+    },
+
+    _onPageLike: function(href) {
+      if(href.indexOf('sportsbetcomau') === -1) return;
+      log(this + '::FB:SportsbetPageLiked()');
+
+      this.hasLike = true;
+    },
+
+    _onPageUnlike: function(href) {
+      if(href.indexOf('sportsbetcomau') === -1) return;
+      log(this + '::FB:SportsbetPageUnliked()');
+
+      this.hasLike = false;
     },
 
     _onStatusChange: function(response) {

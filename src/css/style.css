@@ -287,6 +287,7 @@ body {
   width: 16.666667%;
   padding: 8px 8px;
   vertical-align: middle;
+  cursor: pointer;
 }
 #selections .selection-table-inner .row > *.center-img {
   width: 66.66666666666668%;
@@ -297,6 +298,9 @@ body {
 }
 #selections .selection-table-inner .row > *:last-child {
   margin-right: 0;
+}
+#selections .selection-table-inner .row:nth-child(2) > *:first-child {
+  cursor: default;
 }
 #selections .remove {
   position: absolute;

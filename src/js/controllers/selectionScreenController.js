@@ -51,12 +51,20 @@
   SelectionScreenController.prototype = {
 
     init: function() {
+      log(this + '::init()');
       this._getElements();
       this._addListeners();
+
+      // Check user is logged in and has connected:
+      if(!this._fbModel.isAuthorised()) {
+        this._showLandingScreen();
+      } else {
+        this._fbModel.fetchUserInfo();
+      }
     },
 
     _getElements: function() {
-      log(this + '::getElements()');
+      //log(this + '::getElements()');
       this._inputField = this._el.find('input')[0];
       this._friendList = this._el.find('ul').parent()[0];
     },
@@ -64,15 +72,6 @@
     _addListeners: function() {
       var _this = this;
 
-      // ** DEV - should already be authorised ** //
-      if(!this._fbModel.isAuthorised()) {
-        $scope.$watch('fbModel.state', function(newvalue) {
-          if (!angular.isDefined(newvalue)) return;
-          if(_this._fbModel.isAuthorised()) {
-            _this._fbModel.fetchUserInfo();
-          }
-        });
-      }
       $scope.$watch('fbModel.userInfo.profileImg', function(newvalue) {
         if(!angular.isDefined(newvalue)) return;
         _this._appModel.selections[4] = {
@@ -82,7 +81,7 @@
       });
       $scope.$watch('fbModel.friends', function(newvalue) {
         if(!angular.isDefined(newvalue)) return;
-        log('friends updated', newvalue);
+        //log('friends updated', newvalue);
         _this._applyFriendFilter();
         _this._onResize();
       });
@@ -130,6 +129,14 @@
         utils.getElementOffset(this._friendList).top;
     },
 
+    /**
+     * User not authorised to be here - exit to landing page:
+     * @private
+     */
+    _showLandingScreen: function() {
+      this._appModel.viewState = Config.State.Screen.LANDING;
+    },
+
     focusInput: function() {
       this._inputField.focus();
     },
@@ -167,7 +174,7 @@
     getSeatImage: function(seat_idx) {
       var unselectedImg = 'img/unselected.png';
       if(seat_idx === 4) {
-        return this._fbModel.isAuthorised() ?
+        return this._fbModel.userInfo && this._fbModel.userInfo.profileImg ?
           this._fbModel.userInfo.profileImg :
           unselectedImg;
       }
