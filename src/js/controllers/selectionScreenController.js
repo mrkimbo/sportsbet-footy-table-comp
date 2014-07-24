@@ -43,6 +43,9 @@
     $scope.clearSeat = angular.bind(this, this.clearSeat);
     $scope.isFriendSelected = angular.bind(this, this.isFriendSelected);
     $scope.focusInput = angular.bind(this, this.focusInput);
+    $scope.tableIsFull = angular.bind(
+      this._appModel, this._appModel.tableIsFull
+    );
 
     this.init();
     this._onResize();
@@ -74,6 +77,7 @@
 
       $scope.$watch('fbModel.userInfo.profileImg', function(newvalue) {
         if(!angular.isDefined(newvalue)) return;
+        // Fill user seat:
         _this._appModel.selections[4] = {
           name: _this._fbModel.userInfo.name,
           img: newvalue
@@ -85,11 +89,8 @@
         _this._applyFriendFilter();
         _this._onResize();
       });
-      $scope.$watch('friendFilter', function(newvalue) {
+      $scope.$watch('friendFilter', function() {
         _this._applyFriendFilter();
-      });
-      $scope.$watchCollection('appModel.selections', function(newvalue) {
-        _this._syncSelections();
       });
 
       $scope.$watch('windowWidth', angular.bind(this, this._onResize));
@@ -110,14 +111,6 @@
         }
       });
       //log($scope.filteredFriends);
-    },
-
-    /**
-     * Triggered on selections change - ensure friend list and slot are in sync
-     * @private
-     */
-    _syncSelections: function() {
-      //log(this + '::syncSelections', this._appModel.selections);
     },
 
     /**

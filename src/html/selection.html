@@ -69,28 +69,38 @@
       <p>Invite 9 of your Facebook friends!</p>
     </div>
 
-    <div id="friends">
-      <div class="search-box">
-        <div class="field-container" ng-click="focusInput()">
-          <input id="search-input" type="text" ng-model="friendFilter"
-                 placeholder="Search your friends" />
-          <div class="icon search"></div>
-          <div class="icon clear" ng-style="{opacity: (friendFilter.length > 0 ? 1 : 0)}"
-               ng-click="clearFilter()"></div>
+    <div id="lower-content">
+
+      <div id="friends">
+        <div class="search-box">
+          <div class="field-container" ng-click="focusInput()">
+            <input id="search-input" type="text" ng-model="friendFilter"
+                   placeholder="Search your friends" />
+            <div class="icon search"></div>
+            <div class="icon clear" ng-style="{opacity: (friendFilter.length > 0 ? 1 : 0)}"
+                 ng-click="clearFilter()"></div>
+          </div>
+        </div>
+        <div class="friend-list" style="height: {{friendListHeight}}px;">
+          <ul class="table">
+            <li class="friend-item table-row" ng-repeat="friend in filteredFriends"
+                ng-click="toggleFriend(friend)" ng-class="{selected: isFriendSelected(friend.id)}">
+              <div>
+                <div class="icon radio" ng-class="{selected: isFriendSelected(friend.id)}"></div>
+              </div>
+              <div class="avatar left"><img ng-src="{{friend.picture.data.url}}" /></div>
+              <div class="name left">{{friend.name}}</div>
+            </li>
+          </ul>
         </div>
       </div>
-      <div class="friend-list" style="height: {{friendListHeight}}px;">
-        <ul class="table">
-          <li class="friend-item table-row" ng-repeat="friend in filteredFriends"
-              ng-click="toggleFriend(friend)" ng-class="{selected: isFriendSelected(friend.id)}">
-            <div>
-              <div class="icon radio" ng-class="{selected: isFriendSelected(friend.id)}"></div>
-            </div>
-            <div class="avatar left"><img ng-src="{{friend.picture.data.url}}" /></div>
-            <div class="name left">{{friend.name}}</div>
-          </li>
-        </ul>
+
+      <div id="entry-form" ng-show="tableIsFull()">
+
+        <h1>ENTRY FORM</h1>
+
       </div>
+
     </div>
 
   </div>

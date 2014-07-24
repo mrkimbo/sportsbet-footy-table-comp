@@ -244,6 +244,12 @@ html, body {
   line-height      : 41px;
 }
 
+#lower-content {
+  position: relative;
+  width: 100%;
+  margin: auto;
+}
+
 #friends {
   width            : 100%;
   margin           : auto;
@@ -286,8 +292,8 @@ html, body {
 
   .friend-list {
     width                      : 100%;
-    border                     : 1px solid #C0C0C0;
-    border-width               : 1px 0 0 0;
+    border                     : 0 #C0C0C0 solid;
+    border-top-width           : 1px;
 
     overflow-y                 : auto;
     -webkit-overflow-scrolling : touch;
@@ -301,7 +307,6 @@ html, body {
 
       li {
         width         : 100%;
-        height        : 50px;
         list-style    : none;
         margin        : 0;
         border-bottom : 1px solid #C0C0C0;
@@ -310,39 +315,40 @@ html, body {
         color         : #001B3B;
         cursor        : pointer;
 
-        &:last-child {
-          //border : none;
-        }
-
         & > * {
           .table-cell();
           .middle();
-
-          &:first-child {
-            width : 50px;
-          }
-        }
-
-        &.selected {
-          background-color : #FCD900;
-          color            : #001B3B;
-        }
-
-        .radio {
-          margin : auto;
-        }
-
-        .avatar {
-          width     : 65px;
-          font-size : 0;
-        }
-
-        .name {
-
         }
       }
     }
+  }
 
+  .friend-item {
+
+    .radio {
+      margin : auto;
+    }
+
+    &:first-child {
+      width : 50px;
+    }
+    .avatar {
+      width     : 65px;
+      height    : 50px;
+      font-size : 0;
+
+      img {
+        height : 100%;
+      }
+    }
+    .name {
+      color     : #4D4D4D;
+      font-size : 13px;
+    }
+
+    &.selected {
+      background-color : #FCD900;
+    }
   }
 }
 
@@ -380,10 +386,6 @@ html, body {
   #friends {
     background-color : transparent;
 
-    .name {
-      color : #FFFFFF;
-    }
-
     .friend-list, .friend-list li {
       border-color : #999999;
     }
@@ -394,10 +396,29 @@ html, body {
       max-height   : 350px;
       border-width : 1px;
     }
-  }
 
-  .search-box {
-    margin-bottom : 10px;
+    .friend-item {
+      &:first-child {
+        width : 30px;
+      }
+
+      .avatar {
+        width  : 40px;
+        height : 30px;
+      }
+      .name {
+        color     : #FFFFFF;
+        font-size : 9px;
+      }
+
+      &.selected .name {
+        color : #001B3B;
+      }
+    }
+
+    .search-box {
+      margin-bottom : 10px;
+    }
   }
 }
 
@@ -419,7 +440,6 @@ html, body {
 }
 
 // --------------------------- CONFIRMATION PAGE  --------------------------- //
-
 #confirmation-screen {
 
 }

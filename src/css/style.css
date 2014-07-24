@@ -123,7 +123,7 @@ p {
 
 */
 .icon {
-  display: inline-block;
+  display: block;
   overflow: hidden;
   background-repeat: no-repeat;
   background-image: url(../img/icons.png);
@@ -139,14 +139,14 @@ p {
   background-position: -16px -2px;
 }
 .icon.radio {
-  width: 14px;
-  height: 14px;
-  background-position: -103px -2px;
+  width: 22px;
+  height: 22px;
+  background-position: -55px -2px;
 }
 .icon.radio.selected {
-  width: 14px;
-  height: 14px;
-  background-position: -119px -2px;
+  width: 22px;
+  height: 22px;
+  background-position: -79px -2px;
 }
 .icon.clear {
   width: 20px;
@@ -165,14 +165,14 @@ p {
 }
 @media screen and (min-width: 970px) {
   .icon.radio {
-    width: 22px;
-    height: 22px;
-    background-position: -55px -2px;
+    width: 14px;
+    height: 14px;
+    background-position: -103px -2px;
   }
   .icon.radio.selected {
-    width: 22px;
-    height: 22px;
-    background-position: -79px -2px;
+    width: 14px;
+    height: 14px;
+    background-position: -119px -2px;
   }
 }
 html,
@@ -353,6 +353,11 @@ body {
   background-color: #014895;
   line-height: 41px;
 }
+#lower-content {
+  position: relative;
+  width: 100%;
+  margin: auto;
+}
 #friends {
   width: 100%;
   margin: auto;
@@ -392,8 +397,8 @@ body {
 }
 #friends .friend-list {
   width: 100%;
-  border: 1px solid #C0C0C0;
-  border-width: 1px 0 0 0;
+  border: 0 #C0C0C0 solid;
+  border-top-width: 1px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
 }
@@ -406,7 +411,6 @@ body {
 }
 #friends .friend-list ul li {
   width: 100%;
-  height: 50px;
   list-style: none;
   margin: 0;
   border-bottom: 1px solid #C0C0C0;
@@ -418,19 +422,26 @@ body {
   display: table-cell;
   vertical-align: middle;
 }
-#friends .friend-list ul li > *:first-child {
-  width: 50px;
-}
-#friends .friend-list ul li.selected {
-  background-color: #FCD900;
-  color: #001B3B;
-}
-#friends .friend-list ul li .radio {
+#friends .friend-item .radio {
   margin: auto;
 }
-#friends .friend-list ul li .avatar {
+#friends .friend-item:first-child {
+  width: 50px;
+}
+#friends .friend-item .avatar {
   width: 65px;
+  height: 50px;
   font-size: 0;
+}
+#friends .friend-item .avatar img {
+  height: 100%;
+}
+#friends .friend-item .name {
+  color: #4D4D4D;
+  font-size: 13px;
+}
+#friends .friend-item.selected {
+  background-color: #FCD900;
 }
 @media screen and (min-width: 970px) {
   #selection-screen .header {
@@ -458,9 +469,6 @@ body {
   #friends {
     background-color: transparent;
   }
-  #friends .name {
-    color: #FFFFFF;
-  }
   #friends .friend-list,
   #friends .friend-list li {
     border-color: #999999;
@@ -471,7 +479,21 @@ body {
     max-height: 350px;
     border-width: 1px;
   }
-  .search-box {
+  #friends .friend-item:first-child {
+    width: 30px;
+  }
+  #friends .friend-item .avatar {
+    width: 40px;
+    height: 30px;
+  }
+  #friends .friend-item .name {
+    color: #FFFFFF;
+    font-size: 9px;
+  }
+  #friends .friend-item.selected .name {
+    color: #001B3B;
+  }
+  #friends .search-box {
     margin-bottom: 10px;
   }
 }
