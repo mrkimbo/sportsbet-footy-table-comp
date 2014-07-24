@@ -4,6 +4,7 @@ require "lib/validation.php";
 require "lib/db.php";
 require "lib/json.php";
 require "lib/facebook.php";
+require "lib/img.php";
 
 session_start();
 
@@ -61,6 +62,16 @@ switch(getCommand()) {
     $result = retrieveEntry($fb_id);
     addToOutput('data', $result);
     $success = true;
+    break;
+
+  case 'image':
+    $vars = array(
+      "avatars" => FILTER_UNSAFE_RAW
+    );
+    $params = getParams($vars);
+    $result = generateEntryImage($fb_id, $params);
+    addToOutput('data', $result);
+    $success = !is_null($result);
     break;
 
   default:

@@ -42,7 +42,7 @@ function getParam($name, $filter) {
   global $post_data;
 
   $v = isset($post_data[$name]) ? $post_data[$name] : NULL;
-  return validate($name, $filter ? filter_var($v, $filter) : $v);
+  return validate($name, isset($filter) ? filter_var($v, $filter) : $v);
 }
 
 // Extract vars from POST data:

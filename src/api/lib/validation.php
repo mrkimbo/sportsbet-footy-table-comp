@@ -56,6 +56,9 @@ function validate($name, $value) {
       }
       break;
 
+    case 'avatars':
+      break;
+
     // unknown parameter:
     default:
       error(4, "unknown parameter {$name}");
@@ -93,6 +96,10 @@ function isNumeric($val) {
 // check entries are all ints and there are 10 of them.
 function isValidEntry($val) {
   return isNumeric(preg_replace('/,/','',$val)) && count(explode(',', $val)) == 10;
+}
+
+function isValidURL($val) {
+  return filter_var($val, FILTER_VALIDATE_URL);
 }
 
 ?>
