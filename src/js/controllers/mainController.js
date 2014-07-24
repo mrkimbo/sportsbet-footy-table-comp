@@ -10,14 +10,13 @@
 (function() {
   'use strict';
 
-  var Config, $timeout;
+  var Config;
 
 
-  function Controller($scope, $element, _$timeout, _Config, AppModel, FBModel) {
+  function Controller($scope, $element, _Config, AppModel, FBModel) {
 
     // globals:
     Config    = _Config;
-    $timeout  = _$timeout;
 
     // class props:
     this._el  = $element;
@@ -53,8 +52,7 @@
   };
 
   Controller.$inject = [
-    '$scope', '$element', '$timeout',
-    'Config', 'AppModel', 'FBModel'
+    '$scope', '$element', 'Config', 'AppModel', 'FBModel'
   ];
   angular.module('App').controller('MainController', Controller);
 
