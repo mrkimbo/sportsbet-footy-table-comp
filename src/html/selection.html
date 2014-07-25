@@ -95,11 +95,9 @@
         </div>
       </div>
 
-      <div id="entry-form" ng-show="tableIsFull()">
-
-        <h1>ENTRY FORM</h1>
-
-      </div>
+      <div id="entry-form"
+           ng-include="'html/entryForm.html'"
+           ng-show="tableIsFull()"></div>
 
     </div>
 

@@ -1,0 +1,72 @@
+@import "lib/elements";
+@import "lib/common";
+@import "lib/icons";
+
+@import "screens/landing";
+@import "screens/selection";
+@import "screens/form";
+@import "screens/confirmation";
+
+@darkblue: #001B3B;
+@lightblue: #014895;
+
+@maxContentWidth: 440px;
+
+html, body {
+  width            : 100%;
+  height           : 100%;
+  background-color : @darkblue;
+}
+
+@media screen and (max-width : 970px) {
+  #main {
+    overflow-y : hidden;
+  }
+}
+
+// -------------------------- BROWSEHAPPY MESSAGE --------------------------- //
+
+.browsehappy {
+  margin     : 0.2em 0;
+  background : #CCC;
+  color      : #000;
+  padding    : 0.2em 0;
+}
+
+// -------------------------- FB LIKE BUTTON HACK --------------------------- //
+
+// hide
+.fb-like span {
+  overflow : hidden;
+}
+
+// --------------------------- SHARED PAGE ELEMENTS ------------------------- //
+
+#main {
+  position   : relative;
+  width      : 100%;
+  height     : 100%;
+  min-width  : 320px;
+  max-width  : 970px;
+  margin     : auto;
+
+  text-align : center;
+
+  .title-img {
+    position : relative;
+  }
+
+  .footer {
+    position         : relative;
+    width            : 100%;
+    height           : 170px;
+    background-color : @darkblue;
+  }
+}
+
+#content, *[id$=screen] {
+  position : relative;
+  width    : 100%;
+  height   : 100%;
+}
+

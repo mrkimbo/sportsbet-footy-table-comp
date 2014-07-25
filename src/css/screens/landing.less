@@ -1,0 +1,81 @@
+// ----------------------------- LANDING PAGE  ------------------------------ //
+
+#landing-screen {
+  background : url(../../img/blue_curtain-blur-Desktop-repeat.jpg) repeat-x;
+
+  .header {
+    height : 90px;
+  }
+  .title-img {
+    position : relative;
+    margin   : auto;
+    padding  : 30px 0;
+
+    img {
+      width  : 448px;
+      margin : auto;
+    }
+  }
+  .footer {
+    .table-cell {
+      padding : 20px 10px;
+    }
+    p {
+      width : 100%;
+      color : #FFFFFF;
+      &:first-child {
+        margin-bottom : 0;
+      }
+    }
+  }
+  .button {
+    width      : 280px;
+    margin-top : 10px;
+  }
+}
+
+// break-points:
+@media screen and (max-width : 600px ) {
+  #landing-screen {
+    .footer p:nth-child(2) {
+      width : 60%;
+    }
+  }
+}
+
+@media screen and (max-width : 448px) {
+
+  #landing-screen {
+    .title-img img {
+      width : 100%;
+    }
+    .footer p {
+      font-size : 13px;
+
+      &:nth-child(2) {
+        width : 65%;
+      }
+      &:nth-child(3) {
+        width : 60%;
+      }
+    }
+  }
+}
+
+@media screen and (max-height : 480px) {
+
+  #landing-screen {
+    .title-img {
+      padding : 10px 0;
+    }
+
+    .footer {
+      .table-cell {
+        padding : 10px 10px;
+      }
+      a {
+        margin-top : 0;
+      }
+    }
+  }
+}

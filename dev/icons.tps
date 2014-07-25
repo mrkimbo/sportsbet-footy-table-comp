@@ -131,7 +131,7 @@
             <key>data</key>
             <struct type="DataFile">
                 <key>name</key>
-                <filename>../src/css/icons.css</filename>
+                <filename>icons.css</filename>
             </struct>
             <key>less</key>
             <struct type="DataFile">
