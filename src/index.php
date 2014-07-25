@@ -1,4 +1,13 @@
-<!DOCTYPE html>
+<?
+require "api/lib/validation.php";
+
+// check competition is still running:
+if(competitionIsClosed()) {
+  header('Location: /closed.html');
+  exit();
+}
+
+?><!DOCTYPE html>
 <html xmlns:fb="http://ogp.me/ns/fb#">
 <head>
   <title>FootyTable Microsite</title>
@@ -8,8 +17,9 @@
   <!--~ AngularJS included in head so it can manage element visibility during page-load/initial setup -->
   <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.20/angular.min.js"></script>
   <link href='http://fonts.googleapis.com/css?family=Roboto:400,900' rel='stylesheet' type='text/css' />
+
   <!-- build:css style.min.css -->
-  <link rel="stylesheet" type="text/css" href="css/style.css" />
+  <link rel="stylesheet" type="text/css" href="css/main.css" />
   <!-- endbuild -->
 </head>
 <body ng-app="App" ng-cloak>
@@ -27,6 +37,8 @@
 
 <!--~ CDN Scripts -->
 <script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>
+<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>
+/*<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>*/
 <!-- build:js({.tmp,src}) main.min.js -->
 <script src="js/utils.js"></script>
 <script src="js/app.js"></script>

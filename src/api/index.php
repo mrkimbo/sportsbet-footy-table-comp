@@ -11,7 +11,13 @@ session_start();
 // -- MAIN --
 $success = false;
 $vars = array();
-$debug = true;
+$debug = TRUE;
+
+
+// check competition is still running:
+if(competitionIsClosed()) {
+  error(1, 'competition is now closed', true);
+}
 
 // check for valid JSON post data:
 checkPostData();

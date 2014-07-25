@@ -8,6 +8,13 @@
   4 - Missing Info
 */
 
+function competitionIsClosed() {
+  $entryCloseDate = new DateTime('2014-09-17 12:00:00');
+  $diff = $entryCloseDate->diff(new DateTime('now'));
+  //print_r($diff);
+  return $diff->invert === 0;
+}
+
 function validate($name, $value) {
   global $paramValidations;
 
