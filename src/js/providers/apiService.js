@@ -8,7 +8,7 @@
 /* global angular, log */
 
 angular.module('App').service('APIService', function(
-  $rootScope, $http, Config) {
+  $rootScope, $q, $http, Config) {
 
   'use strict';
 
@@ -27,12 +27,26 @@ angular.module('App').service('APIService', function(
    * for pre-existing entry.
    * @param {Object} entry
    */
-  this.save = function(entry) {
+  this.save = function(entry, images) {
     log(this + '::save()');
 
-    $http(createPayload('insert', entry))
+    $q.all(
+      $http(createPayload('insert', entry)),
+      $http(createPayload('image', { 'avatars': images }))
+    ).then(
+      function(results) {
+        log('all complete');
+      }
+    );
+
+    /*$http(createPayload('insert', entry))
       .success(angular.bind(this, _onAPISuccess, 'retrieve'))
       .error(angular.bind(this, _onAPIError, 'retrieve'));
+
+    $http(createPayload('image', images))
+      .success(angular.bind(this, _onAPISuccess, 'retrieve'))
+      .error(angular.bind(this, _onAPIError, 'retrieve'));*/
+
   };
 
   /**
@@ -77,6 +91,7 @@ angular.module('App').service('APIService', function(
    */
   function _onAPISuccess(type, data) {
     this.apiSuccessHandler.apply(null, arguments);
+    $rootScope.$digest();
   }
 
   /**

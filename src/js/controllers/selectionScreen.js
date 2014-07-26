@@ -5,7 +5,7 @@
  * Time: 11:23
  */
 
-/* global utils, log, angular, TweenLite, Quad */
+/* global utils, log, angular, FB, TweenLite, Quad */
 
 (function() {
 
@@ -14,7 +14,8 @@
   var $scope, $timeout, $window, Config;
 
   function SelectionScreenController(
-    _$scope, _$timeout, _$window, $element, _Config, FBModel, AppModel, Metrics) {
+    _$scope, _$timeout, _$window, $element, _Config,
+    FBModel, AppModel, Metrics) {
 
     // globals:
     Config = _Config;
@@ -31,6 +32,8 @@
     $scope.friendFilter = '';
     $scope.filteredFriends = [];
     $scope.friendListHeight = 0;
+    $scope.formHeight = 0;
+    $scope.formIsVisible = false;
     $scope.clearFilter = function() {
       $scope.friendFilter = '';
     };
@@ -43,6 +46,7 @@
     $scope.clearSeat = angular.bind(this, this.clearSeat);
     $scope.isFriendSelected = angular.bind(this, this.isFriendSelected);
     $scope.focusInput = angular.bind(this, this.focusInput);
+    $scope.showEntryForm = angular.bind(this, this.showEntryForm);
     $scope.tableIsFull = angular.bind(
       this._appModel, this._appModel.tableIsFull
     );
@@ -70,6 +74,7 @@
       //log(this + '::getElements()');
       this._inputField = this._el.find('input')[0];
       this._friendList = this._el.find('ul').parent()[0];
+      this._centerBar = this._el[0].querySelector('.center-bar');
     },
 
     _addListeners: function() {
@@ -83,18 +88,33 @@
           img: newvalue
         };
       });
-      $scope.$watch('fbModel.friends', function(newvalue) {
-        if(!angular.isDefined(newvalue)) return;
-        //log('friends updated', newvalue);
-        _this._applyFriendFilter();
-        _this._onResize();
-      });
-      $scope.$watch('friendFilter', function() {
-        _this._applyFriendFilter();
-      });
+      $scope.$watch(
+        'fbModel.friends', angular.bind(this, this._onFriendsListPopulated)
+      );
+      $scope.$watch(
+        'friendFilter', angular.bind(this, this._applyFriendFilter)
+      );
 
       $scope.$watch('windowWidth', angular.bind(this, this._onResize));
       $scope.$watch('windowHeight', angular.bind(this, this._onResize));
+
+      $scope.$on('$includeContentLoaded', angular.bind(this, function() {
+        this._form = this._el[0].querySelector('#entry-form');
+        FB.XFBML.parse();
+      }));
+
+      $scope.$watch(
+        function(){ return $scope.tableIsFull(); },
+        angular.bind(this, this.hideEntryForm)
+      );
+    },
+
+    _autoFill: function() {
+      while(!this.tableIsFull()) {
+        this.toggleFriend(this._fbModel.friends[
+          Math.floor(Math.random()*this._fbModel.friends.length)
+        ]);
+      }
     },
 
     /**
@@ -113,6 +133,16 @@
       //log($scope.filteredFriends);
     },
 
+    _onFriendsListPopulated: function(newvalue) {
+      if(!newvalue) return;
+
+      this._applyFriendFilter();
+      this._onResize();
+
+      // DEV //
+      this._autoFill();
+    },
+
     /**
      * Handle window resize events:
      * @private
@@ -120,6 +150,9 @@
     _onResize: function() {
       $scope.friendListHeight = $scope.windowHeight -
         utils.getElementOffset(this._friendList).top;
+
+      $scope.formHeight = $scope.windowHeight -
+        utils.getElementOffset(this._centerBar).top;
     },
 
     /**
@@ -128,6 +161,38 @@
      */
     _showLandingScreen: function() {
       this._appModel.viewState = Config.State.Screen.LANDING;
+    },
+
+    showEntryForm: function() {
+      log(this + '::showEntryForm()');
+
+      // ToDo: Ensure form scrolls back to top when re-shown
+
+      $scope.formIsVisible = true;
+      this._form.scrollTop = 0;
+      this._form.style.top = ($scope.windowHeight -
+        utils.getElementOffset(this._centerBar).top) + 'px';
+      TweenLite.to(this._form, 0.3, {
+        top: 0,
+        ease: Quad.easeOut,
+        onUpdate: utils.applyCSS
+      });
+    },
+
+    hideEntryForm: function(newvalue) {
+      if(this.tableIsFull() ||
+        !$scope.formIsVisible ||
+        parseInt(this._form.style.top) > 0
+        ) return;
+
+      TweenLite.to(this._form, 0.3, {
+        top: $scope.windowHeight - utils.getElementOffset(this._centerBar).top,
+        ease: Quad.easeOut,
+        onUpdate: utils.applyCSS,
+        onComplete: function() {
+          $scope.formIsVisible = false;
+        }
+      });
     },
 
     focusInput: function() {

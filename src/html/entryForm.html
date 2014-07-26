@@ -1,0 +1,80 @@
+<div class="form-container" ng-controller="EntryForm">
+
+  <div class="form">
+
+    <div class="form-head">
+      <p>Fill in the form below to complete your entry.
+        You can make changes to your table between now and 12:00 AEST
+        on 17/09/14 if your wolfpack goes astray.
+      </p>
+    </div>
+    <div class="form-fields">
+      <ul>
+        <li class="field">
+          <input id="input_first_name" type="text" placeholder="First Name"
+                 ng-model="appModel.firstName"
+                 ng-change="validateInput(0)"/>
+        </li>
+        <li class="field">
+          <input id="input_last_name" type="text" placeholder="Last Name"
+                 ng-model="appModel.lastName"
+                 ng-change="validateInput(1)"/>
+        </li>
+        <li class="field">
+          <input id="input_email" type="email" placeholder="Email"
+                 ng-model="appModel.email"
+                 ng-change="validateInput(2)"/>
+        </li>
+        <li class="field">
+          <input id="input_state" type="text" placeholder="State"
+                 ng-model="appModel.state"
+                 ng-change="validateInput(3)"/>
+        </li>
+        <li class="field">
+          <input id="input_phone" type="tel" placeholder="Phone Number"
+                 ng-model="appModel.phone"
+                 ng-change="validateInput(4)"/>
+        </li>
+      </ul>
+      <div class="like-gate left">
+        <p>This competition is a Facebook fan exclusive</p>
+        <div class="fb-like"
+             data-href="https://www.facebook.com/sportsbetcomau?rf=119062418113739"
+             data-width="100" data-layout="button" data-action="like"
+             data-show-faces="false" data-share="false"></div>
+      </div>
+      <div class="error">
+        <p></p>
+      </div>
+    </div>
+    <div class="form-footer table">
+      <div class="table-cell middle">
+        <div class="disclaimers">
+          <ul>
+            <li class="checkbox">
+              <span id="checkbox_age" class="icon checkbox checked"
+                    toggle-class="checked"></span>
+              <p>I am of legal age (18+)</p>
+            </li>
+            <li class="checkbox">
+              <span id="checkbox_terms" class="icon checkbox"
+                    toggle-class="checked"></span>
+              <!--<p ng-click="toggleTerms()">I agree to the boring stuff (T&Cs)></p>-->
+              <p><a href="https://help.sportsbet.com.au/app/answers/detail/a_id/16/c/7"
+                    target="_blank">I agree to the boring stuff (T&Cs)</a></p>
+            </li>
+          </ul>
+        </div>
+        <div class="submit">
+          <a href="#" class="button" onclick="return false"
+             ng-click="submitEntry()">SUBMIT &amp; SHARE YOUR TABLE</a>
+        </div>
+      </div>
+    </div>
+
+    <!--<div class="terms" ng-include="terms.html"
+         ng-show="termsVisible"></div>-->
+
+  </div>
+
+</div>

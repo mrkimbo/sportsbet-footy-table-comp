@@ -29,6 +29,7 @@ li {
 }
 a {
   text-decoration: none;
+  color: inherit;
 }
 img {
   padding: 0;
@@ -311,22 +312,26 @@ p {
   left: -5px;
   cursor: pointer;
 }
-.center-bar {
+.lower-content {
   position: relative;
   width: 100%;
-  height: 41px;
   margin: auto;
+}
+.lower-content > * {
+  position: relative;
+  width: 100%;
+}
+.center-bar {
+  height: 41px;
   background-color: #014895;
   line-height: 41px;
 }
-#lower-content {
-  position: relative;
-  width: 100%;
-  margin: auto;
+.center-bar .button {
+  height: 35px;
+  padding-top: 2px;
+  top: 2px;
 }
 #friends {
-  width: 100%;
-  margin: auto;
   background-color: #FFFFFF;
 }
 #friends .search-box {
@@ -464,18 +469,17 @@ p {
   }
 }
 @media screen and (max-height: 320px) {
-  #main {
-    height: auto;
-  }
   .friend-list {
     height: auto !important;
   }
 }
 #entry-form {
-  max-width: 363px;
-  margin: auto;
+  position: absolute;
+  width: 100%;
+  top: 0;
   padding-top: 20px;
   background-color: #FFFFFF;
+  overflow-y: auto;
 }
 #entry-form p {
   color: #001b3b;
@@ -483,8 +487,16 @@ p {
   font-weight: 400;
   line-height: 15px;
 }
+#entry-form .form-container {
+  position: relative;
+  max-width: 440px;
+  margin: auto;
+}
 #entry-form .form > * {
   padding: 0 20px;
+}
+#entry-form .form-fields {
+  text-align: left;
 }
 #entry-form .form-fields input {
   width: 100%;
@@ -502,11 +514,12 @@ p {
   border: 1px solid #FF0000;
 }
 #entry-form .form-footer {
-  background-color: #014895;
+  width: 100%;
   min-height: 143px;
+  background-color: #014895;
 }
 #entry-form .form-footer .table-cell {
-  padding: 0 42px;
+  padding: 0 20px;
 }
 #entry-form .form-footer li > * {
   display: inline-block;
@@ -520,14 +533,28 @@ p {
   color: #FFFFFF;
 }
 #entry-form .like-gate > * {
+  position: relative;
   display: inline-block;
+}
+#entry-form .like-gate p {
+  margin-right: 9px;
+}
+#entry-form .like-gate .fb-like {
+  top: 3px;
+}
+#entry-form .error {
+  min-height: 15px;
+  color: #CC0000;
 }
 #entry-form .disclaimers {
   margin-bottom: 20px;
 }
+#entry-form .disclaimers a {
+  text-decoration: underline;
+}
 #entry-form .button {
-  padding: 6px 12px;
-  font-size: 18px;
+  padding: 8px 12px;
+  font-size: 16px;
 }
 html,
 body {
@@ -538,6 +565,11 @@ body {
 @media screen and (max-width: 970px) {
   #main {
     overflow-y: hidden;
+  }
+}
+@media screen and (max-height: 320px) {
+  #main {
+    height: auto !important;
   }
 }
 .browsehappy {

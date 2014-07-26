@@ -38,15 +38,17 @@ if(competitionIsClosed()) {
 <!--~ CDN Scripts -->
 <script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>
 <script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>
-/*<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>*/
+<!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>-->
 <!-- build:js({.tmp,src}) main.min.js -->
 <script src="js/utils.js"></script>
 <script src="js/app.js"></script>
 <script src="js/directives/resizable.js"></script>
-<script src="js/controllers/mainController.js"></script>
-<script src="js/controllers/landingScreenController.js"></script>
-<script src="js/controllers/selectionScreenController.js"></script>
-<script src="js/controllers/confirmationScreenController.js"></script>
+<script src="js/directives/toggleClass.js"></script>
+<script src="js/controllers/main.js"></script>
+<script src="js/controllers/landingScreen.js"></script>
+<script src="js/controllers/selectionScreen.js"></script>
+<script src="js/controllers/entryForm.js"></script>
+<script src="js/controllers/confirmationScreen.js"></script>
 <script src="js/model/appModel.js"></script>
 <script src="js/model/fbModel.js"></script>
 <script src="js/providers/facebookService.js"></script>

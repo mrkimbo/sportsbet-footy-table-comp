@@ -4,10 +4,13 @@
 @redtext: #FF0000;
 
 #entry-form {
-  max-width        : 363px;
-  margin           : auto;
+  position         : absolute;
+  width            : 100%;
+  top              : 0;
   padding-top      : 20px;
   background-color : #FFFFFF;
+
+  overflow-y       : auto;
 
   p {
     color       : @bluetext;
@@ -16,11 +19,19 @@
     line-height : 15px;
   }
 
+  .form-container {
+    position  : relative;
+    max-width : 440px;
+    margin    : auto;
+  }
+
   .form > * {
     padding : 0 20px;
   }
 
   .form-fields {
+    text-align : left;
+
     input {
       width         : 100%;
       height        : 29px;
@@ -39,11 +50,12 @@
   }
 
   .form-footer {
-    background-color : @lightblue;
+    width            : 100%;
     min-height       : 143px;
+    background-color : @lightblue;
 
     .table-cell {
-      padding : 0 42px;
+      padding : 0 20px;
     }
 
     li > * {
@@ -63,17 +75,35 @@
 
   .like-gate {
     & > * {
-      display : inline-block;
+      position : relative;
+      display  : inline-block;
     }
+
+    p {
+      margin-right : 9px;
+    }
+
+    .fb-like {
+      top : 3px;
+    }
+  }
+
+  .error {
+    min-height : 15px;
+    color      : #CC0000;
   }
 
   .disclaimers {
     margin-bottom : 20px;
+
+    a {
+      text-decoration : underline;
+    }
   }
 
   .button {
-    padding   : 6px 12px;
-    font-size : 18px;
+    padding   : 8px 12px;
+    font-size : 16px;
   }
 
 }

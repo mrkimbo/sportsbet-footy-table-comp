@@ -87,6 +87,10 @@
       }
     },
 
+    _updateUserInfo: function() {
+      log(this._fbModel.userInfo);
+    },
+
     /**
      * Update view elements as per user state:
      * @param ready
@@ -117,6 +121,8 @@
      */
     _showSelectionScreen: function() {
       //log(this + '::showSelectionScreen()');
+      // pre-populate entry form with FB details:
+      this._appModel.applyFBInfo(this._fbModel.userInfo);
       this._appModel.viewState = Config.State.Screen.SELECTION;
     },
 

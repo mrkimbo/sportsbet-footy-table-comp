@@ -67,6 +67,7 @@
       log(this + '::FB:SportsbetPageLiked()');
 
       this.hasLike = true;
+      $rootScope.$digest();
     },
 
     _onPageUnlike: function(href) {
@@ -74,6 +75,7 @@
       log(this + '::FB:SportsbetPageUnliked()');
 
       this.hasLike = false;
+      $rootScope.$digest();
     },
 
     _onStatusChange: function(response) {
@@ -114,6 +116,7 @@
         case 'basic-info':
           this.userInfo = response;
           log(this.userInfo);
+          // ToDo: add basic info to entry form.
           break;
 
         case 'profile-img':

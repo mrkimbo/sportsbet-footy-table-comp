@@ -65,11 +65,15 @@
       </div>
     </div>
 
-    <div class="center-bar">
-      <p>Invite 9 of your Facebook friends!</p>
-    </div>
+    <div class="lower-content">
 
-    <div id="lower-content">
+      <div class="center-bar" ng-switch="tableIsFull()">
+        <p ng-switch-when="false">Invite 9 of your Facebook friends!</p>
+        <div ng-switch-when="true" class="continue">
+          <a href="#" onclick="return false;" class="button"
+             ng-click="showEntryForm()">CONTINUE</a>
+        </div>
+      </div>
 
       <div id="friends">
         <div class="search-box">
@@ -97,7 +101,8 @@
 
       <div id="entry-form"
            ng-include="'html/entryForm.html'"
-           ng-show="tableIsFull()"></div>
+           ng-show="formIsVisible"
+           style="height: {{formHeight}}px;"></div>
 
     </div>
 

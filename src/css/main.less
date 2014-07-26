@@ -1,10 +1,9 @@
 @import "lib/elements";
 @import "lib/common";
 @import "lib/icons";
-
 @import "screens/landing";
 @import "screens/selection";
-@import "screens/form";
+@import "screens/entryForm";
 @import "screens/confirmation";
 
 @darkblue: #001B3B;
@@ -24,8 +23,13 @@ html, body {
   }
 }
 
-// -------------------------- BROWSEHAPPY MESSAGE --------------------------- //
+@media screen and (max-height : 320px) {
+  #main {
+    height : auto !important;
+  }
+}
 
+// -------------------------- BROWSEHAPPY MESSAGE --------------------------- //
 .browsehappy {
   margin     : 0.2em 0;
   background : #CCC;
@@ -34,14 +38,12 @@ html, body {
 }
 
 // -------------------------- FB LIKE BUTTON HACK --------------------------- //
-
 // hide
 .fb-like span {
   overflow : hidden;
 }
 
 // --------------------------- SHARED PAGE ELEMENTS ------------------------- //
-
 #main {
   position   : relative;
   width      : 100%;
