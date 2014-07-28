@@ -99,10 +99,9 @@
       $scope.$watch('windowWidth', angular.bind(this, this._onResize));
       $scope.$watch('windowHeight', angular.bind(this, this._onResize));
 
-      // when entry form content loaded, parse FBML to get like button:
+      // when entry form content loaded, store element refs:
       $scope.$on('$includeContentLoaded', angular.bind(this, function() {
         this._form = this._el[0].querySelector('#entry-form');
-        FB.XFBML.parse();
       }));
 
       $scope.$watch(
@@ -175,6 +174,10 @@
       this._form.scrollTop = 0;
       this._form.style.top = ($scope.windowHeight -
         utils.getElementOffset(this._centerBar).top) + 'px';
+
+      // parse FBML once content is shown to avoid bug when parsing
+      // hidden markup.
+      FB.XFBML.parse();
 
       TweenLite.to(this._form, 0.3, {
         top: 0,
