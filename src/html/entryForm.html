@@ -1,6 +1,6 @@
 <div class="form-container" ng-controller="EntryForm">
 
-  <div class="form">
+  <form name="entryForm" novalidate>
 
     <div class="form-head">
       <p>Fill in the form below to complete your entry.
@@ -12,28 +12,34 @@
       <ul>
         <li class="field">
           <input id="input_first_name" type="text" placeholder="First Name"
+                 placeholder-class="placeholder" required
                  ng-model="appModel.firstName"
-                 ng-change="validateInput(0)"/>
+                 ng-pattern="/^[a-z-]{2,}$/i"/>
         </li>
         <li class="field">
           <input id="input_last_name" type="text" placeholder="Last Name"
+                 placeholder-class="placeholder" required
                  ng-model="appModel.lastName"
-                 ng-change="validateInput(1)"/>
+                 ng-pattern="/[a-z-]{2,}/i"/>
         </li>
         <li class="field">
           <input id="input_email" type="email" placeholder="Email"
-                 ng-model="appModel.email"
-                 ng-change="validateInput(2)"/>
+                 placeholder-class="placeholder" required
+                 ng-model="appModel.email" />
         </li>
         <li class="field">
-          <input id="input_state" type="text" placeholder="State"
+          <select id="input_state" ng-model="appModel.state"
+                  ng-options="state for state in appModel.states" required></select>
+          <!--<input id="input_state" type="text" placeholder="State"
+                 placeholder-class="placeholder" required autocomplete
                  ng-model="appModel.state"
-                 ng-change="validateInput(3)"/>
+                 ng-pattern="/^[a-z]{2,3}$/i"/>-->
         </li>
         <li class="field">
           <input id="input_phone" type="tel" placeholder="Phone Number"
+                 placeholder-class="placeholder" required
                  ng-model="appModel.phone"
-                 ng-change="validateInput(4)"/>
+                 ng-pattern="/^[0-9-]{8,}$/"/>
         </li>
       </ul>
       <div class="like-gate left">
@@ -44,7 +50,7 @@
              data-show-faces="false" data-share="false"></div>
       </div>
       <div class="error">
-        <p></p>
+        <p ng-show="entryForm.$invalid">Please check the highlighted fields above</p>
       </div>
     </div>
     <div class="form-footer table">
@@ -53,13 +59,14 @@
           <ul>
             <li class="checkbox">
               <span id="checkbox_age" class="icon checkbox checked"
-                    toggle-class="checked"></span>
+                    ng-model="ageAccept"
+                    toggleclass="checked"></span>
               <p>I am of legal age (18+)</p>
             </li>
             <li class="checkbox">
               <span id="checkbox_terms" class="icon checkbox"
-                    toggle-class="checked"></span>
-              <!--<p ng-click="toggleTerms()">I agree to the boring stuff (T&Cs)></p>-->
+                    ng-model="termsAccept"
+                    toggleclass="checked"></span>
               <p><a href="https://help.sportsbet.com.au/app/answers/detail/a_id/16/c/7"
                     target="_blank">I agree to the boring stuff (T&Cs)</a></p>
             </li>
@@ -67,14 +74,12 @@
         </div>
         <div class="submit">
           <a href="#" class="button" onclick="return false"
+             ng-class="{disabled: !isEntryComplete()}"
              ng-click="submitEntry()">SUBMIT &amp; SHARE YOUR TABLE</a>
         </div>
       </div>
     </div>
 
-    <!--<div class="terms" ng-include="terms.html"
-         ng-show="termsVisible"></div>-->
-
-  </div>
+  </form>
 
 </div>

@@ -33,6 +33,7 @@
     $scope.filteredFriends = [];
     $scope.friendListHeight = 0;
     $scope.formHeight = 0;
+    $scope.friendListIsVisible = true;
     $scope.formIsVisible = false;
     $scope.clearFilter = function() {
       $scope.friendFilter = '';
@@ -98,6 +99,7 @@
       $scope.$watch('windowWidth', angular.bind(this, this._onResize));
       $scope.$watch('windowHeight', angular.bind(this, this._onResize));
 
+      // when entry form content loaded, parse FBML to get like button:
       $scope.$on('$includeContentLoaded', angular.bind(this, function() {
         this._form = this._el[0].querySelector('#entry-form');
         FB.XFBML.parse();
@@ -163,8 +165,9 @@
       this._appModel.viewState = Config.State.Screen.LANDING;
     },
 
-    showEntryForm: function() {
-      log(this + '::showEntryForm()');
+    showEntryForm: function(evt) {
+      log(this + '::showEntryForm()', evt);
+      if(!evt || (/disabled/).test(evt.target.className)) return;
 
       // ToDo: Ensure form scrolls back to top when re-shown
 
@@ -172,10 +175,14 @@
       this._form.scrollTop = 0;
       this._form.style.top = ($scope.windowHeight -
         utils.getElementOffset(this._centerBar).top) + 'px';
+
       TweenLite.to(this._form, 0.3, {
         top: 0,
         ease: Quad.easeOut,
-        onUpdate: utils.applyCSS
+        onUpdate: utils.applyCSS,
+        onComplete: function() {
+          $scope.friendListIsVisible = false;
+        }
       });
     },
 
@@ -185,12 +192,14 @@
         parseInt(this._form.style.top) > 0
         ) return;
 
+      $scope.friendListIsVisible = true;
       TweenLite.to(this._form, 0.3, {
         top: $scope.windowHeight - utils.getElementOffset(this._centerBar).top,
         ease: Quad.easeOut,
         onUpdate: utils.applyCSS,
         onComplete: function() {
           $scope.formIsVisible = false;
+          $scope.$apply();
         }
       });
     },

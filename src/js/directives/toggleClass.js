@@ -11,20 +11,23 @@
 
   'use strict';
 
-  angular.module('App').directive('toggleClass', function() {
+  angular.module('App').directive('toggleclass', function() {
 
     return {
 
       restrict: 'A',
-      scope: {},
+      scope: {
+        selected: '=ngModel'
+      },
       link: function(scope, element, attrs) {
 
-        var cls = attrs.toggleClass;
-        scope.on = element.hasClass(cls);
+        var cls = attrs.toggleclass;
+        scope.selected = element.hasClass(cls);
 
         element.on('click', function() {
-          scope.on = !scope.on;
-          element.toggleClass(cls, scope.on);
+          scope.selected = !scope.selected;
+          element.toggleClass(cls, scope.selected);
+          scope.$apply();
         });
       }
 

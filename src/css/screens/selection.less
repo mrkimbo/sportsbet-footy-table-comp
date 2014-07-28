@@ -84,6 +84,14 @@
 
     cursor   : pointer;
   }
+
+  .button {
+    display  : none;
+    bottom   : 10px;
+    left     : 100px;
+    position : absolute;
+  }
+
 }
 
 .lower-content {
@@ -238,6 +246,10 @@
 
   #selections {
     height : 412px;
+
+    .button {
+      display : block;
+    }
   }
 
   #friends {
@@ -248,9 +260,8 @@
     }
 
     .friend-list {
-      height       : auto;
-      min-height   : 350px;
-      max-height   : 350px;
+      height       : 388px;
+      max-height   : 388px;
       border-width : 1px;
     }
 

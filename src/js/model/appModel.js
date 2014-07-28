@@ -30,6 +30,11 @@
     this.state = '';
     this.phone = '';
 
+    this.states = [
+      'ACT', 'NT', 'NSW', 'QLD',
+      'SA', 'WA', 'VIC', 'TAS'
+    ];
+
     // seat selections:
     this.selections = new Array(10);
 
@@ -77,6 +82,8 @@
      * @param entry
      */
     saveEntry: function(entry, profileImg) {
+
+      // ToDo: Form Submission to DB
 
       // Create entry data:
       var data = {
@@ -153,6 +160,8 @@
      */
     _onAPIResponse: function(requestType, response) {
       log(this + '::onAPIResponse(' + requestType + ')',response);
+
+      // ToDo:
 
       if(!response.success) {
         this._onAPIError.apply(this, arguments);

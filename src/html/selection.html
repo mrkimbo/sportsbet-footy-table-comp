@@ -61,6 +61,12 @@
               </div>
             </div>
           </div>
+
+          <a href="#" onclick="return false;" class="button"
+             ng-class="{disabled: !tableIsFull()}"
+             ng-show="!formIsVisible"
+             ng-click="showEntryForm($event)">CONTINUE</a>
+
         </div>
       </div>
     </div>
@@ -71,11 +77,11 @@
         <p ng-switch-when="false">Invite 9 of your Facebook friends!</p>
         <div ng-switch-when="true" class="continue">
           <a href="#" onclick="return false;" class="button"
-             ng-click="showEntryForm()">CONTINUE</a>
+             ng-click="showEntryForm($event)">CONTINUE</a>
         </div>
       </div>
 
-      <div id="friends">
+      <div id="friends" ng-show="friendListIsVisible">
         <div class="search-box">
           <div class="field-container" ng-click="focusInput()">
             <input id="search-input" type="text" ng-model="friendFilter"

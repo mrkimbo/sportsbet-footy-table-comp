@@ -25,11 +25,12 @@
     this._fbModel = FBModel;
 
     // scope props:
+    $scope.termsAccept = false;
+    $scope.ageAccept = true;
 
     // scope methods:
-    $scope.validateInput = angular.bind(
-      this._appModel, this._appModel.validateInput
-    );
+    $scope.isEntryComplete = angular.bind(this, this.isEntryComplete);
+    $scope.submitEntry = angular.bind(this, this.submitEntry);
 
     this.init();
   };
@@ -42,17 +43,32 @@
     },
 
     _getElements: function() {
-
+      this._submitBtn = angular.element(this._el[0].querySelector('.button'));
     },
 
     _addListeners: function() {
       var _this = this;
 
-      $scope.$watch(function(){
+      /*$scope.$watch(function() {
         return $scope.tableIsFull();
       }, function(newvalue) {
+        if(!angular.isDefined(newvalue)) return;
         log('tableisFull(): ' + newvalue);
-      });
+
+      });*/
+    },
+
+    isEntryComplete: function() {
+      return $scope.entryForm.$valid &&
+        $scope.ageAccept &&
+        $scope.termsAccept; /*&&
+        this._fbModel.hasLike;*/
+    },
+
+    submitEntry: function() {
+      if (this._submitBtn.hasClass('disabled')) return;
+
+      log(this + '::submitEntry()');
     },
 
     toggleTerms: function() {
