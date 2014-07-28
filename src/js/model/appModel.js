@@ -13,14 +13,6 @@
 
   var APIService, Config, $rootScope, $timeout;
 
-  var Fields = {
-    FIRST_NAME: 0,
-    LAST_NAME: 1,
-    EMAIL: 2,
-    STATE: 3,
-    PHONE: 4
-  };
-
   var AppModel = function(_$rootScope, _$timeout, _APIService, _Config) {
 
     APIService = _APIService;
@@ -67,11 +59,10 @@
      * @param {Object} fbInfo
      */
     applyFBInfo: function(fbInfo) {
-      log(this + '::applyFBInfo()',fbInfo);
+      //log(this + '::applyFBInfo()',fbInfo);
       this.firstName = fbInfo.first_name;
       this.lastName = fbInfo.last_name;
       this.email = fbInfo.email;
-      log(this);
     },
 
     /**
@@ -79,31 +70,6 @@
      */
     checkForEntry: function() {
       APIService.checkForEntry();
-    },
-
-    validateInput: function(idx) {
-      switch(idx) {
-        case Fields.FIRST_NAME:
-          this.firstName = this._sanitizeString(this.firstName);
-          return this.firstName.length >= 2;
-
-        case Fields.LAST_NAME:
-          this.lastName = this._sanitizeString(this.lastName);
-          return this.lastName.length >= 2;
-
-        case Fields.EMAIL:
-          break;
-
-        case Fields.STATE:
-          break;
-
-        case Fields.PHONE:
-          break;
-      }
-    },
-
-    _sanitizeString: function(value) {
-      return value.replace(/\W/g,'');
     },
 
     /**
