@@ -1,6 +1,8 @@
 <?
 require "api/lib/validation.php";
 
+session_start();
+
 // check competition is still running:
 if(competitionIsClosed()) {
   header('Location: /closed.html');
@@ -36,8 +38,8 @@ if(competitionIsClosed()) {
 </div>
 
 <!--~ CDN Scripts -->
-<!--<script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>
-<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
+<!--<script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>-->
+<!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
 <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>-->
 
 <!-- temp local scripts -->
@@ -51,7 +53,6 @@ if(competitionIsClosed()) {
 <script src="js/app.js"></script>
 <script src="js/directives/resizable.js"></script>
 <script src="js/directives/toggleclass.js"></script>
-<script src="js/directives/autocomplete.js"></script>
 <script src="js/controllers/main.js"></script>
 <script src="js/controllers/landingScreen.js"></script>
 <script src="js/controllers/selectionScreen.js"></script>
