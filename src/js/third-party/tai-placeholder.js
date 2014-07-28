@@ -26,34 +26,36 @@
 
 /*global angular*/
 (function (undef) {
-    "use strict";
+
+    'use strict';
 
     var propName, needsShimByNodeName;
 
     propName = 'placeholder';
     needsShimByNodeName = {};
 
-    angular.module("taiPlaceholder", []).directive("placeholder", [
-        "$document",
+    angular.module('taiPlaceholder', []).directive('placeholder', [
+        '$document',
         function ($document) {
             // Determine if we need to perform the visual shimming
             angular.forEach([ 'INPUT', 'TEXTAREA' ], function (val) {
-                needsShimByNodeName[val] = $document[0].createElement(val)[propName] === undef;
+                needsShimByNodeName[val] = $document[0]
+                  .createElement(val)[propName] === undef;
             });
 
             return {
-                require: "ngModel",
-                restrict: "A",
+                require: 'ngModel',
+                restrict: 'A',
                 link: function ($scope, $element, $attributes, $controller) {
                     var className, currentValue, text;
 
                     text = $attributes[propName];
-                    className = $attributes[propName + "Class"] || propName;
+                    className = $attributes[propName + 'Class'] || propName;
 
                     // This does the class toggling depending on if there
                     // is a value or not.
                     $scope.$watch($attributes.ngModel, function (newVal) {
-                        currentValue = newVal || "";
+                        currentValue = newVal || '';
 
                         if (!currentValue) {
                             $element.addClass(className);
@@ -64,16 +66,20 @@
 
                     if (needsShimByNodeName[$element[0].nodeName]) {
                         // These bound events handle user interaction
-                        $element.bind("focus", function () {
-                            if (currentValue === "") {
+                        $element.bind('focus', function () {
+                            if (currentValue === '') {
                                 // Remove placeholder text
-                                $element.val("");
+                                $element.val('');
+                            } else {
+                              $element.val($element.val());
                             }
                         });
-                        $element.bind("blur", function () {
-                            if ($element.val() === "") {
+                        $element.bind('blur', function () {
+                            if ($element.val() === '') {
                                 // Add placeholder text
                                 $element.val(text);
+                            } else {
+                              $element.val($element.val());
                             }
                         });
 
