@@ -40,6 +40,7 @@ if(competitionIsClosed()) {
 <script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>
 <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>-->
 <!-- build:js({.tmp,src}) main.min.js -->
+<script src='js/third-party/tai-placeholder.js'></script>
 <script src="js/utils.js"></script>
 <script src="js/app.js"></script>
 <script src="js/directives/resizable.js"></script>

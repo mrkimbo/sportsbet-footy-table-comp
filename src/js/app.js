@@ -3,7 +3,7 @@
 
 var app;
 
-app = angular.module('App', ['ngTouch']).config(
+app = angular.module('App', ['ngTouch', 'taiPlaceholder']).config(
   function($logProvider/*, $routeProvider*/) {
     'use strict';
 
