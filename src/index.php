@@ -36,15 +36,22 @@ if(competitionIsClosed()) {
 </div>
 
 <!--~ CDN Scripts -->
-<script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>
-<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>
+<!--<script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>
+<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
 <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>-->
+
+<!-- temp local scripts -->
+<script src="js/third-party/angular.min.js"></script>
+<script src="js/third-party/angular-touch.min.js"></script>
+<script src="js/third-party/TweenLite.min.js"></script>
+
 <!-- build:js({.tmp,src}) main.min.js -->
 <script src='js/third-party/tai-placeholder.js'></script>
 <script src="js/utils.js"></script>
 <script src="js/app.js"></script>
 <script src="js/directives/resizable.js"></script>
-<script src="js/directives/toggleClass.js"></script>
+<script src="js/directives/toggleclass.js"></script>
+<script src="js/directives/autocomplete.js"></script>
 <script src="js/controllers/main.js"></script>
 <script src="js/controllers/landingScreen.js"></script>
 <script src="js/controllers/selectionScreen.js"></script>
