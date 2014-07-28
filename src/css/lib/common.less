@@ -48,9 +48,12 @@ input, select {
   display : none !important;
 }
 
+*:not(input.field) {
+  .user-select(none);
+}
+
 * {
   .box-sizing(border-box);
-  .user-select(none);
 
   &:focus {
     outline : none;
