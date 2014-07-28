@@ -115,8 +115,6 @@
       switch(requestType) {
         case 'basic-info':
           this.userInfo = response;
-          log(this.userInfo);
-          // ToDo: add basic info to entry form.
           break;
 
         case 'profile-img':

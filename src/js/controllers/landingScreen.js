@@ -55,10 +55,12 @@
     },
 
     _addListeners: function() {
-      // watch facebook user state:
+      // watch facebook user state and fb basic info:
       $scope.$watch(
-        'fbModel.state',
-        angular.bind(this, this._onFBStatusChanged)
+        'fbModel.state', angular.bind(this, this._onFBStatusChanged)
+      );
+      $scope.$watch(
+        'fbModel.userInfo', angular.bind(this, this._onFBStatusChanged)
       );
       $scope.$watch('windowWidth', angular.bind(this, this._onResize));
       $scope.$watch('windowHeight', angular.bind(this, this._onResize));
@@ -74,7 +76,7 @@
     },
 
     /**
-     * Handle changed in user's Facebook status:
+     * Handle changed in user's Facebook status or basic info load:
      * @private
      */
     _onFBStatusChanged: function() {
@@ -83,12 +85,8 @@
       if(this._fbModel.isAuthorised() && this._enterBtnClicked) {
         this._showSelectionScreen();
       } else {
-        this._updateEnterBtn(true);
+        this._updateEnterBtn();
       }
-    },
-
-    _updateUserInfo: function() {
-      log(this._fbModel.userInfo);
     },
 
     /**
@@ -96,8 +94,15 @@
      * @param ready
      * @private
      */
-    _updateEnterBtn: function(ready) {
+    _updateEnterBtn: function() {
       //log('this.updateEnterBtn()');
+      var ready = true;
+      if(this._fbModel.isAuthorised()) {
+        ready = this._fbModel.userInfo !== null;
+      } else {
+        ready = this._fbModel.state !== Config.State.FB.NOT_SET;
+      }
+
       this._enterBtn.text(ready ? 'GET STARTED' : 'LOADING...');
       this._enterBtn.toggleClass('disabled', !ready);
     },
@@ -106,6 +111,7 @@
      * Handle enter button clicks
      */
     onEnterBtnClick: function() {
+      if(this._enterBtn.hasClass('disabled')) return;
       this._enterBtnClicked = true;
 
       if(this._fbModel.isAuthorised()) {
