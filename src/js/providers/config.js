@@ -49,14 +49,8 @@ angular.module('App').value('Config', {
   },
 
   Event: {
-    AppModel: {
-      UPDATE        : 'Event:AppModel:Update'
-    },
-    FBModel: {
-      READY         : 'Event:Facebook:Ready',
-      STATUS_CHANGED: 'Event:Facebook:StatusChanged',
-      UPDATE        : 'Event:FBModel:Update'
-    }
+    ALERT_SHOW: 'Alert:Show',
+    ALERT_HIDE: 'Alert:Hide'
   }
 
 });

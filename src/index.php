@@ -37,6 +37,8 @@ if(competitionIsClosed()) {
   <div resizable id="content" ng-include="getCurrentScreen()"></div>
 </div>
 
+<div alert></div>
+
 <!--~ CDN Scripts -->
 <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>-->
 <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
@@ -51,6 +53,7 @@ if(competitionIsClosed()) {
 <script src='js/third-party/tai-placeholder.js'></script>
 <script src="js/utils.js"></script>
 <script src="js/app.js"></script>
+<script src="js/directives/alert.js"></script>
 <script src="js/directives/resizable.js"></script>
 <script src="js/directives/toggleclass.js"></script>
 <script src="js/controllers/main.js"></script>
