@@ -31,6 +31,13 @@ if(is_null($fb_id)) {
 
 // Grab Command from request and execute:
 switch(getCommand()) {
+
+  case 'retrieve':
+    $result = retrieveEntry($fb_id);
+    addToOutput('data', $result);
+    $success = true;
+    break;
+
   case 'insert':
     $vars = array(
       "first_name" => FILTER_SANITIZE_SPECIAL_CHARS,
@@ -38,7 +45,8 @@ switch(getCommand()) {
       "phone" => FILTER_SANITIZE_SPECIAL_CHARS,
       "state" => FILTER_SANITIZE_SPECIAL_CHARS,
       "email" => FILTER_SANITIZE_EMAIL,
-      "selections" => FILTER_SANITIZE_SPECIAL_CHARS
+      "selections" => FILTER_SANITIZE_SPECIAL_CHARS,
+      "avatars" => FILTER_UNSAFE_RAW
     );
     $params = getParams($vars);
 
@@ -49,32 +57,11 @@ switch(getCommand()) {
     } else {
       $success = insertEntry($fb_id, $params);
     }
-    break;
 
-  case 'update':
-    $vars = array(
-      "first_name" => FILTER_SANITIZE_SPECIAL_CHARS,
-      "last_name" =>  FILTER_SANITIZE_SPECIAL_CHARS,
-      "phone" => FILTER_SANITIZE_SPECIAL_CHARS,
-      "state" => FILTER_SANITIZE_SPECIAL_CHARS,
-      "email" => FILTER_SANITIZE_EMAIL,
-      "selections" => FILTER_SANITIZE_SPECIAL_CHARS
-    );
-    $params = getParams($vars);
-    $success = updateEntry($fb_id, $params);
-    break;
+    // if errors generated from insert/update, quit here:
+    if(hasErrors()) writeResponse($success);
 
-  case 'retrieve':
-    $result = retrieveEntry($fb_id);
-    addToOutput('data', $result);
-    $success = true;
-    break;
-
-  case 'image':
-    $vars = array(
-      "avatars" => FILTER_UNSAFE_RAW
-    );
-    $params = getParams($vars);
+    // Generate image:
     $result = generateEntryImage($fb_id, $params);
     addToOutput('data', $result);
     $success = !is_null($result);

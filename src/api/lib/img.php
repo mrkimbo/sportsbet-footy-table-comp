@@ -12,17 +12,19 @@
 // ---------------------------- IMAGE GENERATION ---------------------------- //
 
 $rootFolder = realpath('./img');
+$cols = array(30,94,169,246,322,386);
+$rows = array(141,220,296);
 $positions = array(
-  array(93,104),
-  array(169,104),
-  array(246,104),
-  array(321,104),
-  array(30,171),
-  array(387,171),
-  array(93,234),
-  array(169,234),
-  array(246,234),
-  array(321,234)
+  array($cols[1],$rows[0]),
+  array($cols[2],$rows[0]),
+  array($cols[3],$rows[0]),
+  array($cols[4],$rows[0]),
+  array($cols[0],$rows[1]),
+  array($cols[5],$rows[1]),
+  array($cols[1],$rows[2]),
+  array($cols[2],$rows[2]),
+  array($cols[3],$rows[2]),
+  array($cols[4],$rows[2])
 );
 
 function generateEntryImage($fb_id, $params) {
@@ -58,9 +60,7 @@ function generateEntryImage($fb_id, $params) {
 function addAvatar($template, $url, $x, $y) {
   //debug('avatar', $url);
   $img = new Imagick();
-  //debug('addAvatar', filter_var($url, FILTER_SANITIZE_URL));
   try {
-    //$img->readImage(filter_var($url, FILTER_SANITIZE_URL));
     $img->readImage(rawurldecode($url));
     $template->compositeImage($img, Imagick::COMPOSITE_DEFAULT, $x, $y);
   } catch(Exception $err) {
