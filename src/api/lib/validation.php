@@ -59,7 +59,7 @@ function validate($name, $value) {
     case 'selections':
       // check entries are all ints and has at least 10 selections:
       if(!isValidEntry($value)) {
-        error(4, "Param {$name} is not a valid email, numeric entry of at least 10 items");
+        error(4, "Param {$name} contains less than 10 items");
       }
       break;
 
@@ -102,7 +102,7 @@ function isNumeric($val) {
 
 // check entries are all ints and there are 10 of them.
 function isValidEntry($val) {
-  return isNumeric(preg_replace('/,/','',$val)) && count(explode(',', $val)) == 10;
+  return count(explode(',', $val)) == 10;
 }
 
 function isValidURL($val) {
