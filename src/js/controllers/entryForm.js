@@ -49,6 +49,8 @@
     _addListeners: function() {
       var _this = this;
 
+      // ToDo: Highlight errors on field blur
+
       /*$scope.$watch(function() {
         return $scope.tableIsFull();
       }, function(newvalue) {
@@ -61,14 +63,16 @@
     isEntryComplete: function() {
       return $scope.entryForm.$valid &&
         $scope.ageAccept &&
-        $scope.termsAccept; /*&&
-        this._fbModel.hasLike;*/
+        $scope.termsAccept &&
+        this._appModel.entryComplete() &&
+        this._fbModel.hasLike;
     },
 
     submitEntry: function() {
       if (this._submitBtn.hasClass('disabled')) return;
-
       log(this + '::submitEntry()');
+
+      this._appModel.save();
     },
 
     toggleTerms: function() {

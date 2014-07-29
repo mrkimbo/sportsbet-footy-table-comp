@@ -27,26 +27,12 @@ angular.module('App').service('APIService', function(
    * for pre-existing entry.
    * @param {Object} entry
    */
-  this.save = function(entry, images) {
+  this.save = function(entry) {
     log(this + '::save()');
 
-    $q.all(
-      $http(createPayload('insert', entry)),
-      $http(createPayload('image', { 'avatars': images }))
-    ).then(
-      function(results) {
-        log('all complete');
-      }
-    );
-
-    /*$http(createPayload('insert', entry))
-      .success(angular.bind(this, _onAPISuccess, 'retrieve'))
-      .error(angular.bind(this, _onAPIError, 'retrieve'));
-
-    $http(createPayload('image', images))
-      .success(angular.bind(this, _onAPISuccess, 'retrieve'))
-      .error(angular.bind(this, _onAPIError, 'retrieve'));*/
-
+    $http(createPayload('insert', entry))
+      .success(angular.bind(this, _onAPISuccess, 'save'))
+      .error(angular.bind(this, _onAPIError, 'save'));
   };
 
   /**
@@ -77,7 +63,8 @@ angular.module('App').service('APIService', function(
    * @return {Object}
    */
   function createPayload(action, data) {
-    return angular.extend(config, {
+    var obj = angular.copy(config);
+    return angular.extend(obj, {
       data: angular.extend(data||{}, { 'action': action })
     });
   }

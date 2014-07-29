@@ -165,19 +165,26 @@
     },
 
     showEntryForm: function(evt) {
-      log(this + '::showEntryForm()', evt);
+      log(this + '::showEntryForm()');
       if(!evt || (/disabled/).test(evt.target.className)) return;
 
       // ToDo: Ensure form scrolls back to top when re-shown
+      // ToDo: Prevent scroll bars when showing/hiding form
 
       $scope.formIsVisible = true;
-      this._form.scrollTop = 0;
-      this._form.style.top = ($scope.windowHeight -
-        utils.getElementOffset(this._centerBar).top) + 'px';
 
-      // parse FBML once content is shown to avoid bug when parsing
-      // hidden markup.
-      FB.XFBML.parse();
+      // wrap in timeout as scrolltop will only work if content is displayed.
+      $timeout(
+        angular.bind(this, function() {
+          this._form.scrollTop = 0;
+          this._form.style.top = ($scope.windowHeight -
+            utils.getElementOffset(this._centerBar).top) + 'px';
+
+          // parse FBML once content is shown to avoid bug when parsing
+          // hidden markup.
+          FB.XFBML.parse();
+        })
+      );
 
       TweenLite.to(this._form, 0.3, {
         top: 0,

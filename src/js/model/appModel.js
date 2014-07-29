@@ -68,6 +68,10 @@
       this.firstName = fbInfo.first_name;
       this.lastName = fbInfo.last_name;
       this.email = fbInfo.email;
+
+      // ** DEV **
+      this.phone = '0980124019284';
+      this.state = 'WA';
     },
 
     /**
@@ -77,32 +81,47 @@
       APIService.checkForEntry();
     },
 
+    entryComplete: function() {
+      return this.tableIsFull() &&
+        this.firstName !== '' &&
+        this.lastName !== '' &&
+        this.email !== '' &&
+        this.state !== '' &&
+        this.phone !== '';
+    },
+
     /**
      * Save entry to DB.
      * @param entry
      */
-    saveEntry: function(entry, profileImg) {
-
-      // ToDo: Form Submission to DB
+    save: function(entry, profileImg) {
 
       // Create entry data:
+      var names = [], images = [];
+      angular.forEach(this.selections, function(item) {
+        names.push(item.name);
+        images.push(item.img);
+      });
       var data = {
         first_name: this.firstName,
         last_name: this.lastName,
         email: this.email,
         state: this.state,
         phone: this.phone.replace(/[^0-9]/g, ''),
-        selections: this.selections.join(',')
+        selections: names.join(','),
+        avatars: images.join(',')
       };
 
-      // Create avatar data for image generation:
-      var images = [];
-      angular.forEach(this.selections, function(item) {
-        images.push(item.img);
+      // Show user alert to confirm submission initiated:
+      $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
+        title: 'Submitting Entry',
+        message: 'Please wait while we save your entry.',
+        state: 'loader'
       });
 
-      // ToDo: Use promise here?
-      APIService.save(data, images);
+      log(this + '::save()', data);
+
+      APIService.save(data);
     },
 
     /**
@@ -135,10 +154,6 @@
       return false;
     },
 
-    _getAvatars: function() {
-
-    },
-
     /**
      * Find first available seat at the table.
      * @return {number}
@@ -161,12 +176,18 @@
     _onAPIResponse: function(requestType, response) {
       log(this + '::onAPIResponse(' + requestType + ')',response);
 
-      // ToDo:
-
+      // handle failed process:
       if(!response.success) {
         this._onAPIError.apply(this, arguments);
         return;
       }
+
+      // entry saved, store image page and show confirmation page:
+      //this.entryImagePath = response.
+
+      // hide alert and navigate:
+      //$rootScope.$broadcast(Config.Event.ALERT_HIDE);
+      //this.viewState = Config.State.Screen.CONFIRMATION;
     },
 
     /**
@@ -178,7 +199,13 @@
     _onAPIError: function(responseType, response) {
       log(this + '::onAPIError()',arguments);
 
-      // ToDo: handle API non-authentication error
+      // ToDo: handle API error response
+      $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
+        title: 'Error',
+        message: 'Sorry, there was a problem saving your entry.<br/>' +
+          'Please try again',
+        state: 'button'
+      });
 
     },
 
