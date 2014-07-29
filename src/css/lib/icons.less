@@ -7,7 +7,6 @@
    usage: <span class="{-spritename-} sprite"></span>
 
    replace {-spritename-} with the sprite you like to use
-
 */
 
 .icon {
@@ -28,32 +27,40 @@
     }
   }
 
+  &.clear {
+    width:20px;
+    height:19px;
+    background-position: -36px -2px;
+  }
+
+  &.close {
+    width:22px;
+    height:22px;
+    background-position: -58px -2px;
+  }
+
   &.radio {
-    width               : 22px;
-    height              : 22px;
-    background-position : -58px -2px;
+    width               : 14px;
+    height              : 14px;
+    background-position : -130px -2px;
 
     &.selected {
-      width               : 22px;
-      height              : 22px;
-      background-position : -82px -2px;
+      width               : 14px;
+      height              : 14px;
+      background-position : -146px -2px;
     }
   }
 
-  &.clear {
-    width               : 20px;
-    height              : 19px;
-    background-position : -36px -2px;
-  }
   &.remove {
     width               : 24px;
     height              : 25px;
-    background-position : -138px -2px;
+    background-position : -162px -2px;
   }
+
   &.search {
     width               : 16px;
     height              : 16px;
-    background-position : -164px -2px;
+    background-position : -188px -2px;
   }
 }
 
@@ -61,14 +68,14 @@
 @media screen and (min-width : 970px ) {
 
   .icon.radio {
-    width               : 14px;
-    height              : 14px;
-    background-position : -106px -2px;
+    width               : 22px;
+    height              : 22px;
+    background-position : -82px -2px;
 
     &.selected {
-      width               : 14px;
-      height              : 14px;
-      background-position : -122px -2px;
+      width               : 22px;
+      height              : 22px;
+      background-position : -106px -2px;
     }
   }
 }
