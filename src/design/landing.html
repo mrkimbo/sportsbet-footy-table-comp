@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Design Harness</title>
+  <base href="/" />
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <link href='http://fonts.googleapis.com/css?family=Roboto:400,900' rel='stylesheet' type='text/css' />
+  <script src="../js/third-party/angular.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="../css/main.css"/>
+</head>
+<body>
+
+<!--~ CONTENT -->
+<div id="main">
+  <div id="content">
+
+
+    <div id="landing-screen" ng-controller="LandingScreenController">
+      <div class="header">
+        <img src="img/sb-logo.png" />
+        <img src="img/footyshow-logo.png" />
+      </div>
+      <div class="title-img"><img src="img/entry-title.png"/></div>
+
+      <div class="footer table">
+        <div class="table-cell">
+          <p>We're sharing the spoils with our Facebook fans.</p>
+          <p>Enter the draw to win our table at The Footy Show’s night of nights!</p>
+          <p>All you need to do is pick nine mates to join you.</p>
+          <a href="#" class="button" onclick="return false"
+             ng-click="enterApp()">LOADING...</a>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</div>
+
+</body>
+</html>
