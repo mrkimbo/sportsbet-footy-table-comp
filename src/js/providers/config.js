@@ -49,8 +49,9 @@ angular.module('App').value('Config', {
   },
 
   Event: {
-    ALERT_SHOW: 'Alert:Show',
-    ALERT_HIDE: 'Alert:Hide'
+    ALERT_SHOW        : 'Alert:Show',
+    ALERT_HIDE        : 'Alert:Hide',
+    FB_MODEL_UPDATED  : 'FBModel:Updated'
   }
 
 });

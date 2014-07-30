@@ -198,7 +198,6 @@
           $rootScope.$broadcast(Config.Event.ALERT_HIDE);
           this.viewState = Config.State.Screen.CONFIRMATION;
           break;
-
       }
     },
 

@@ -58,8 +58,18 @@
         log('tableisFull(): ' + newvalue);
 
       });*/
+
+      $scope.$on(
+        Config.Event.FB_MODEL_UPDATED,
+        angular.bind(this, this._onFBModelUpdated)
+      );
+
     },
 
+    /**
+     * Check if we have a complete entry
+     * @return {boolean}
+     */
     isEntryComplete: function() {
       return $scope.entryForm.$valid &&
         $scope.ageAccept &&
@@ -68,17 +78,38 @@
         this._fbModel.hasLike;
     },
 
+    /**
+     * Request extended permissions if required and submit entry
+     */
     submitEntry: function() {
       if (this._submitBtn.hasClass('disabled')) return;
       log(this + '::submitEntry()');
 
-      this._appModel.save();
+      if(this._fbModel.canPost) {
+        this._appModel.save();
+      } else {
+        this._fbModel.requestPublishPerms();
+      }
     },
 
-    toggleTerms: function() {
-      $scope.termsVisible = !$scope.termsVisible;
+    /**
+     * Watcher for fbModel.canPost
+     * @param {boolean=} newvalue
+     * @private
+     */
+    _onFBModelUpdated: function(evt, type) {
+      //log(this + '::onFBModelUpdated(' + type + ')',arguments);
+      if(type === 'perms') {
+        if(this.isEntryComplete()) {
+          this._appModel.save();
+        }
+      }
     },
 
+    /**
+     * Class identifier
+     * @return {string}
+     */
     toString: function() {
       return 'EntryForm';
     }

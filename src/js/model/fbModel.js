@@ -83,6 +83,13 @@
 
       switch(response.status.toLowerCase()) {
         case 'connected':
+          // if already authorised, then this is a ext permissions request
+          // callback
+          if(this.isAuthorised()) {
+            FBService.checkPermissions();
+            return;
+          }
+
           this.accessToken = response.authResponse.accessToken;
           this.state = Config.State.FB.APP_AUTH;
 
@@ -124,7 +131,7 @@
         case 'friends':
           this.friends = response.data;
           if(response.paging.hasOwnProperty('next')) {
-            // ToDo: Do I need to handle paged friend response?
+            // ToDo: necessary to handle paged friend response?
           }
           break;
 
@@ -141,6 +148,8 @@
           this.hasLike = response.data.length >= 1;
           break;
       }
+
+      $rootScope.$broadcast(Config.Event.FB_MODEL_UPDATED, requestType);
     },
 
     _onAPIError: function(responseType, response) {
@@ -173,6 +182,10 @@
 
     login: function() {
       FBService.login(basicPermissions);
+    },
+
+    requestPublishPerms: function() {
+      FBService.login(extendedPermissions);
     },
 
     logout: function() {
