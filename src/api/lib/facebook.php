@@ -100,6 +100,9 @@ function getFBUserId() {
     $session->validate();
   } catch (Exception $ex) {
 
+    debug('session', $_SESSION['fb-session']);
+    debug('cookie', $_COOKIE['fbsr_604792542973649']);
+
     // invalid or no session - clear any stored values and exit:
     killSession();
     return NULL;
