@@ -17,7 +17,8 @@ if(competitionIsClosed()) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
   <script type="text/javascript" src="https://connect.facebook.net/en_US/sdk.js"></script>
   <!--~ AngularJS included in head so it can manage element visibility during page-load/initial setup -->
-  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.20/angular.min.js"></script>
+  <!--<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.20/angular.min.js"></script>-->
+  <script src="js/third-party/angular.min.js"></script>
   <link href='http://fonts.googleapis.com/css?family=Roboto:400,900' rel='stylesheet' type='text/css' />
 
   <!-- build:css style.min.css -->
@@ -45,7 +46,6 @@ if(competitionIsClosed()) {
 <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>-->
 
 <!-- temp local scripts -->
-<script src="js/third-party/angular.min.js"></script>
 <script src="js/third-party/angular-touch.min.js"></script>
 <script src="js/third-party/TweenLite.min.js"></script>
 
