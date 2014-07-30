@@ -71,9 +71,10 @@
       </div>
     </div>
 
-    <div class="lower-content">
+    <div class="lower-content" style="height: {{contentHeight}}px;">
 
-      <div class="center-bar" ng-switch="tableIsFull()">
+      <div class="center-bar" ng-show="!formIsVisible"
+           ng-switch="tableIsFull()">
         <p ng-switch-when="false">Invite 9 of your Facebook friends!</p>
         <div ng-switch-when="true" class="continue">
           <a href="#" onclick="return false;" class="button"
@@ -81,7 +82,7 @@
         </div>
       </div>
 
-      <div id="friends" ng-show="friendListIsVisible">
+      <div id="friends" ng-show="!formIsVisible">
         <div class="search-box">
           <div class="field-container" ng-click="focusInput()">
             <input id="search-input" type="text" ng-model="friendFilter"
@@ -91,7 +92,7 @@
                  ng-click="clearFilter()"></div>
           </div>
         </div>
-        <div class="friend-list" style="height: {{friendListHeight}}px;">
+        <div class="friend-list" style="height: {{listHeight}}px;">
           <ul class="table">
             <li class="friend-item table-row" ng-repeat="friend in filteredFriends"
                 ng-click="toggleFriend(friend)" ng-class="{selected: isFriendSelected(friend.id)}">
@@ -106,9 +107,10 @@
       </div>
 
       <div id="entry-form"
-           ng-include="'html/entryForm.html'"
+           ng-cloak
            ng-show="formIsVisible"
-           style="height: {{formHeight}}px;"></div>
+           ng-include="'html/entryForm.html'"
+           style="height: {{contentHeight}}px;"></div>
 
     </div>
 

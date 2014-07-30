@@ -5,7 +5,8 @@
 @import "screens/landing";
 @import "screens/selection";
 @import "screens/entryForm";
-@import "screens/confirmation";
+@import "screens/confirm";
+@import "screens/closed";
 
 @darkblue: #001B3B;
 @lightblue: #014895;
@@ -19,9 +20,9 @@ html, body {
 }
 
 @media screen and (max-width : 970px) {
-  #main {
+  /*#main {
     overflow-y : hidden;
-  }
+  }*/
 }
 
 @media screen and (max-height : 320px) {
@@ -54,17 +55,6 @@ html, body {
   margin     : auto;
 
   text-align : center;
-
-  .title-img {
-    position : relative;
-  }
-
-  .footer {
-    position         : relative;
-    width            : 100%;
-    height           : 170px;
-    background-color : @darkblue;
-  }
 }
 
 #content, *[id$=screen] {

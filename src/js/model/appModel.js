@@ -155,6 +155,13 @@
     },
 
     /**
+     * Check server fb authentication status:
+     */
+    verifySession: function() {
+      APIService.verifySession();
+    },
+
+    /**
      * Find first available seat at the table.
      * @return {number}
      * @private
@@ -182,12 +189,17 @@
         return;
       }
 
-      // entry saved, store image page and show confirmation page:
-      //this.entryImagePath = response.
+      switch(requestType) {
+        case 'save':
+          // entry saved, store image page and show confirmation page:
+          this.entryImagePath = response.data;
 
-      // hide alert and navigate:
-      //$rootScope.$broadcast(Config.Event.ALERT_HIDE);
-      //this.viewState = Config.State.Screen.CONFIRMATION;
+          // hide alert and navigate:
+          $rootScope.$broadcast(Config.Event.ALERT_HIDE);
+          this.viewState = Config.State.Screen.CONFIRMATION;
+          break;
+
+      }
     },
 
     /**

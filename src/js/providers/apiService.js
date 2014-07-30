@@ -8,7 +8,7 @@
 /* global angular, log */
 
 angular.module('App').service('APIService', function(
-  $rootScope, $q, $http, Config) {
+  $rootScope, $q, $http, $timeout, Config) {
 
   'use strict';
 
@@ -46,6 +46,14 @@ angular.module('App').service('APIService', function(
       .error(angular.bind(this, _onAPIError, 'retrieve'));
   };
 
+  this.verifySession = function() {
+    log(this + '::verifySession()');
+
+    $http(createPayload('verify'))
+      .success(angular.bind(this, _onAPISuccess, 'verify'))
+      .error(angular.bind(this, _onAPIError, 'verify'));
+  };
+
   /**
    * Class identifier
    * @return {string}
@@ -77,8 +85,12 @@ angular.module('App').service('APIService', function(
    * @private
    */
   function _onAPISuccess(type, data) {
-    this.apiSuccessHandler.apply(null, arguments);
-    $rootScope.$digest();
+    var _this = this;
+    $timeout(function() {
+      $rootScope.$apply(
+        _this.apiSuccessHandler.call(null, type, data)
+      );
+    });
   }
 
   /**
@@ -89,8 +101,12 @@ angular.module('App').service('APIService', function(
    * @private
    */
   function _onAPIError(type, data) {
-    this.apiErrorHandler.apply(null, arguments);
-    $rootScope.$digest();
+    var _this = this;
+    $timeout(function() {
+      $rootScope.$apply(
+        _this.apiErrorHandler.call(null, type, data)
+      );
+    });
   }
 
 });

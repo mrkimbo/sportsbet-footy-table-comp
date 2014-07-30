@@ -11,16 +11,18 @@
 
   'use strict';
 
-  var Config, $timeout, $scope;
+  var Config, $timeout, $scope, $rootScope;
 
   function LandingScreenController(
-    _$scope, $element, _$timeout, _Config, FBModel, AppModel, Metrics
+    _$scope, $element, _$timeout, _Config, FBModel, AppModel,
+    Metrics, _$rootScope
     ) {
 
     // globals:
     Config = _Config;
     $scope = _$scope;
     $timeout = _$timeout;
+    $rootScope = _$rootScope;
 
     // class props:
     this._el = $element;
@@ -32,12 +34,21 @@
     $scope.enterApp = angular.bind(this, this.onEnterBtnClick);
 
     this.init();
+
+    // show loading message:
+    /*$rootScope.$broadcast(Config.Event.ALERT_SHOW, {
+      title: 'Loading',
+      message: 'Checking facebook information...',
+      state: 'loader'
+    });*/
   }
 
   LandingScreenController.prototype = {
 
     init: function() {
       log(this + '::init() - fb state: ' + this._fbModel.state);
+
+      /*this._startTime = new Date().getTime();*/
 
       this._getElements();
       this._addListeners();
@@ -105,7 +116,22 @@
 
       this._enterBtn.text(ready ? 'GET STARTED' : 'LOADING...');
       this._enterBtn.toggleClass('disabled', !ready);
+
+      /*if(ready) {
+        this._hideAlert();
+      }*/
     },
+
+    /*_hideAlert: function() {
+      log(this + '::hideAlert()');
+      //if(new Date().getTime() - this._startTime < 3000) {
+      //  setTimeout(angular.bind(this, this._hideAlert), 500);
+      //  return;
+      //}
+
+      $rootScope.$broadcast(Config.Event.ALERT_HIDE);
+
+    },*/
 
     /**
      * Handle enter button clicks
@@ -140,7 +166,8 @@
 
   LandingScreenController.$inject = [
     '$scope', '$element', '$timeout',
-    'Config', 'FBModel',  'AppModel', 'Metrics'
+    'Config', 'FBModel',  'AppModel',
+    'Metrics', '$rootScope'
   ];
   angular.module('App').controller(
     'LandingScreenController', LandingScreenController

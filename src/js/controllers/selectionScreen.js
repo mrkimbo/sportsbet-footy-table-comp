@@ -11,15 +11,16 @@
 
   'use strict';
 
-  var $scope, $timeout, $window, Config;
+  var $scope, $rootScope, $timeout, $window, Config;
 
   function SelectionScreenController(
-    _$scope, _$timeout, _$window, $element, _Config,
+    _$scope, _$rootScope, _$timeout, _$window, $element, _Config,
     FBModel, AppModel, Metrics) {
 
     // globals:
     Config = _Config;
     $scope = _$scope;
+    $rootScope = _$rootScope;
     $timeout = _$timeout;
     $window = _$window;
 
@@ -33,7 +34,6 @@
     $scope.filteredFriends = [];
     $scope.friendListHeight = 0;
     $scope.formHeight = 0;
-    $scope.friendListIsVisible = true;
     $scope.formIsVisible = false;
     $scope.clearFilter = function() {
       $scope.friendFilter = '';
@@ -68,6 +68,7 @@
         this._showLandingScreen();
       } else {
         this._fbModel.fetchUserInfo();
+        this._appModel.verifySession();
       }
     },
 
@@ -76,6 +77,7 @@
       this._inputField = this._el.find('input')[0];
       this._friendList = this._el.find('ul').parent()[0];
       this._centerBar = this._el[0].querySelector('.center-bar');
+      this._content = this._el[0].querySelector('.lower-content');
     },
 
     _addListeners: function() {
@@ -149,11 +151,14 @@
      * @private
      */
     _onResize: function() {
-      $scope.friendListHeight = $scope.windowHeight -
-        utils.getElementOffset(this._friendList).top;
 
-      $scope.formHeight = $scope.windowHeight -
-        utils.getElementOffset(this._centerBar).top;
+      var h = $scope.windowHeight - utils.getElementOffset(this._content).top;
+      if(!this._inputHeight) this._inputHeight = 53;
+      if(!this._centerBarHeight) this._centerBarHeight =
+        parseInt(window.getComputedStyle(this._centerBar).height);
+
+      $scope.contentHeight = h;
+      $scope.listHeight = h - this._inputHeight - this._centerBarHeight;
     },
 
     /**
@@ -168,50 +173,20 @@
       log(this + '::showEntryForm()');
       if(!evt || (/disabled/).test(evt.target.className)) return;
 
-      // ToDo: Ensure form scrolls back to top when re-shown
-      // ToDo: Prevent scroll bars when showing/hiding form
-
       $scope.formIsVisible = true;
 
-      // wrap in timeout as scrolltop will only work if content is displayed.
+      // wrap in timeout as scrolltop and FB.parse will only work if
+      // content is displayed.
       $timeout(
         angular.bind(this, function() {
           this._form.scrollTop = 0;
-          this._form.style.top = ($scope.windowHeight -
-            utils.getElementOffset(this._centerBar).top) + 'px';
-
-          // parse FBML once content is shown to avoid bug when parsing
-          // hidden markup.
           FB.XFBML.parse();
         })
       );
-
-      TweenLite.to(this._form, 0.3, {
-        top: 0,
-        ease: Quad.easeOut,
-        onUpdate: utils.applyCSS,
-        onComplete: function() {
-          $scope.friendListIsVisible = false;
-        }
-      });
     },
 
     hideEntryForm: function(newvalue) {
-      if(this.tableIsFull() ||
-        !$scope.formIsVisible ||
-        parseInt(this._form.style.top) > 0
-        ) return;
-
-      $scope.friendListIsVisible = true;
-      TweenLite.to(this._form, 0.3, {
-        top: $scope.windowHeight - utils.getElementOffset(this._centerBar).top,
-        ease: Quad.easeOut,
-        onUpdate: utils.applyCSS,
-        onComplete: function() {
-          $scope.formIsVisible = false;
-          $scope.$apply();
-        }
-      });
+      $scope.formIsVisible = false;
     },
 
     focusInput: function() {
@@ -238,6 +213,16 @@
      * @param {Object} friend
      */
     toggleFriend: function(friend) {
+      if(this.tableIsFull()) {
+        $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
+          title: 'Too many invites',
+          message: 'Two\'s company, three\'s a crowd,<br/>' +
+            'ten\'s a table!<br/>Remove someone to add another.',
+          state: 'button'
+        });
+        return;
+      }
+
       this.isFriendSelected(friend.id) ?
         this._appModel.deselectFriend(friend) :
         this._appModel.selectFriend(friend);
@@ -292,7 +277,7 @@
 
 
   SelectionScreenController.$inject = [
-    '$scope', '$timeout', '$window', '$element',
+    '$scope', '$rootScope', '$timeout', '$window', '$element',
     'Config', 'FBModel', 'AppModel', 'Metrics'
   ];
   angular.module('App').controller(

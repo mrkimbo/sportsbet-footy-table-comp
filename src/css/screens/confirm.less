@@ -1,0 +1,71 @@
+// --------------------------- CONFIRMATION PAGE  --------------------------- //
+
+#confirm-screen {
+
+  background : url(../../img/blue_curtain-blur-Desktop-repeat.jpg) repeat-x;
+
+  .header {
+    height : 90px;
+  }
+  .title-img {
+    position : relative;
+    margin   : auto;
+    padding  : 30px 40px;
+
+    img {
+      width  : 448px;
+      margin : auto;
+    }
+  }
+
+  .message {
+    margin : 0 20px;
+  }
+
+  p {
+    font-size : 14px;
+
+    &:nth-child(2) {
+      width : 185px;
+    }
+  }
+
+  .footer {
+    position : relative;
+    width    : 100%;
+    height   : 152px;
+  }
+
+}
+
+// break-points:
+// break-points:
+@media screen and (min-width : 360px ) {
+  #confirm-screen {
+    p:nth-child(1) {
+      width : 85%;
+    }
+    p:nth-child(2) {
+      width : 100%;
+    }
+  }
+}
+
+@media screen and (max-width : 448px) {
+
+  #confirm-screen {
+    .title-img img {
+      width : 100%;
+    }
+    p {
+      font-size : 12px;
+    }
+  }
+}
+
+@media screen and (max-height : 480px) {
+
+  #confirm-screen {
+
+  }
+}
