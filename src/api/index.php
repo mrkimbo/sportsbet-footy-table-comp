@@ -8,6 +8,8 @@ require "lib/img.php";
 
 session_start();
 
+// ToDo: Set Debug FALSE before live
+
 // -- MAIN --
 $success = false;
 $vars = array();
@@ -30,7 +32,18 @@ if(is_null($fb_id)) {
 }
 
 // Grab Command from request and execute:
-switch(getCommand()) {
+$cmd = getCommand();
+addToOutput('action', $cmd);
+
+switch($cmd) {
+
+  case 'verify':
+    $success = true;
+    break;
+
+  case 'validate-image':
+    $success = examineEntry();;
+    break;
 
   case 'retrieve':
     $result = retrieveEntry($fb_id);
@@ -51,7 +64,7 @@ switch(getCommand()) {
     $params = getParams($vars);
 
     // if entry already exists, just update:
-    // protection against resending insert request twice
+    // protection against resending insert request twice:
     if(retrieveEntry($fb_id)){
       $success = updateEntry($fb_id, $params);
     } else {
@@ -62,7 +75,8 @@ switch(getCommand()) {
     if(hasErrors()) writeResponse($success);
 
     // Generate image:
-    $result = generateEntryImage($fb_id, $params);
+    $db_id = getEntryId();
+    $result = generateEntryImage($fb_id, $db_id, $params);
     addToOutput('data', $result);
     $success = !is_null($result);
     break;

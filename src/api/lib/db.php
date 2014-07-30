@@ -11,6 +11,7 @@
 
 // DB Connection:
 $mysqli = new mysqli("localhost", "root", "root", "sb-footytable-comp");
+$entryId = NULL;
 if ($mysqli->connect_errno) {
   error(2, "Failed to connect to MySQL {" . $mysqli->connect_errno . "} " . $mysqli->connect_error);
 }
@@ -27,6 +28,19 @@ function queryDB($sql) {
   }
 }
 
+/**
+ * Returns db_id for entry
+ */
+function getEntryId() {
+  global $entryId;
+  return $entryId;
+}
+
+// ---------------------------- DATABASE ACTIONS ---------------------------- //
+
+/**
+ * Add a new record to the entries table
+ */
 function insertEntry($fb_id, $params) {
   $sql = "INSERT INTO entries ".
     "(fb_id, first_name, last_name, phone, state, email, selections) ".
@@ -44,6 +58,9 @@ function insertEntry($fb_id, $params) {
   return queryDB($sql);
 }
 
+/**
+ * Update a record to the entries table based on fb_id
+ */
 function updateEntry($fb_id, $params) {
   $sql = "UPDATE entries SET ".
     "first_name='".$params['first_name']."',".
@@ -60,16 +77,20 @@ function updateEntry($fb_id, $params) {
   return queryDB($sql);
 }
 
+/**
+ * Extract a record from the entries table based on fb_id
+ */
 function retrieveEntry($fb_id) {
-  global $mysqli;
+  global $mysqli, $entryId;
 
-  $sql = "SELECT first_name, last_name, phone, state, email, selections ".
+  $sql = "SELECT id, first_name, last_name, phone, state, email, selections ".
     "FROM entries WHERE fb_id=$fb_id";
   addToOutput('process','retrieve');
   $result = queryDB($sql);
 
   if($mysqli->field_count) {
     $row = $result->fetch_assoc();
+    $entryId = $row['id'];
     $result->close();
     return $row;
   }

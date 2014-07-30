@@ -27,7 +27,10 @@ $positions = array(
   array($cols[4],$rows[2])
 );
 
-function generateEntryImage($fb_id, $params) {
+/**
+ * Load and composite facebook avatars onto template image and save
+ */
+function generateEntryImage($fb_id, $db_id, $params) {
   global $rootFolder, $positions;
 
   if (extension_loaded('imagick') !== TRUE) {
@@ -46,17 +49,32 @@ function generateEntryImage($fb_id, $params) {
     //error(4, "Param {avatars} contains less than 10 items", true);
   }
 
+  // add avatars:
   $pos = NULL;
   foreach($friends as $idx => $friend) {
     $pos = $positions[$idx];
     addAvatar($template, $friend, $pos[0], $pos[1]);
   }
 
+  // Add fb-id and db-id as exif data in image for double-security:
+  // * NOT CURRENTLY SAVING CORRECTLY * (may need to look at IPTC tags)
+  $date = (new DateTime())->format('dmY:his');
+  $template->setImageProperty(
+    'Exif:MakerNote', "$fb_id-$db_id-$date"
+  );
+  $template->setImageProperty(
+    'exif:Author', 'sportsbetcomau'
+  );
+
+
   // Save final image and return path:
   $template->writeImage($filename);
   return $filename;
 }
 
+/**
+ * Composite a single avatar into the template image
+ */
 function addAvatar($template, $url, $x, $y) {
   //debug('avatar', $url);
   $img = new Imagick();
@@ -66,6 +84,28 @@ function addAvatar($template, $url, $x, $y) {
   } catch(Exception $err) {
     error(5, $err->getMessage());
   }
+}
+
+/**
+ * Read the Exif data in an entry image
+ */
+function examineEntry() {
+  global $fb_id, $rootFolder;
+
+  $img = new Imagick();
+  try {
+    $img->readImage($rootFolder.'/'.$fb_id.'.jpg');
+  } catch( Exception $ex) {
+    addToOutput('no entry img found for current user');
+    return false;
+  }
+
+  addToOutput('exif', array(
+    'Author' => $img->getImageProperty('Exif:Author'),
+    'MakerNote' => $img->getImageProperty('Exif:MakerNote')
+  ));
+
+  return true;
 }
 
 ?>

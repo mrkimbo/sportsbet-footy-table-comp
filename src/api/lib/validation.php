@@ -8,6 +8,9 @@
   4 - Missing Info
 */
 
+/**
+ * Check if competition has ended
+ */
 function competitionIsClosed() {
   $entryCloseDate = new DateTime('2014-09-17 12:00:00');
   $diff = $entryCloseDate->diff(new DateTime('now'));
@@ -15,6 +18,9 @@ function competitionIsClosed() {
   return $diff->invert === 0;
 }
 
+/**
+ * Validate a value from input data
+ */
 function validate($name, $value) {
   global $paramValidations;
 
@@ -74,37 +80,54 @@ function validate($name, $value) {
   return $value;
 }
 
-// test for empty after removing non-word chars:
+/**
+ * test for empty after removing non-word chars
+ */
 function isEmpty($val) {
   return empty(preg_replace('/\W/','',$val));
 }
 
-// test for min chars after removing non-word chars:
+/**
+ * test for min chars after removing non-word chars
+ */
 function isValidString($val, $minChars) {
   return strlen(preg_replace('/\W/','',$val)) >= $minChars;
 }
 
-$states = array('VIC','SA','WA','NSW','NT','ACT');
+$states = array('VIC','SA','WA','NSW','NT','ACT','TAS');
+/**
+ * Test for valid Australian state
+ */
 function isValidState($val) {
   global $states;
   return in_array($val,$states);
 }
 
-// Test for min phone number length (AU land-line: 8digits)
+/**
+ * Test for min phone number length (AU land-line: 8digits)
+ */
 function isValidPhone($val) {
   return isNumeric($val) && strlen($val) >= 8;
 }
 
+/**
+ * Test for numeric value
+ */
 function isNumeric($val) {
   //debug('isNumeric',array($val,preg_replace('/[^0-9]/', '', $val)));
   return preg_replace('/[^0-9]/', '', $val) == $val;
 }
 
-// check entries are all ints and there are 10 of them.
+/**
+ * Test for less than 10 entries
+ */
 function isValidEntry($val) {
   return count(explode(',', $val)) == 10;
 }
 
+/**
+ * Test for valid url value
+ */
 function isValidURL($val) {
   return filter_var($val, FILTER_VALIDATE_URL);
 }

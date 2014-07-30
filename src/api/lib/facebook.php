@@ -18,18 +18,24 @@ use Facebook\GraphUser;
 
 $_SESSION_ID = 'fb-session';
 
-// TEST:
-$APP_INFO = array(
-  'app_id' => '604792542973649',
-  'secret' => 'cd4b06b89ce14f5f97898e127a2f8459'
-);
+/**
+ * retrieve App info
+ */
+function getAppInfo() {
+  global $debug;
 
-// LIVE:
-/*$APP_INFO = array (
-  'app_id' => '604289759690594',
-  'secret' => '1bb74a9bda9f4e738f3d67a75db7c38f'
-);*/
-
+  if($debug) {
+    return array(
+      'app_id' => '604792542973649',
+      'secret' => 'cd4b06b89ce14f5f97898e127a2f8459'
+    );
+  } else {
+    return array (
+      'app_id' => '604289759690594',
+      'secret' => '1bb74a9bda9f4e738f3d67a75db7c38f'
+    );
+  }
+}
 
 /**
  * Save FBSession in PHP session var:
@@ -51,10 +57,12 @@ function killSession() {
  * Pickup session cookie from JS login and store in session:
  */
 function getFBSession() {
-  global $APP_INFO, $_SESSION_ID;
+  global $_SESSION_ID;
 
+  $info = getAppInfo();
   FacebookSession::setDefaultApplication(
-    $APP_INFO['app_id'], $APP_INFO['secret']
+    $info['app_id'],
+    $info['secret']
   );
 
   // first check for PHP session variable:
@@ -81,6 +89,36 @@ function getFBSession() {
 }
 
 /**
+ * Extract FacebookID from current session:
+ */
+function getFBUserId() {
+
+  // get session and check user:
+  $session = getFBSession();
+  try {
+    if(!$session) throw new Exception();
+    $session->validate();
+  } catch (Exception $ex) {
+
+    // invalid or no session - clear any stored values and exit:
+    killSession();
+    return NULL;
+  }
+
+  // valid session - save and return user id:
+  saveSession($session);
+  return $session->getUserId();
+}
+
+
+
+
+
+
+
+
+// ---- DEV ----
+/**
  * Request FB profile for current user and return id:
  */
 /*function getFBProfileId() {
@@ -100,27 +138,5 @@ function getFBSession() {
   return $profile ? $profile->getId() : NULL;
 }*/
 
-/**
- * Extract FacebookID from current session:
- */
-function getFBUserId() {
-
-  // get session and check user:
-  $session = getFBSession();
-  if($session) {
-    try {
-      $session->validate();
-      saveSession($session);
-      return $session->getUserId();
-
-    } catch (Exception $ex) {
-      killSession();
-
-    }
-  }
-
-  // no current session:
-  return NULL;
-}
 
 ?>

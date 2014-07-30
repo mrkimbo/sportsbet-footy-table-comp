@@ -15,6 +15,9 @@ $post_data = json_decode(
   file_get_contents('php://input'), true
 );
 
+/**
+ * Make sure we have input
+ */
 function checkPostData() {
   global $post_data;
 
@@ -23,7 +26,9 @@ function checkPostData() {
   }
 }
 
-// Extract command from POST data:
+/**
+ * Extract 'action' command from input data
+ */
 function getCommand() {
   global $post_data;
 
@@ -37,7 +42,9 @@ function getCommand() {
   );
 }
 
-// Extract a param from POST data by name:
+/**
+ * Extract a single parameter from input data by name
+ */
 function getParam($name, $filter) {
   global $post_data;
 
@@ -45,7 +52,9 @@ function getParam($name, $filter) {
   return validate($name, isset($filter) ? filter_var($v, $filter) : $v);
 }
 
-// Extract vars from POST data:
+/**
+ * Extract collection of values from input data
+ */
 function getParams($varnames) {
   $p = array();
   foreach($varnames as $name => $filter) {
