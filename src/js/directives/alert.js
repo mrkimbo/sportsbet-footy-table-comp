@@ -23,13 +23,17 @@
       link: function(scope, element) {
       scope.isVisible = false;
       scope.onButtonClick = function() {
+
         scope.isVisible = false;
+        switch(scope.action) {
+          case 'reload':
+            window.location.reload();
+            break;
+        }
       };
     },
 
     controller: function($scope, $element, $sce) {
-
-      log($element[0].querySelector('.button'));
 
       $scope.$on(Config.Event.ALERT_SHOW, function(evt, data) {
         log('Alert::show()', data);
@@ -39,6 +43,7 @@
         $scope.message = $sce.trustAsHtml(data.message);
         $scope.buttonLabel = data.buttonLabel || 'OK';
         $scope.state = data.state;
+        $scope.action = data.action;
       });
 
       $scope.$on(Config.Event.ALERT_HIDE, function(evt) {

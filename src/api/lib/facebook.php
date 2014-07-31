@@ -15,6 +15,7 @@ use Facebook\FacebookRequestException;
 use Facebook\FacebookRequest;
 use Facebook\FacebookSession;
 use Facebook\GraphUser;
+use Facebook\Entities\SignedRequest;
 
 $_SESSION_ID = 'fb-session';
 
@@ -56,7 +57,7 @@ function killSession() {
 /**
  * Pickup session cookie from JS login and store in session:
  */
-function getFBSession() {
+function getFBSession($token, $signedRequest) {
   global $_SESSION_ID;
 
   $info = getAppInfo();
@@ -65,51 +66,38 @@ function getFBSession() {
     $info['secret']
   );
 
-  // first check for PHP session variable:
-  if(isset($_SESSION[$_SESSION_ID])) {
-    return $_SESSION[$_SESSION_ID];
-  }
-
-  // if no session available, pickup session from JS:
-  $helper = new FacebookJavascriptLoginHelper();
-
-  try {
-    return $helper->getSession();
-
-  } catch(FacebookRequestException $ex) {
-    // When Facebook returns an error
-    error(1, $ex->getResponse());
-
-  } catch(Exception $ex) {
-    // When validation fails or other local issues
-    error(1, $ex->getMessage());
-  }
-
-  return NULL;
+  return new FacebookSession(
+    $token,
+    new SignedRequest($signedRequest)
+  );
 }
 
 /**
  * Extract FacebookID from current session:
  */
 function getFBUserId() {
+  global $post_data;
+
+  // use fb-auth-token from post request:
+  $token = $post_data['accessToken'];
+  $sr = $post_data['signedRequest'];
+
+  debug('token', $sr);
+  debug('cookie', $_COOKIE['fbsr_604792542973649']);
 
   // get session and check user:
-  $session = getFBSession();
+  $session = getFBSession($token, $sr);
+
   try {
     if(!$session) throw new Exception();
     $session->validate();
   } catch (Exception $ex) {
 
-    debug('session', $_SESSION['fb-session']);
-    debug('cookie', $_COOKIE['fbsr_604792542973649']);
-
-    // invalid or no session - clear any stored values and exit:
-    killSession();
+    error(0, $ex->getMessage());
     return NULL;
   }
 
-  // valid session - save and return user id:
-  saveSession($session);
+  // valid session - return user id:
   return $session->getUserId();
 }
 

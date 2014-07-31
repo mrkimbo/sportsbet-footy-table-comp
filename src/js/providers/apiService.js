@@ -20,6 +20,7 @@ angular.module('App').service('APIService', function(
 
   this.apiSuccessHandler = null;
   this.apiErrorHandler = null;
+  this.auth = null;
 
   /**
    * Save an entry to the db.
@@ -30,7 +31,7 @@ angular.module('App').service('APIService', function(
   this.save = function(entry) {
     log(this + '::save()');
 
-    $http(createPayload('insert', entry))
+    $http(createPayload('insert', this.auth, entry))
       .success(angular.bind(this, _onAPISuccess, 'save'))
       .error(angular.bind(this, _onAPIError, 'save'));
   };
@@ -41,7 +42,7 @@ angular.module('App').service('APIService', function(
   this.checkForEntry = function() {
     log(this + '::checkUserEntries()');
 
-    $http(createPayload('retrieve'))
+    $http(createPayload('retrieve', this.auth))
       .success(angular.bind(this, _onAPISuccess, 'retrieve'))
       .error(angular.bind(this, _onAPIError, 'retrieve'));
   };
@@ -49,7 +50,7 @@ angular.module('App').service('APIService', function(
   this.verifySession = function() {
     log(this + '::verifySession()');
 
-    $http(createPayload('verify'))
+    $http(createPayload('verify', this.auth))
       .success(angular.bind(this, _onAPISuccess, 'verify'))
       .error(angular.bind(this, _onAPIError, 'verify'));
   };
@@ -65,16 +66,21 @@ angular.module('App').service('APIService', function(
 
   // --------------------------- PRIVATE HELPERS ---------------------------- //
   /**
-   * Wrap action and data in 'data' object for posting to API
+   * Wrap action, token and data in 'data' object for posting to API
    * @param {string} action
+   * @param {string} token
    * @param {Object?} data
    * @return {Object}
    */
-  function createPayload(action, data) {
+  function createPayload(action, token, data) {
     var obj = angular.copy(config);
-    return angular.extend(obj, {
-      data: angular.extend(data||{}, { 'action': action })
-    });
+    obj.data = angular.extend(
+      angular.extend(data || {}, token),
+      { 'action': action }
+    );
+
+    //log('createPayload()', obj);
+    return obj;
   }
 
   /**

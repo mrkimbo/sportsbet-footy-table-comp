@@ -25,8 +25,8 @@
 
     this.state = Config.State.FB.NOT_SET;
     this.appId = null;
+    this.auth = null;
 
-    this.accessToken = null;
     this.userInfo = null;
     this.friends = null;
     this.hasLike = null;
@@ -90,7 +90,7 @@
             return;
           }
 
-          this.accessToken = response.authResponse.accessToken;
+          this.auth = response.authResponse;
           this.state = Config.State.FB.APP_AUTH;
 
           // resave cookie:

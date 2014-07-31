@@ -36,10 +36,10 @@ angular.module('App').value('Config', {
     },
 
     FB: {
-      NOT_SET : -1,
-      UNKNOWN : 0,
-      FB_AUTH : 1,
-      APP_AUTH: 2
+      NOT_SET   : -1,
+      UNKNOWN   : 0,
+      FB_AUTH   : 1,
+      APP_AUTH  : 2
     }
   },
 
@@ -51,7 +51,8 @@ angular.module('App').value('Config', {
   Event: {
     ALERT_SHOW        : 'Alert:Show',
     ALERT_HIDE        : 'Alert:Hide',
-    FB_MODEL_UPDATED  : 'FBModel:Updated'
+    FB_MODEL_UPDATED  : 'FBModel:Updated',
+    FATAL_ERROR       : 'App::AuthError'
   }
 
 });

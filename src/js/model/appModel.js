@@ -22,6 +22,7 @@
 
     this.viewState = Config.State.Screen.LANDING;
     this.isReturningUser = null;
+    this.accessToken = null;
 
     // Form data:
     this.firstName = '';
@@ -49,6 +50,15 @@
     },
 
     /**
+     * Populate access token in APIService
+     * @param {string} token
+     */
+    setAuth: function(auth) {
+      log(this + '::setAccessToken()',auth);
+      APIService.auth = auth;
+    },
+
+    /**
      * Check if all seats on table are filled.
      * @return {boolean}
      */
@@ -70,8 +80,8 @@
       this.email = fbInfo.email;
 
       // ** DEV **
-      this.phone = '0980124019284';
-      this.state = 'WA';
+      //this.phone = '0980124019284';
+      //this.state = 'WA';
     },
 
     /**
@@ -158,6 +168,7 @@
      * Check server fb authentication status:
      */
     verifySession: function() {
+      log(this + '::verifySession()');
       APIService.verifySession();
     },
 
@@ -210,14 +221,8 @@
     _onAPIError: function(responseType, response) {
       log(this + '::onAPIError()',arguments);
 
-      // ToDo: handle API error response
-      $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
-        title: 'Error',
-        message: 'Sorry, there was a problem saving your entry.<br/>' +
-          'Please try again',
-        state: 'button'
-      });
-
+      // All API errors are considered fatal and need a page reload:
+      $rootScope.$broadcast(Config.Event.FATAL_ERROR);
     },
 
     /**

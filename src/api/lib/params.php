@@ -21,8 +21,19 @@ $post_data = json_decode(
 function checkPostData() {
   global $post_data;
 
+  //debug('post_data', $post_data);
+
+  if(json_last_error() !== JSON_ERROR_NONE) {
+    error(4, 'malformed input', true);
+  }
   if(is_null($post_data)) {
-    error(4, 'missing instructions', true);
+    error(4, 'missing instruction', true);
+  }
+  if(!isset($post_data['accessToken']) || empty($post_data['accessToken'])) {
+    error(4, 'missing token', true);
+  }
+  if(!isset($post_data['signedRequest']) || empty($post_data['signedRequest'])) {
+    error(4, 'missing signedRequest', true);
   }
 }
 
