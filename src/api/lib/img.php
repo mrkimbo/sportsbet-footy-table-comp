@@ -12,8 +12,8 @@
 // ---------------------------- IMAGE GENERATION ---------------------------- //
 
 $rootFolder = realpath('./img');
-$cols = array(30,94,169,246,322,386);
-$rows = array(141,220,296);
+$cols = array(121,182,243,304,366,428);
+$rows = array(54,122,192);
 $positions = array(
   array($cols[1],$rows[0]),
   array($cols[2],$rows[0]),
