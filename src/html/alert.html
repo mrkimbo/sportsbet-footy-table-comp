@@ -1,7 +1,7 @@
 <div id="alert" ng-show="isVisible">
   <div class="overlay"></div>
   <div class="msg-box">
-    <!--<div class="icon close"></div>-->
+    <img ng-src="{{image}}" ng-show="hasImage()" />
     <div class="title">{{title}}</div>
     <div class="message" ng-bind-html="message"></div>
     <div class="footer" ng-switch="state">

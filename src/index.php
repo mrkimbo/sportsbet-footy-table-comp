@@ -27,47 +27,41 @@ if(competitionIsClosed()) {
 </head>
 <body ng-app="App" ng-cloak>
 
-<!--[if lt IE 9]>
-  <p class="browsehappy">You are using an <strong>outdated</strong> browser.
-  Please <a href="http://browsehappy.com/">upgrade your browser</a> to
-  improve your experience.</p>
-<![endif]-->
+  <!--~ CONTENT -->
+  <div id="main" ng-controller="MainController">
+    <div resizable id="content" ng-include="getCurrentScreen()"></div>
+  </div>
 
-<!--~ CONTENT -->
-<div id="main" ng-controller="MainController">
-  <div resizable id="content" ng-include="getCurrentScreen()"></div>
-</div>
+  <div alert></div>
 
-<div alert></div>
+  <!--~ CDN Scripts -->
+  <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>-->
+  <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
+  <!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>-->
 
-<!--~ CDN Scripts -->
-<!--<script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>-->
-<!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
-<!--<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>-->
+  <!-- temp local scripts -->
+  <script src="js/third-party/angular-touch.min.js"></script>
+  <script src="js/third-party/TweenLite.min.js"></script>
 
-<!-- temp local scripts -->
-<script src="js/third-party/angular-touch.min.js"></script>
-<script src="js/third-party/TweenLite.min.js"></script>
-
-<!-- build:js({.tmp,src}) main.min.js -->
-<script src='js/third-party/tai-placeholder.js'></script>
-<script src="js/utils.js"></script>
-<script src="js/app.js"></script>
-<script src="js/directives/alert.js"></script>
-<script src="js/directives/resizable.js"></script>
-<script src="js/directives/toggleclass.js"></script>
-<script src="js/controllers/main.js"></script>
-<script src="js/controllers/landingScreen.js"></script>
-<script src="js/controllers/selectionScreen.js"></script>
-<script src="js/controllers/entryForm.js"></script>
-<script src="js/controllers/confirmationScreen.js"></script>
-<script src="js/model/appModel.js"></script>
-<script src="js/model/fbModel.js"></script>
-<script src="js/providers/facebookService.js"></script>
-<script src="js/providers/apiService.js"></script>
-<script src="js/providers/config.js"></script>
-<script src="js/providers/metrics.js"></script>
-<!-- endbuild -->
+  <!-- build:js({.tmp,src}) main.min.js -->
+  <script src='js/third-party/tai-placeholder.js'></script>
+  <script src="js/utils.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/directives/alert.js"></script>
+  <script src="js/directives/resizable.js"></script>
+  <script src="js/directives/toggleclass.js"></script>
+  <script src="js/controllers/main.js"></script>
+  <script src="js/controllers/landingScreen.js"></script>
+  <script src="js/controllers/selectionScreen.js"></script>
+  <script src="js/controllers/entryForm.js"></script>
+  <script src="js/controllers/confirmationScreen.js"></script>
+  <script src="js/model/appModel.js"></script>
+  <script src="js/model/fbModel.js"></script>
+  <script src="js/providers/facebookService.js"></script>
+  <script src="js/providers/apiService.js"></script>
+  <script src="js/providers/config.js"></script>
+  <script src="js/providers/metrics.js"></script>
+  <!-- endbuild -->
 
 </body>
 </html>

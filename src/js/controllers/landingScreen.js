@@ -29,26 +29,18 @@
     this._appModel = AppModel;
     this._fbModel = FBModel;
     this._enterBtnClicked = false;
+    this._unbinders = {};
 
     // scope refs:
     $scope.enterApp = angular.bind(this, this.onEnterBtnClick);
 
     this.init();
-
-    // show loading message:
-    /*$rootScope.$broadcast(Config.Event.ALERT_SHOW, {
-      title: 'Loading',
-      message: 'Checking facebook information...',
-      state: 'loader'
-    });*/
   }
 
   LandingScreenController.prototype = {
 
     init: function() {
       log(this + '::init() - fb state: ' + this._fbModel.state);
-
-      /*this._startTime = new Date().getTime();*/
 
       this._getElements();
       this._addListeners();
@@ -57,24 +49,39 @@
       if(this._fbModel.state !== Config.State.FB.NOT_SET) {
         this._onFBStatusChanged();
       }
+
+      if(!$scope.ok) {
+        this._onAbort();
+      }
     },
 
     _getElements: function() {
       // store references to view elements
-      this._enterBtn = this._el.find('a');
-      this._footer = this._el.children()[2];
+      this._enterBtn = angular.element(this._el[0].querySelector('.button'));
+      this._footer = this._el[0].querySelector('.footer');
     },
 
     _addListeners: function() {
       // watch facebook user state and fb basic info:
-      $scope.$watch(
+      log(this + '::addListeners()');
+
+      this._unbinders.state = $scope.$watch(
         'fbModel.state', angular.bind(this, this._onFBStatusChanged)
       );
-      $scope.$watch(
+      this._unbinders.userInfo = $scope.$watch(
         'fbModel.userInfo', angular.bind(this, this._onFBStatusChanged)
       );
       $scope.$watch('windowWidth', angular.bind(this, this._onResize));
       $scope.$watch('windowHeight', angular.bind(this, this._onResize));
+    },
+
+    _onAbort: function() {
+      log(this + '::abort()');
+      this._enterBtn.toggleClass('disabled', true);
+
+      // unregister watchers:
+      this._unbinders.state();
+      this._unbinders.userInfo();
     },
 
     /**
@@ -107,6 +114,8 @@
      */
     _updateEnterBtn: function() {
       //log('this.updateEnterBtn()');
+      if(!$scope.ok) return;
+
       var ready = true;
       if(this._fbModel.isAuthorised()) {
         ready = this._fbModel.userInfo !== null;
@@ -116,22 +125,7 @@
 
       this._enterBtn.text(ready ? 'GET STARTED' : 'LOADING...');
       this._enterBtn.toggleClass('disabled', !ready);
-
-      /*if(ready) {
-        this._hideAlert();
-      }*/
     },
-
-    /*_hideAlert: function() {
-      log(this + '::hideAlert()');
-      //if(new Date().getTime() - this._startTime < 3000) {
-      //  setTimeout(angular.bind(this, this._hideAlert), 500);
-      //  return;
-      //}
-
-      $rootScope.$broadcast(Config.Event.ALERT_HIDE);
-
-    },*/
 
     /**
      * Handle enter button clicks

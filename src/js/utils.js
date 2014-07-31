@@ -51,6 +51,16 @@
     },
 
     /**
+     * Check if we're in IE9 or later
+     * @return {boolean}
+     */
+    gteIE9: function() {
+      if(!this.isIE()) return true;
+      var ver = navigator.userAgent.match(/MSIE ([0-9])/);
+      return ver ? parseInt(ver[1]||9) >= 9 : false;
+    },
+
+    /**
      * Replacement for GSAP CSSPlugin as it's 32k.
      * Applies 'px' based CSS values to tween targets.
      * Note: Only supports px,% and deg units. Initial values of 'auto' are

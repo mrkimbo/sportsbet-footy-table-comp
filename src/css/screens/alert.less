@@ -22,28 +22,44 @@
     display          : inline-block;
     width            : 303px;
     height           : 191px;
-    top              : 110px;
+    top              : 10%;
 
     margin           : auto;
     padding          : 20px;
 
     background-color : #001B3A;
+
+    &.img {
+      height : 338px;
+      .message {
+        width : 175px;
+      }
+    }
+
+    img {
+      width         : 115px;
+      margin-bottom : 11px;
+    }
   }
 
   .close {
     position : absolute;
     top      : 10px;
     left     : 10px;
+
+    cursor   : pointer;
   }
 
   .title {
     font-size     : 25px;
     margin-bottom : 12px;
+    line-height   : 27px;
     cursor        : default;
   }
 
   .message {
     font-size : 14px;
+    margin    : auto;
     cursor    : default;
   }
 
@@ -71,6 +87,15 @@
       width  : 362px;
       height : 196px;
       top    : 110px;
+
+      &.img {
+        width  : 597px;
+        height : 320px;
+
+        .message {
+          width : auto;
+        }
+      }
     }
   }
 }

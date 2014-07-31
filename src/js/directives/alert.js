@@ -15,57 +15,66 @@
 
     return {
       restrict: 'AE',
-      scope: {
-
-      },
+      scope: {},
       templateUrl: 'html/alert.html',
       replace: true,
+      priority: -1000, // low priority so initialises last
       link: function(scope, element) {
-      scope.isVisible = false;
-      scope.onButtonClick = function() {
-
         scope.isVisible = false;
-        switch(scope.action) {
-          case 'reload':
-            window.location.reload();
-            break;
-        }
-      };
-    },
+        scope.onButtonClick = function() {
 
-    controller: function($scope, $element, $sce) {
+          scope.isVisible = false;
+          switch (scope.action) {
+            case 'reload':
+              window.location.reload();
+              break;
 
-      $scope.$on(Config.Event.ALERT_SHOW, function(evt, data) {
-        log('Alert::show()', data);
+            case 'upgrade':
+              window.location = 'http://www.browsehappy.com';
+              break;
+          }
+        };
+      },
 
-        $scope.isVisible = true;
-        $scope.title = data.title;
-        $scope.message = $sce.trustAsHtml(data.message);
-        $scope.buttonLabel = data.buttonLabel || 'OK';
-        $scope.state = data.state;
-        $scope.action = data.action;
-      });
+      controller: function($scope, $element, $sce, $rootScope) {
 
-      $scope.$on(Config.Event.ALERT_HIDE, function(evt) {
-        $scope.isVisible = false;
-      });
+        var msgBox = angular.element($element[0].querySelector('.msg-box'));
 
-    }
+        log('Alert::addListeners()');
+
+        $scope.$on(Config.Event.ALERT_SHOW, function(evt, data) {
+          log('Alert::show()', data);
+
+          $scope.isVisible = true;
+          $scope.title = data.title;
+          $scope.message = $sce.trustAsHtml(data.message);
+          $scope.buttonLabel = data.buttonLabel || 'OK';
+          $scope.state = data.state;
+          $scope.action = data.action;
+          $scope.image = data.image;
+
+          msgBox.toggleClass('img', angular.isDefined(data.image));
+        });
+
+        $scope.$on(Config.Event.ALERT_HIDE, function(evt) {
+          log('Alert::hide()');
+          log($scope.action);
+          $scope.isVisible = false;
+          delete $scope.title;
+          delete $scope.message;
+          delete $scope.action;
+          delete $scope.image;
+        });
+
+        $scope.hasImage = function() {
+          return angular.isDefined($scope.image);
+        };
+
+        // notify app we're all ready to go:
+        $rootScope.ready = true;
+      }
+
     };
-
-    /*return function($scope) {
-
-      $scope.onWindowResize = function() {
-        $scope.windowHeight = $window.innerHeight;
-        $scope.windowWidth = $window.innerWidth;
-      };
-      $scope.onWindowResize();
-
-      return angular.element($window).bind('resize', function() {
-        $scope.onWindowResize();
-        return $scope.$apply();
-      });
-    };*/
 
   });
 

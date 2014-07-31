@@ -74,8 +74,8 @@
 
     _getElements: function() {
       //log(this + '::getElements()');
-      this._inputField = this._el.find('input')[0];
-      this._friendList = this._el.find('ul').parent()[0];
+      this._inputField = this._el[0].querySelector('#search-input');
+      this._friendList = this._el[0].querySelector('.friend-list');
       this._centerBar = this._el[0].querySelector('.center-bar');
       this._content = this._el[0].querySelector('.lower-content');
     },
@@ -223,9 +223,11 @@
         return;
       }
 
-      this.isFriendSelected(friend.id) ?
-        this._appModel.deselectFriend(friend) :
+      if(this.isFriendSelected(friend.id)) {
+        this._appModel.deselectFriend(friend);
+      } else {
         this._appModel.selectFriend(friend);
+      }
     },
 
     /**

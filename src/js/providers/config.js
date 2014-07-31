@@ -49,10 +49,11 @@ angular.module('App').value('Config', {
   },
 
   Event: {
+    APP_ERROR         : 'App:AuthError',
+    APP_ABORT         : 'App:Abort',
     ALERT_SHOW        : 'Alert:Show',
     ALERT_HIDE        : 'Alert:Hide',
-    FB_MODEL_UPDATED  : 'FBModel:Updated',
-    FATAL_ERROR       : 'App::AuthError'
+    FB_MODEL_UPDATED  : 'FBModel:Updated'
   }
 
 });

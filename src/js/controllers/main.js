@@ -5,7 +5,7 @@
  * Time: 10:15 AM
  */
 
- /* global log, angular */
+ /* global angular, utils, log */
 
 (function() {
   'use strict';
@@ -13,8 +13,8 @@
   var $rootScope, $scope, Config;
 
 
-  function Controller(
-    _$scope, _$rootScope, $element, _Config, AppModel, FBModel) {
+  function MainController(
+    _$scope, _$rootScope, $element, $timeout, _Config, AppModel, FBModel) {
 
     // globals:
     Config    = _Config;
@@ -24,17 +24,39 @@
     // class props:
     this._el  = $element;
 
+    // scope props:
+    $scope.ok = true;
+
     // scope refs:
     $scope.fbModel = this._fbModel = FBModel;
     $scope.appModel = this._appModel = AppModel;
     $scope.getCurrentScreen = angular.bind(this,this.getCurrentScreen);
 
-    this.init();
+    // wait for all directives to complete initialisation:
+    $rootScope.$watch('ready', angular.bind(this, this.init));
   }
 
-  Controller.prototype = {
+  MainController.prototype = {
 
-    init: function() {
+    /**
+     * Initialise class
+     */
+    init: function(ready) {
+      if(!ready) return;
+      log(this + '::init()');
+
+      if(!this._browserIsOK()) {
+        $scope.ok = false;
+        $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
+          title: 'Your browser is older than The Foss',
+          message: 'Enter the draw by ugrading to the latest version',
+          state: 'button',
+          buttonLabel: 'UPGRADE',
+          image: 'img/wheelchair.png',
+          action: 'upgrade'
+        });
+      }
+
       this._addListeners();
 
       this._fbModel.init(
@@ -42,6 +64,21 @@
       );
     },
 
+    /**
+     * Check browser meets minimum requirements
+     * TEST: has querySelector
+     * TEST: >= IE9
+     * @private
+     */
+    _browserIsOK: function() {
+      return Element.prototype.hasOwnProperty('querySelector') &&
+        utils.gteIE9();
+    },
+
+    /**
+     * Setup event listeners
+     * @private
+     */
     _addListeners: function() {
       var _this = this;
 
@@ -52,35 +89,39 @@
       });
 
       // watch for authentication/fatal errors:
-      $scope.$on(Config.Event.FATAL_ERROR, function() {
+      $scope.$on(Config.Event.APP_ERROR, function() {
         $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
           title: 'Doh!',
           message: 'Well that was odd...<br/>' +
-            'Not sure what happened, but click OK and we\'ll have another go!',
+            'Sorry about the technical hitch. ' +
+            'Click OK and we\'ll have another go!',
           state: 'button',
           action: 'reload'
         });
       });
     },
 
-    showScreen: function(screen) {
-      log(this + '::showScreen(' + screen + ')');
-      this._appModel.currentScreen = screen;
-    },
-
+    /**
+     * return currentScreen
+     * @return {string}
+     */
     getCurrentScreen: function() {
       return this._appModel.viewState;
     },
 
+    /**
+     * Class identifier
+     * @return {string}
+     */
     toString: function() {
       return 'MainController';
     }
   };
 
-  Controller.$inject = [
-    '$scope', '$rootScope', '$element',
+  MainController.$inject = [
+    '$scope', '$rootScope', '$element', '$timeout',
     'Config', 'AppModel', 'FBModel'
   ];
-  angular.module('App').controller('MainController', Controller);
+  angular.module('App').controller('MainController', MainController);
 
 })();
