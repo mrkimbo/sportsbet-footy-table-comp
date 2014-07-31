@@ -94,7 +94,7 @@ function isValidString($val, $minChars) {
   return strlen(preg_replace('/\W/','',$val)) >= $minChars;
 }
 
-$states = array('VIC','SA','WA','NSW','NT','ACT','TAS');
+$states = array('VIC','SA','WA','NSW','NT','ACT','QLD','TAS');
 /**
  * Test for valid Australian state
  */
