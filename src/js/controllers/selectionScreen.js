@@ -35,9 +35,6 @@
     $scope.friendListHeight = 0;
     $scope.formHeight = 0;
     $scope.formIsVisible = false;
-    $scope.clearFilter = function() {
-      $scope.friendFilter = '';
-    };
 
     // scope methods:
     $scope.getSeatImage = angular.bind(this, this.getSeatImage);
@@ -48,6 +45,7 @@
     $scope.isFriendSelected = angular.bind(this, this.isFriendSelected);
     $scope.focusInput = angular.bind(this, this.focusInput);
     $scope.showEntryForm = angular.bind(this, this.showEntryForm);
+    $scope.clearFilter = angular.bind(this, this.clearFilter);
     $scope.tableIsFull = angular.bind(
       this._appModel, this._appModel.tableIsFull
     );
@@ -191,6 +189,14 @@
 
     focusInput: function() {
       this._inputField.focus();
+    },
+
+    /**
+     * Clear friend list filter and scroll to top
+     */
+    clearFilter: function() {
+      $scope.friendFilter = '';
+      this._friendList.scrollTop = 0;
     },
 
     /**
