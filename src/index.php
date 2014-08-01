@@ -11,16 +11,19 @@ if(competitionIsClosed()) {
 
 ?><!DOCTYPE html>
 <html xmlns:fb="http://ogp.me/ns/fb#">
-<head>
+<head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
   <title>FootyTable Microsite</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta property="og:title" content="The Sportsbet Footy Show Table Competition" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.footyshowtable.com" />
+  <meta property="og:image" content="" />
   <script type="text/javascript" src="https://connect.facebook.net/en_US/sdk.js"></script>
   <!--~ AngularJS included in head so it can manage element visibility during page-load/initial setup -->
   <!--+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.20/angular.min.js"></script>-->
   <script data-remove src="js/third-party/angular.min.js"></script>
   <link href='http://fonts.googleapis.com/css?family=Roboto:400,900' rel='stylesheet' type='text/css' />
-
   <!-- build:css css/main.min.css -->
   <link rel="stylesheet" type="text/css" href="css/main.css" />
   <!-- endbuild -->
