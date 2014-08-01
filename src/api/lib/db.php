@@ -11,7 +11,6 @@
 
 // DB Connection:
 $mysqli = new mysqli("localhost", "root", "root", "sb-footytable-comp");
-$entryId = NULL;
 if ($mysqli->connect_errno) {
   error(2, "Failed to connect to MySQL {" . $mysqli->connect_errno . "} " . $mysqli->connect_error);
 }
@@ -32,8 +31,8 @@ function queryDB($sql) {
  * Returns db_id for entry
  */
 function getEntryId() {
-  global $entryId;
-  return $entryId;
+  global $mysqli;
+  return $mysqli->insert_id;
 }
 
 // ---------------------------- DATABASE ACTIONS ---------------------------- //
@@ -54,7 +53,6 @@ function insertEntry($fb_id, $params) {
       "'".$params['selections']."'".
     ");";
 
-  addToOutput('process','insert');
   return queryDB($sql);
 }
 
@@ -73,7 +71,6 @@ function updateEntry($fb_id, $params) {
     "update_count=update_count+1 ".
     "WHERE fb_id=$fb_id;";
 
-  addToOutput('process','update');
   return queryDB($sql);
 }
 
@@ -85,7 +82,6 @@ function retrieveEntry($fb_id) {
 
   $sql = "SELECT id, first_name, last_name, phone, state, email, selections ".
     "FROM entries WHERE fb_id=$fb_id";
-  addToOutput('process','retrieve');
   $result = queryDB($sql);
 
   if($mysqli->field_count) {
