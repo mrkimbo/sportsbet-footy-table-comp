@@ -82,8 +82,8 @@ function getFBUserId() {
   $token = $post_data['accessToken'];
   $sr = $post_data['signedRequest'];
 
-  debug('token', $sr);
-  debug('cookie', $_COOKIE['fbsr_604792542973649']);
+  //debug('token', $sr);
+  //debug('cookie', $_COOKIE['fbsr_604792542973649']);
 
   // get session and check user:
   $session = getFBSession($token, $sr);

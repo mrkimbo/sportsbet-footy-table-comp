@@ -54,38 +54,14 @@ module.exports = function (grunt) {
         '<%= config.src %>/js/{,*/}*.js'
       ]
     },
-    coffee: {
-      options: {
-        sourceMap: true,
-        sourceRoot: ''
-      },
-      dist: {
-        files: [{
-          expand: true,
-          cwd: '<%= config.src %>/js',
-          src: '{,*/}*.coffee',
-          dest: '.tmp/js',
-          ext: '.js'
-        }]
-      },
-      test: {
-        files: [{
-          expand: true,
-          cwd: 'test/spec',
-          src: '{,*/}*.coffee',
-          dest: '.tmp/spec',
-          ext: '.js'
-        }]
-      }
-    },
     useminPrepare: {
-      html: '<%= config.src %>/*.html',
+      html: '<%= config.src %>/*.{html,php}',
       options: {
         dest: '<%= config.deploy %>'
       }
     },
     usemin: {
-      html: ['<%= config.deploy %>/{,*/}*.html'],
+      html: ['<%= config.deploy %>/*.{html,php}'],
       css: ['<%= config.deploy %>/css/{,*/}*.css'],
       options: {
         dirs: ['<%= config.deploy %>']
@@ -97,17 +73,7 @@ module.exports = function (grunt) {
           expand: true,
           cwd: '<%= config.src %>/img',
           src: '{,*/}*.{png,jpg,jpeg,gif}',
-          dest: '<%= config.deploy %>'
-        }]
-      }
-    },
-    svgmin: {
-      dist: {
-        files: [{
-          expand: true,
-          cwd: '<%= config.src %>/img',
-          src: '{,*/}*.svg',
-          dest: '<%= config.deploy %>'
+          dest: '<%= config.deploy %>/img'
         }]
       }
     },
@@ -140,7 +106,7 @@ module.exports = function (grunt) {
         files: [{
           expand: true,
           cwd: '<%= config.src %>',
-          src: ['*.html', 'views/**/*.html'],
+          src: ['*.{html,php}', 'html/*.html'],
           dest: '<%= config.deploy %>'
         }]
       }
@@ -155,10 +121,11 @@ module.exports = function (grunt) {
           dest: '<%= config.deploy %>',
           src: [
             '*.{ico,png,txt}',
-            '.htaccess'
+            '.htaccess',
             //'images/{,*/}*.{gif,webp}',
-            //'img/*',
-            //'css/fonts/*'
+            'img/*',
+            'api/**/*',
+            'js/third-party/**/*.js'
           ]
         }, {
           expand: true,
@@ -177,17 +144,15 @@ module.exports = function (grunt) {
       },
       templates: {
         expand: true,
-        cwd: '<%= config.src %>/js/html',
+        cwd: '<%= config.src %>/html',
         dest: '<%= config.deploy %>',
         src: '*'
       }
     },
     concurrent: {
       dist: [
-        'coffee',
         'copy:styles',
         'imagemin',
-        'svgmin',
         'htmlmin'
       ]
     },
@@ -195,17 +160,17 @@ module.exports = function (grunt) {
       dist: {
         files: [{
           expand: true,
-          cwd: '<%= config.deploy %>',
+          cwd: '<%= config.deploy %>/js',
           src: '*.js',
-          dest: '<%= config.deploy %>'
+          dest: '<%= config.deploy %>/js'
         }]
       }
     },
     uglify: {
       dist: {
         files: {
-          '<%= config.deploy %>/main.min.js': [
-            '<%= config.deploy %>/main.min.js'
+          '<%= config.deploy %>/js/main.min.js': [
+            '<%= config.deploy %>/js/main.min.js'
           ]
         }
       }
@@ -213,21 +178,39 @@ module.exports = function (grunt) {
     replace: {
       dist: {
       	options: [{
-      	  // Update version meta tag //
-          find: /(<meta.+?"date".+?content=").*?"/i,
-          repl: '$1<%= grunt.template.today("yyyy-mm-dd HH:MM:ss") %>"'
-      	},{
-      	  // Strip paths from image urls //
-          find: /([\(|"|']+)\W*?img\//gi, 
-          repl: '$1'
-        },{
-          // Rewrite include paths for directive templates //
-          find: /(["|'])js\/html\//gi, 
-          repl: '$1'
-        }],
+            // Rename console.log statements to just 'log'.
+            find: /([^window\.])console\.\w+?\(/gi,
+            repl: '$1log('
+          },
+          {
+            // Update date meta tag.
+            find: /(<meta.+?"date".+?content=").*?"/i,
+            repl: '$1<%= grunt.template.today("yyyy-mm-dd HH:mm:ss") %>"'
+          },
+          {
+            // Remove comments marked for removal (multiline).
+            find: /<!-+~[\s\S]+?-->\n/gi,
+            repl: ''
+          },
+          {
+        	// Remove items marked for deletion (multiline).
+            find: /<.*?(?=data-remove)[\s\S]+?<\/\w+>\n?/gm,
+            repl: ''
+          },
+          {
+            // Uncomment items marked for inclusion (multiline).
+            find: /<!-+\+([\s\S]+?)-->\n/gi,
+            repl: '$1\n'
+          },
+          {
+            // Remove link protocols:
+            find: /(=['"])http:(?=\/\/)/gi,
+            repl: '$1'
+          },],
       	src: [	
-          '<%= config.deploy %>/*.min.{css,js}',       
-	      '<%= config.deploy %>/*.{html,tpl}'
+          '<%= config.deploy %>/{js,css}*.min.{css,js}',       
+	      '<%= config.deploy %>/*.{html,php}',
+	      '<%= config.deploy %>/html/*.html',
 	    ]
 	  },  
 	  debug: {
@@ -236,7 +219,7 @@ module.exports = function (grunt) {
           find: /^/,
           repl: 'var DEBUG=<%=debug%>;'
 	  	}],
-	  	src: ['<%= config.deploy %>/main.min.js']
+	  	src: ['<%= config.deploy %>/js/main.min.js']
 	  }
     }
   });
