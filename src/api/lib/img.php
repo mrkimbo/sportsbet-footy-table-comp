@@ -58,7 +58,7 @@ function generateEntryImage($fb_id, $db_id, $params) {
 
   // Add fb-id and db-id as exif data in image for double-security:
   // * NOT CURRENTLY SAVING CORRECTLY * (may need to look at IPTC tags)
-  $date = (new DateTime())->format('dmY:his');
+  $date = (new DateTime())->format('dmY:His');
   $template->setImageProperty(
     'Exif:MakerNote', "$fb_id-$db_id-$date"
   );

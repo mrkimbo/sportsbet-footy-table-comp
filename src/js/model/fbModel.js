@@ -53,8 +53,7 @@
 
       // Handle FB logout events:
       FB.Event.subscribe('auth.logout', function(response) {
-        log(_this + '::FBLogout()');
-        window.location.reload();
+        $rootScope.$broadcast(Config.Event.APP_ERROR);
       });
 
       // Handle Sportsbet page like/unlike events:

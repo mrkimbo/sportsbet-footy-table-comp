@@ -58,7 +58,6 @@
 
         $scope.$on(Config.Event.ALERT_HIDE, function(evt) {
           log('Alert::hide()');
-          log($scope.action);
           $scope.isVisible = false;
           delete $scope.title;
           delete $scope.message;

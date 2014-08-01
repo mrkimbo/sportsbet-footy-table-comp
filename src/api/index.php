@@ -27,6 +27,7 @@ checkPostData();
 // Grab current user's FacebookID from session:
 $fb_id = getFBUserId();
 
+// check facebook session is valid:
 if(is_null($fb_id)) {
   error(1, 'failed to authorise', true);
 }
@@ -63,19 +64,15 @@ switch($cmd) {
     );
     $params = getParams($vars);
 
-    // if entry already exists, just update:
-    // protection against resending insert request twice:
-    if(retrieveEntry($fb_id)){
-      $success = updateEntry($fb_id, $params);
-    } else {
-      $success = insertEntry($fb_id, $params);
-    }
+    // Add to DB:
+    $success = insertEntry($fb_id, $params);
 
     // if errors generated from insert/update, quit here:
     if(hasErrors()) writeResponse($success);
 
     // Generate image:
     $db_id = getEntryId();
+    debug('entryId',$db_id);
     $result = generateEntryImage($fb_id, $db_id, $params);
     addToOutput('data', $result);
     $success = !is_null($result);
