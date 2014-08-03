@@ -106,7 +106,7 @@ module.exports = function (grunt) {
         files: [{
           expand: true,
           cwd: '<%= config.src %>',
-          src: ['*.{html,php}', 'html/*.html'],
+          src: ['*.{html,php}'],
           dest: '<%= config.deploy %>'
         }]
       }
@@ -121,11 +121,10 @@ module.exports = function (grunt) {
           dest: '<%= config.deploy %>',
           src: [
             '*.{ico,png,txt}',
-            '.htaccess',
-            //'images/{,*/}*.{gif,webp}',
-            'img/*',
-            'api/**/*',
-            'js/third-party/**/*.js'
+            //'.htaccess',
+            'api/**/*'
+            //'img/*',
+            //'js/third-party/**/*.js'
           ]
         }, {
           expand: true,
@@ -145,7 +144,7 @@ module.exports = function (grunt) {
       templates: {
         expand: true,
         cwd: '<%= config.src %>/html',
-        dest: '<%= config.deploy %>',
+        dest: '<%= config.deploy %>/html',
         src: '*'
       }
     },
