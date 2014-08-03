@@ -1,16 +1,18 @@
 <div id="landing-screen" ng-controller="LandingScreenController">
-  <div class="header">
-    <img src="img/sb-logo.png" />
-    <img src="img/footyshow-logo.png" />
+  <div class="container">
+    <div class="header">
+      <img src="img/sb-logo.png"/>
+      <img src="img/footyshow-logo.png"/>
+    </div>
+    <div class="title-img"><img src="img/entry-title.png"/></div>
   </div>
-  <div class="title-img"><img src="img/entry-title.png"/></div>
-
   <div class="footer table">
-    <div class="table-cell">
+    <div class="table-cell middle">
       <p>We're sharing the spoils with our Facebook fans.</p>
-      <p>Enter the draw to win our table at The Footy Show’s night of nights!</p>
+      <p>Enter the draw to win our table at The Footy Show’s night of
+        nights!</p>
       <p>All you need to do is pick nine mates to join you.</p>
-      <a href="#" class="button" onclick="return false"
+      <a href="#" class="button disabled" onclick="return false"
          ng-click="enterApp()">LOADING...</a>
     </div>
   </div>

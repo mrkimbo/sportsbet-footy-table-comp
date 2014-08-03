@@ -11,28 +11,33 @@
     <div class="form-fields">
       <ul>
         <li class="field">
-          <input id="input_first_name" type="text" placeholder="First Name"
+          <input name="input_first_name" type="text" placeholder="First Name"
+                 required
                  placeholder-class="placeholder"
                  ng-model="appModel.firstName"
-                 ng-pattern="/^[a-z-]{2,}$/i"/>
+                 ng-pattern="/^\S{2,}$/"/>
         </li>
         <li class="field">
-          <input id="input_last_name" type="text" placeholder="Last Name"
+          <input name="input_last_name" type="text" placeholder="Last Name"
+                 required
                  placeholder-class="placeholder"
                  ng-model="appModel.lastName"
-                 ng-pattern="/[a-z-]{2,}/i"/>
+                 ng-pattern="/^\S{2,}$/"/>
         </li>
         <li class="field">
-          <input id="input_email" type="email" placeholder="Email"
+          <input name="input_email" type="email" placeholder="Email"
+                 required
                  placeholder-class="placeholder"
                  ng-model="appModel.email" />
         </li>
         <li class="field">
-          <select id="input_state" ng-model="appModel.state"
-                  ng-options="state for state in appModel.states"></select>
+          <select name="input_state" ng-model="appModel.state"
+                  required
+                  ng-options="state.value as state.name for state in appModel.states"></select>
         </li>
         <li class="field">
-          <input id="input_phone" type="tel" placeholder="Phone Number"
+          <input name="input_phone" type="tel" placeholder="Phone Number"
+                 required
                  placeholder-class="placeholder"
                  ng-model="appModel.phone"
                  ng-pattern="/^[0-9-]{8,}$/"/>
@@ -47,7 +52,7 @@
              data-show-faces="false" data-share="false"></div>
       </div>
       <div class="error">
-        <p ng-show="entryForm.$invalid">Please check the highlighted fields above</p>
+        <p ng-bind="getFormError()"></p>
       </div>
     </div>
     <div class="form-footer table">

@@ -9,12 +9,12 @@
 
 angular.module('App').value('Config', {
 
-  DEBUG: true,
+  DEBUG: (/test/i).test(window.location.host),
 
   API: '/api/',
 
   ID: {
-    test  : '604792542973649',
+    test  : '616021898517380',
     live  : '604289759690594',
     sbPage: '113208555377897'
   },
@@ -22,7 +22,7 @@ angular.module('App').value('Config', {
   TestEntry: {
     first_name: 'teste',
     last_name : 'pok',
-    phone     : '999',
+    phone     : '99999999',
     state     : 'VIC',
     email     : 'kim.holland@sportsbet.com.au'
   },
@@ -54,6 +54,43 @@ angular.module('App').value('Config', {
     ALERT_SHOW        : 'Alert:Show',
     ALERT_HIDE        : 'Alert:Hide',
     FB_MODEL_UPDATED  : 'FBModel:Updated'
+  },
+
+  Messages: {
+
+    ALERT_FATAL: {
+      title: 'Doh!',
+      message: 'Well that was odd...<br/>Sorry about the technical hitch. ' +
+      'Click OK and we\'ll have another go!',
+      buttonLabel: 'OK'
+    },
+    ALERT_BROWSER: {
+      title: 'Your browser is older than The Foss',
+      message: 'Enter the draw by ugrading to the latest version',
+      buttonLabel: 'UPGRADE'
+    },
+    ALERT_SELECTIONS: {
+      title: 'Too many invites',
+      message: 'Two\'s company, three\'s a crowd,<br/>' +
+        'ten\'s a table!<br/>Remove someone to add another.',
+      buttonLabel: 'OK'
+    },
+    ALERT_SUBMIT: {
+      title: 'Submitting Entry',
+      message: 'Please wait while we save your entry'
+    },
+
+    VALIDATION: {
+      first_name  : 'First Name is empty or too short',
+      last_name   : 'Last Name is empty or too short',
+      email       : 'Please check your email address',
+      state       : 'Please select a state from the list',
+      phone       : 'Please check the phone number (numbers, dashes and spaces only)',
+      checkboxes  : 'You must accept the terms and confirm your age',
+      like        : 'Click the like button to complete the entry',
+      default     : 'Please check the highlighted fields above'
+    }
+
   }
 
 });

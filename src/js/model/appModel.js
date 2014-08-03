@@ -20,6 +20,9 @@
     $rootScope = _$rootScope;
     $timeout = _$timeout;
 
+    // flag whether app can continue:
+    this.abortApp = false;
+
     this.viewState = Config.State.Screen.LANDING;
     this.isReturningUser = null;
     this.accessToken = null;
@@ -32,8 +35,17 @@
     this.phone = '';
 
     this.states = [
-      'ACT', 'NT', 'NSW', 'QLD',
-      'SA', 'WA', 'VIC', 'TAS'
+      { name: 'State', value: ''},
+      { name: 'ACT', value: 'ACT'},
+      { name: 'NT', value: 'NT'},
+      { name: 'NSW', value: 'NSW'},
+      { name: 'QLD', value: 'QLD'},
+      { name: 'SA', value: 'SA'},
+      { name: 'WA', value: 'WA'},
+      { name: 'VIC', value: 'VIC'},
+      { name: 'TAS', value: 'TAS'}
+      /*'ACT', 'NT', 'NSW', 'QLD',
+      'SA', 'WA', 'VIC', 'TAS'*/
     ];
 
     // seat selections:
@@ -80,8 +92,11 @@
       this.email = fbInfo.email;
 
       // ** DEV **
-      //this.phone = '0980124019284';
-      //this.state = 'WA';
+      if(Config.DEBUG) {
+        //this.state = Config.TestEntry.state;
+        //this.phone = Config.TestEntry.phone;
+      }
+
     },
 
     /**
@@ -102,9 +117,9 @@
 
     /**
      * Save entry to DB.
-     * @param entry
+     * @param canPost
      */
-    save: function(entry, profileImg) {
+    save: function(canPost) {
 
       // Create entry data:
       var names = [], images = [];
@@ -119,17 +134,20 @@
         state: this.state,
         phone: this.phone.replace(/[^0-9]/g, ''),
         selections: names.join(','),
-        avatars: images.join(',')
+        avatars: images.join(','),
+        canPost: canPost
       };
 
       // Show user alert to confirm submission initiated:
       $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
-        title: 'Submitting Entry',
-        message: 'Please wait while we save your entry.',
+        title: Config.Messages.ALERT_SUBMIT.title,
+        message: Config.Messages.ALERT_SUBMIT.message,
         state: 'loader'
       });
 
       log(this + '::save()', data);
+
+      return;
 
       APIService.save(data);
     },

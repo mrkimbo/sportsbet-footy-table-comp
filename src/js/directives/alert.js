@@ -69,8 +69,6 @@
           return angular.isDefined($scope.image);
         };
 
-        // notify app we're all ready to go:
-        $rootScope.ready = true;
       }
 
     };

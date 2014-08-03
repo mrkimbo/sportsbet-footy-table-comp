@@ -25,15 +25,16 @@
     this._el  = $element;
 
     // scope props:
-    $scope.ok = true;
 
     // scope refs:
     $scope.fbModel = this._fbModel = FBModel;
     $scope.appModel = this._appModel = AppModel;
     $scope.getCurrentScreen = angular.bind(this,this.getCurrentScreen);
 
-    // wait for all directives to complete initialisation:
-    $rootScope.$watch('ready', angular.bind(this, this.init));
+    // wait for content to be loaded before completing initialisation:
+    this._unwatchInit = $scope.$on(
+      '$includeContentLoaded', angular.bind(this, this.init)
+    );
   }
 
   MainController.prototype = {
@@ -41,17 +42,18 @@
     /**
      * Initialise class
      */
-    init: function(ready) {
-      if(!ready) return;
+    init: function() {
       log(this + '::init()');
 
-      if(!this._browserIsOK()) {
-        $scope.ok = false;
+      this._unwatchInit();
+
+      this._appModel.abortApp = !this._browserIsOK();
+      if(this._appModel.abortApp) {
         $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
-          title: 'Your browser is older than The Foss',
-          message: 'Enter the draw by ugrading to the latest version',
+          title: Config.Messages.ALERT_BROWSER.title,
+          message: Config.Messages.ALERT_BROWSER.message,
+          buttonLabel: Config.Messages.ALERT_BROWSER.buttonLabel,
           state: 'button',
-          buttonLabel: 'UPGRADE',
           image: 'img/wheelchair.png',
           action: 'upgrade'
         });
@@ -91,10 +93,9 @@
       // watch for authentication/fatal errors:
       $scope.$on(Config.Event.APP_ERROR, function() {
         $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
-          title: 'Doh!',
-          message: 'Well that was odd...<br/>' +
-            'Sorry about the technical hitch. ' +
-            'Click OK and we\'ll have another go!',
+          title: Config.Messages.ALERT_FATAL.title,
+          message: Config.Messages.ALERT_FATAL.message,
+          buttonLabel: Config.Messages.ALERT_FATAL.buttonLabel,
           state: 'button',
           action: 'reload'
         });

@@ -219,20 +219,22 @@
      * @param {Object} friend
      */
     toggleFriend: function(friend) {
-      if(this.tableIsFull()) {
-        $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
-          title: 'Too many invites',
-          message: 'Two\'s company, three\'s a crowd,<br/>' +
-            'ten\'s a table!<br/>Remove someone to add another.',
-          state: 'button'
-        });
-        return;
-      }
 
       if(this.isFriendSelected(friend.id)) {
         this._appModel.deselectFriend(friend);
       } else {
-        this._appModel.selectFriend(friend);
+
+        // if table is full and trying to add another, show warning:
+        if(this.tableIsFull()) {
+          $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
+            title: Config.Messages.ALERT_SELECTIONS.title,
+            message: Config.Messages.ALERT_SELECTIONS.buttonLabel,
+            state: 'button'
+          });
+
+        } else {
+          this._appModel.selectFriend(friend);
+        }
       }
     },
 

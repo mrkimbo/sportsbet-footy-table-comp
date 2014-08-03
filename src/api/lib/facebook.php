@@ -27,8 +27,8 @@ function getAppInfo() {
 
   if($debug) {
     return array(
-      'app_id' => '604792542973649',
-      'secret' => 'cd4b06b89ce14f5f97898e127a2f8459'
+      'app_id' => '616021898517380',
+      'secret' => 'ca37b14b8c502eb6882ede18df46d3da'
     );
   } else {
     return array (
@@ -66,10 +66,14 @@ function getFBSession($token, $signedRequest) {
     $info['secret']
   );
 
-  return new FacebookSession(
-    $token,
-    new SignedRequest($signedRequest)
-  );
+  try {
+    return new FacebookSession(
+      $token,
+      new SignedRequest($signedRequest)
+    );
+  } catch(FacebookRequestException $ex) {
+    error(1, $ex->getMessage(), true);
+  }
 }
 
 /**

@@ -5,7 +5,7 @@
  * Time: 11:21
  */
 
-/* global utils, log, angular, TweenLite, Quad */
+/* global utils, log, angular */
 
 (function() {
 
@@ -40,18 +40,19 @@
   LandingScreenController.prototype = {
 
     init: function() {
-      log(this + '::init() - fb state: ' + this._fbModel.state);
+      log(this + '::init()');
 
       this._getElements();
       this._addListeners();
 
-      // check fb model not already intialised:
-      if(this._fbModel.state !== Config.State.FB.NOT_SET) {
-        this._onFBStatusChanged();
+      if(this._appModel.abortApp) {
+        this._onAbort();
+        return;
       }
 
-      if(!$scope.ok) {
-        this._onAbort();
+      // check fb model not already intialised:
+      if(this._fbModel.state !== Config.State.FB.NOT_SET) {
+        this._onFBModelUpdated();
       }
     },
 
@@ -65,23 +66,17 @@
       // watch facebook user state and fb basic info:
       log(this + '::addListeners()');
 
-      this._unbinders.state = $scope.$watch(
-        'fbModel.state', angular.bind(this, this._onFBStatusChanged)
-      );
-      this._unbinders.userInfo = $scope.$watch(
-        'fbModel.userInfo', angular.bind(this, this._onFBStatusChanged)
-      );
       $scope.$watch('windowWidth', angular.bind(this, this._onResize));
       $scope.$watch('windowHeight', angular.bind(this, this._onResize));
+      $scope.$on(
+        Config.Event.FB_MODEL_UPDATED,
+        angular.bind(this, this._onFBModelUpdated)
+      );
     },
 
     _onAbort: function() {
       log(this + '::abort()');
       this._enterBtn.toggleClass('disabled', true);
-
-      // unregister watchers:
-      this._unbinders.state();
-      this._unbinders.userInfo();
     },
 
     /**
@@ -89,16 +84,19 @@
      * @private
      */
     _onResize: function() {
-      this._footer.style.height = $scope.windowHeight -
-        utils.getElementOffset(this._footer).top + 'px';
+      //this._footer.style.height = $scope.windowHeight -
+      //  utils.getElementOffset(this._footer).top + 'px';
     },
 
     /**
-     * Handle changed in user's Facebook status or basic info load:
+     * Handle FBModel updates:
+     * @param {Object} evt
+     * @param {string} type
      * @private
      */
-    _onFBStatusChanged: function() {
-      log(this + '::_onFBStatusChanged(' + this._fbModel.state + ')');
+    _onFBModelUpdated: function(evt, type) {
+      log(this + '::onFBModelUpdated(' + type + ')');
+      if(this._appModel.abortApp) return;
 
       if(this._fbModel.isAuthorised() && this._enterBtnClicked) {
         this._showSelectionScreen();
@@ -114,7 +112,6 @@
      */
     _updateEnterBtn: function() {
       //log('this.updateEnterBtn()');
-      if(!$scope.ok) return;
 
       var ready = true;
       if(this._fbModel.isAuthorised()) {

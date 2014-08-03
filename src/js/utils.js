@@ -48,6 +48,15 @@
     },
 
     /**
+     * Check for chrome on iOS
+     * @return {boolean}
+     */
+    isChromeIOS: function() {
+      return (/i(pad|phone)/i).test(navigator.userAgent) &&
+      (/CriOS/i).test(navigator.userAgent);
+    },
+
+    /**
      * Replacement for GSAP CSSPlugin as it's 32k.
      * Applies 'px' based CSS values to tween targets.
      * Note: Only supports px,% and deg units. Initial values of 'auto' are

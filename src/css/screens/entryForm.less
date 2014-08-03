@@ -44,11 +44,8 @@
       line-height   : 12px;
       .rounded(5px);
 
-      &[id$='state'] {
-        text-transform : uppercase;
-      }
-
-      &.ng-invalid {
+      // only show error border if invalid *AND* changed
+      &.ng-invalid:not(.ng-pristine), &.ng-required-invalid:not(.ng-pristine) {
         border : 1px solid #FF0000;
       }
     }
@@ -85,7 +82,7 @@
 
   .like-gate {
     margin-top : 3px;
-    min-height : 30px;
+    //min-height : 30px;
 
     & > * {
       position : relative;
@@ -103,12 +100,11 @@
   }
 
   .error {
-    min-height    : 15px;
-    margin-bottom : 10px;
-
     p {
-      font-size : 11px;
-      color     : #FF0000;
+      min-height : 15px;
+
+      font-size  : 11px;
+      color      : #FF0000;
     }
   }
 

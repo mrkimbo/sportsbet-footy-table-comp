@@ -106,6 +106,8 @@
           this.state = Config.State.FB.UNKNOWN;
           break;
       }
+
+      $rootScope.$broadcast(Config.Event.FB_MODEL_UPDATED, 'status');
     },
 
     _onAPIResponse: function(requestType, response) {
@@ -129,8 +131,9 @@
 
         case 'friends':
           this.friends = response.data;
-          if(response.paging.hasOwnProperty('next')) {
-            // ToDo: necessary to handle paged friend response?
+          if(this.friends.length === 0) {
+            $rootScope.$broadcast(Config.Event.APP_ERROR);
+            return;
           }
           break;
 
@@ -180,7 +183,17 @@
     },
 
     login: function() {
-      FBService.login(basicPermissions);
+      // facebook doesn't allow OAUTH in Chrome on iOS:
+      if(utils.isChromeIOS()){
+        window.location.replace(
+          'https://www.facebook.com/dialog/oauth?' +
+            'client_id=' + this.appId + '&' +
+            'redirect_uri=' + window.location.href + '&' +
+            'scope=' + extendedPermissions
+        );
+      } else {
+        FBService.login(basicPermissions);
+      }
     },
 
     requestPublishPerms: function() {
