@@ -8,13 +8,10 @@ require "lib/img.php";
 
 session_start();
 
-// ToDo: Set Debug FALSE before live
-
 // -- MAIN --
 $success = false;
 $vars = array();
-$debug = TRUE;
-
+$debug = preg_match('/test/i',$_SERVER['HTTP_HOST']) === 1;
 
 // check competition is still running:
 if(competitionIsClosed()) {
