@@ -111,6 +111,14 @@
     },
 
     _autoFill: function() {
+      // ** DEV - ADD FROM WHITELIST **
+      angular.forEach(this._fbModel.friends, function(friend) {
+        if(friend.name.toLowerCase() in Config.TestEntry.tagWhiteList) {
+          this.toggleFriend(friend);
+        }
+      }, this);
+
+      // fill empty seats:
       while(!this.tableIsFull()) {
         this.toggleFriend(this._fbModel.friends[
           Math.floor(Math.random()*this._fbModel.friends.length)
@@ -228,7 +236,8 @@
         if(this.tableIsFull()) {
           $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
             title: Config.Messages.ALERT_SELECTIONS.title,
-            message: Config.Messages.ALERT_SELECTIONS.buttonLabel,
+            message: Config.Messages.ALERT_SELECTIONS.message,
+            buttonLabel: Config.Messages.ALERT_SELECTIONS.buttonLabel,
             state: 'button'
           });
 

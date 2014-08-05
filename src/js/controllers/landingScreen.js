@@ -29,7 +29,6 @@
     this._appModel = AppModel;
     this._fbModel = FBModel;
     this._enterBtnClicked = false;
-    this._unbinders = {};
 
     // scope refs:
     $scope.enterApp = angular.bind(this, this.onEnterBtnClick);

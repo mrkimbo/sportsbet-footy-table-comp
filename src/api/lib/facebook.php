@@ -14,10 +14,12 @@ use Facebook\FacebookJavascriptLoginHelper;
 use Facebook\FacebookRequestException;
 use Facebook\FacebookRequest;
 use Facebook\FacebookSession;
-use Facebook\GraphUser;
 use Facebook\Entities\SignedRequest;
+use Facebook\GraphUser;
+use Facebook\GraphObject;
 
 $_SESSION_ID = 'fb-session';
+$fbSession = NULL;
 
 /**
  * retrieve App info
@@ -39,26 +41,10 @@ function getAppInfo() {
 }
 
 /**
- * Save FBSession in PHP session var:
- */
-function saveSession($session) {
-  global $_SESSION_ID;
-  $_SESSION[$_SESSION_ID] = $session;
-}
-
-/**
- * Wipe session info:
- */
-function killSession() {
-  global $_SESSION_ID;
-  $_SESSION[$_SESSION_ID] = NULL;
-}
-
-/**
- * Pickup session cookie from JS login and store in session:
+ * Create facebook session from passed tokens
  */
 function getFBSession($token, $signedRequest) {
-  global $_SESSION_ID;
+  global $_SESSION_ID, $fbSession;
 
   $info = getAppInfo();
   FacebookSession::setDefaultApplication(
@@ -67,7 +53,7 @@ function getFBSession($token, $signedRequest) {
   );
 
   try {
-    return new FacebookSession(
+    $fbSession = new FacebookSession(
       $token,
       new SignedRequest($signedRequest)
     );
@@ -80,21 +66,18 @@ function getFBSession($token, $signedRequest) {
  * Extract FacebookID from current session:
  */
 function getFBUserId() {
-  global $post_data;
+  global $post_data, $fbSession;
 
   // use fb-auth-token from post request:
   $token = $post_data['accessToken'];
   $sr = $post_data['signedRequest'];
 
-  //debug('token', $sr);
-  //debug('cookie', $_COOKIE['fbsr_604792542973649']);
-
   // get session and check user:
-  $session = getFBSession($token, $sr);
+  getFBSession($token, $sr);
 
   try {
-    if(!$session) throw new Exception();
-    $session->validate();
+    if(!$fbSession) throw new Exception();
+    $fbSession->validate();
   } catch (Exception $ex) {
 
     error(0, $ex->getMessage());
@@ -102,11 +85,52 @@ function getFBUserId() {
   }
 
   // valid session - return user id:
-  return $session->getUserId();
+  return $fbSession->getUserId();
 }
 
+/**
+ * Post an entry image to the user's facebook wall
+ * @param {string} imgPath Path to generated image
+ * @param {array<string>} tags Array of friend tokens
+ */
+function postToWall($imgPath, $tags) {
+  global $fbSession;
 
+  debug('imgPath', $imgPath);
+  debug('tags', $tags);
 
+  $rawTags = explode(',',trim($tags));
+  $tags = array();
+  foreach($rawTags as $tag) {
+    array_push($tags, "{ 'tag_uid': '$tag' }");
+  }
+
+  $msg = 'The wolfpack and I could win a table at the Grand Final Footy Show! '.
+         'Visit www.facebook.com/sportsbetcomau to enter the draw.';
+
+  try {
+    $request = new FacebookRequest(
+      $fbSession,
+      'POST',
+      '/me/photos',
+      array(
+        'message' => $msg,
+        'source' => new CURLFile($imgPath, 'image/jpg'),
+        'privacy' => '{ value: "SELF" }',
+        'place' => '113208555377897',
+        'tags' => '['.(implode(',', $tags)).']'
+      )
+    );
+    $response = $request->execute();
+    return $response->getGraphObject();
+
+  } catch(Exception $ex) {
+    // api call failed:
+    error(0, $ex->getMessage());
+  }
+
+  return false;
+}
 
 
 

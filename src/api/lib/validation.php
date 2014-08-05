@@ -12,6 +12,9 @@
  * Check if competition has ended
  */
 function competitionIsClosed() {
+  // Test server time: (tested 5/8 : Australia/Melbourne timezone)
+  //addToOutput('ts',new DateTime());
+
   $entryCloseDate = new DateTime('2014-09-17 12:00:00');
   $diff = $entryCloseDate->diff(new DateTime('now'));
   //print_r($diff);
@@ -70,7 +73,10 @@ function validate($name, $value) {
       break;
 
     case 'avatars':
+    case 'tags':
+    case 'canPost':
       break;
+
 
     // unknown parameter:
     default:

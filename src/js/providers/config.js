@@ -24,7 +24,10 @@ angular.module('App').value('Config', {
     last_name : 'pok',
     phone     : '99999999',
     state     : 'VIC',
-    email     : 'kim.holland@sportsbet.com.au'
+    email     : 'kim.holland@sportsbet.com.au',
+    tagWhiteList: {
+      'kimmy dev': true
+    }
   },
 
   State: {
@@ -50,7 +53,6 @@ angular.module('App').value('Config', {
 
   Event: {
     APP_ERROR         : 'App:AuthError',
-    APP_ABORT         : 'App:Abort',
     ALERT_SHOW        : 'Alert:Show',
     ALERT_HIDE        : 'Alert:Hide',
     FB_MODEL_UPDATED  : 'FBModel:Updated'
@@ -59,14 +61,13 @@ angular.module('App').value('Config', {
   Messages: {
 
     ALERT_FATAL: {
-      title: 'Doh!',
-      message: 'Well that was odd...<br/>Sorry about the technical hitch. ' +
-      'Click OK and we\'ll have another go!',
+      title: 'D\'OH!',
+      message: 'Something went wrong. Give it another crack',
       buttonLabel: 'OK'
     },
     ALERT_BROWSER: {
-      title: 'Your browser is older than The Foss',
-      message: 'Enter the draw by ugrading to the latest version',
+      title: 'Your browser is older than the Foss',
+      message: 'Enter the draw by ugrading to the latest version.',
       buttonLabel: 'UPGRADE'
     },
     ALERT_SELECTIONS: {
@@ -76,19 +77,23 @@ angular.module('App').value('Config', {
       buttonLabel: 'OK'
     },
     ALERT_SUBMIT: {
-      title: 'Submitting Entry',
-      message: 'Please wait while we save your entry'
+      title: 'Submitting',
+      message: 'Please wait while we enter you in the draw.'
     },
 
     VALIDATION: {
-      first_name  : 'First Name is empty or too short',
-      last_name   : 'Last Name is empty or too short',
-      email       : 'Please check your email address',
-      state       : 'Please select a state from the list',
-      phone       : 'Please check the phone number (numbers, dashes and spaces only)',
-      checkboxes  : 'You must accept the terms and confirm your age',
-      like        : 'Click the like button to complete the entry',
-      default     : 'Please check the highlighted fields above'
+      first_name  : 'We need your real first name. No 1337 speak, symbols ' +
+        'or nicknames.',
+      last_name   : 'We need your real last name. No 1337 speak, symbols ' +
+        'or nicknames.',
+      email       : 'We need a real email address so we can celebrate if ' +
+        'you win.',
+      state       : 'Where the bloody hell are you? Select your state.',
+      phone       : 'We need a real phone number so we can celebrate if ' +
+        'you win.',
+      checkboxes  : 'You must be 18+ and agree to our T&Cs to enter.',
+      like        : 'This competition is exclusive to fans. Like us!',
+      default     : 'Please review the highlighted fields.'
     }
 
   }

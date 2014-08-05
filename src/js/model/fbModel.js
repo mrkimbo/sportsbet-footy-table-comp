@@ -13,7 +13,7 @@
 
   var $rootScope, FBService, APIService, Config;
   var basicPermissions    = 'public_profile,email,user_likes,user_friends';
-  var extendedPermissions = 'publish_actions';
+  var extendedPermissions = 'publish_actions, ';
 
   var FBModel = function(_$rootScope, _FacebookService, _APIService, _Config) {
 

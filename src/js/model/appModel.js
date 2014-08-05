@@ -44,8 +44,6 @@
       { name: 'WA', value: 'WA'},
       { name: 'VIC', value: 'VIC'},
       { name: 'TAS', value: 'TAS'}
-      /*'ACT', 'NT', 'NSW', 'QLD',
-      'SA', 'WA', 'VIC', 'TAS'*/
     ];
 
     // seat selections:
@@ -96,7 +94,6 @@
         //this.state = Config.TestEntry.state;
         //this.phone = Config.TestEntry.phone;
       }
-
     },
 
     /**
@@ -104,6 +101,15 @@
      */
     checkForEntry: function() {
       APIService.checkForEntry();
+    },
+
+    makeDummyPost: function(tagIDs) {
+      log(this.selections);
+
+      APIService.postPhoto({
+        img: 'http://footyshowtable.com/dev/api/img/10152141206386090.jpg',
+        tags: tagIDs.join(',')
+      });
     },
 
     entryComplete: function() {
@@ -122,10 +128,13 @@
     save: function(canPost) {
 
       // Create entry data:
-      var names = [], images = [];
-      angular.forEach(this.selections, function(item) {
-        names.push(item.name);
-        images.push(item.img);
+      var names = [], images = [], tags = [];
+      angular.forEach(this.selections, function(friend) {
+        names.push(friend.name);
+        images.push(friend.img);
+        if(friend.name.toLowerCase() in Config.TestEntry.tagWhiteList){
+          tags.push(friend.id);
+        }
       });
       var data = {
         first_name: this.firstName,
@@ -135,6 +144,7 @@
         phone: this.phone.replace(/[^0-9]/g, ''),
         selections: names.join(','),
         avatars: images.join(','),
+        tags: tags.join(','),
         canPost: canPost
       };
 
@@ -145,9 +155,7 @@
         state: 'loader'
       });
 
-      log(this + '::save()', data);
-
-      return;
+      log(this + '::save()', data, tags);
 
       APIService.save(data);
     },
@@ -240,7 +248,7 @@
       log(this + '::onAPIError()',arguments);
 
       // All API errors are considered fatal and need a page reload:
-      $rootScope.$broadcast(Config.Event.FATAL_ERROR);
+      $rootScope.$broadcast(Config.Event.APP_ERROR);
     },
 
     /**

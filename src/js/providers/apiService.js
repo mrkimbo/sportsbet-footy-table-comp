@@ -30,10 +30,7 @@ angular.module('App').service('APIService', function(
    */
   this.save = function(entry) {
     log(this + '::save()');
-
-    $http(createPayload('insert', this.auth, entry))
-      .success(angular.bind(this, _onAPISuccess, 'save'))
-      .error(angular.bind(this, _onAPIError, 'save'));
+    this.executeRequest('save', entry);
   };
 
   /**
@@ -41,18 +38,26 @@ angular.module('App').service('APIService', function(
    */
   this.checkForEntry = function() {
     log(this + '::checkUserEntries()');
-
-    $http(createPayload('retrieve', this.auth))
-      .success(angular.bind(this, _onAPISuccess, 'retrieve'))
-      .error(angular.bind(this, _onAPIError, 'retrieve'));
+    this.executeRequest('retrieve');
   };
 
   this.verifySession = function() {
     log(this + '::verifySession()');
+    this.executeRequest('verify');
+  };
 
-    $http(createPayload('verify', this.auth))
-      .success(angular.bind(this, _onAPISuccess, 'verify'))
-      .error(angular.bind(this, _onAPIError, 'verify'));
+  this.postPhoto = function(data) {
+    log(this + '::postPhoto()');
+    this.executeRequest('post', data);
+  };
+
+
+  this.executeRequest = function(type, data) {
+    log(this + '::executeRequest(' + type + ')');
+
+    $http(createPayload(type, this.auth, data))
+      .success(angular.bind(this, _onAPISuccess, type))
+      .error(angular.bind(this, _onAPIError, type));
   };
 
   /**

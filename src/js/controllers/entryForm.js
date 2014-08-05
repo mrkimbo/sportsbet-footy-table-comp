@@ -23,6 +23,7 @@
     this._el = $element;
     this._appModel = AppModel;
     this._fbModel = FBModel;
+    this._submitted = false;
 
     // scope props:
     $scope.termsAccept = false;
@@ -44,7 +45,6 @@
     },
 
     _getElements: function() {
-      this._submitBtn = angular.element(this._el[0].querySelector('.button'));
       this._form = this._el.find('form')[0];
 
       this._fields = {
@@ -57,17 +57,6 @@
     },
 
     _addListeners: function() {
-      //var _this = this;
-
-      // ToDo: Highlight errors on field blur
-
-      /*$scope.$watch(function() {
-        return $scope.tableIsFull();
-      }, function(newvalue) {
-        if(!angular.isDefined(newvalue)) return;
-        log('tableisFull(): ' + newvalue);
-
-      });*/
 
       $scope.$on(
         Config.Event.FB_MODEL_UPDATED,
@@ -90,6 +79,12 @@
           field.removeClass('ng-pristine');
         }
       }, this);
+
+      // re-validate phone:
+      /*if((/[0-9]{8,10}/).test($scope.entryForm.input_phone.$modelValue)) {
+        $scope.entryForm.input_phone.$dirty = true;
+        this._fields.phone.addClass('ng-invalid');
+      }*/
 
       // mark form as dirty:
       $scope.entryForm.$setDirty();
@@ -115,6 +110,9 @@
             Config.Messages.VALIDATION.default;
         }
       }
+
+      // if user hasn't submitted form, only validate edited fields:
+      if(!this._submitted) return '';
 
       // check like gate:
       if(!this._fbModel.hasLike) {
@@ -148,6 +146,7 @@
     submitEntry: function() {
       if (!this.isEntryComplete()) {
         this._validateFields();
+        this._submitted = true;
         return;
       }
 

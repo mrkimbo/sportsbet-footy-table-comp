@@ -3,10 +3,7 @@
   <form name="entryForm" novalidate>
 
     <div class="form-head">
-      <p>Fill in the form below to complete your entry.
-        You can make changes to your table between now and 12:00 AEST
-        on 17/09/14 if your wolfpack goes astray.
-      </p>
+      <p>Fill in the form below to complete your entry.</p>
     </div>
     <div class="form-fields">
       <ul>
@@ -15,14 +12,14 @@
                  required
                  placeholder-class="placeholder"
                  ng-model="appModel.firstName"
-                 ng-pattern="/^\S{2,}$/"/>
+                 ng-pattern="/^[a-z-\u00C0-\u017F]{2,}$/i"/>
         </li>
         <li class="field">
           <input name="input_last_name" type="text" placeholder="Last Name"
                  required
                  placeholder-class="placeholder"
                  ng-model="appModel.lastName"
-                 ng-pattern="/^\S{2,}$/"/>
+                 ng-pattern="/^[a-z-\u00C0-\u017F]{2,}$/i"/>
         </li>
         <li class="field">
           <input name="input_email" type="email" placeholder="Email"
@@ -40,11 +37,12 @@
                  required
                  placeholder-class="placeholder"
                  ng-model="appModel.phone"
-                 ng-pattern="/^[0-9-]{8,}$/"/>
+                 numeric-only
+                 ng-pattern="/^0(\d{1}\s?\d{4}\s?\d{4}|\d{3}\s?\d{3}\s?\d{3})$/"/>
         </li>
       </ul>
       <div class="like-gate left">
-        <p ng-if="!fbModel.hasLike">This competition is a Facebook fan exclusive</p>
+        <p ng-if="!fbModel.hasLike">This competition is exclusive to fans. Like us!</p>
         <div class="fb-like"
              ng-if="!fbModel.hasLike"
              data-href="https://www.facebook.com/sportsbetcomau?rf=119062418113739"
@@ -72,11 +70,13 @@
               <p><a href="http://www.sportsbet.com.au/blog/sportsbet-offers-promotions-stuff/free-competitions/win-sportsbets-footy-show-table-terms-conditions"
                     target="_blank">I agree to the boring stuff (T&Cs)</a></p>
             </li>
+            <li>
+              <p>All fields are mandatory</p>
+            </li>
           </ul>
         </div>
         <div class="submit">
           <a href="#" class="button" onclick="return false"
-             ng-class="{disabled: !isEntryComplete()}"
              ng-click="submitEntry()">SUBMIT &amp; SHARE YOUR TABLE</a>
         </div>
       </div>
