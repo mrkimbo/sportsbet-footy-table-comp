@@ -1,4 +1,5 @@
 <?
+require "lib/config.php";
 require "lib/params.php";
 require "lib/validation.php";
 require "lib/db.php";

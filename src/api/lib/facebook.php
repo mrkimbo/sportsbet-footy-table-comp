@@ -22,34 +22,14 @@ $_SESSION_ID = 'fb-session';
 $fbSession = NULL;
 
 /**
- * retrieve App info
- */
-function getAppInfo() {
-  global $debug;
-
-  if($debug) {
-    return array(
-      'app_id' => '616021898517380',
-      'secret' => 'ca37b14b8c502eb6882ede18df46d3da'
-    );
-  } else {
-    return array (
-      'app_id' => '604289759690594',
-      'secret' => '1bb74a9bda9f4e738f3d67a75db7c38f'
-    );
-  }
-}
-
-/**
  * Create facebook session from passed tokens
  */
 function getFBSession($token, $signedRequest) {
-  global $_SESSION_ID, $fbSession;
+  global $_SESSION_ID, $fbSession, $fbConfig;
 
-  $info = getAppInfo();
   FacebookSession::setDefaultApplication(
-    $info['app_id'],
-    $info['secret']
+    $fbConfig['appId'],
+    $fbConfig['secret']
   );
 
   try {
@@ -96,9 +76,6 @@ function getFBUserId() {
 function postToWall($imgPath, $tags) {
   global $fbSession;
 
-  debug('imgPath', $imgPath);
-  debug('tags', $tags);
-
   $rawTags = explode(',',trim($tags));
   $tags = array();
   foreach($rawTags as $tag) {
@@ -116,7 +93,6 @@ function postToWall($imgPath, $tags) {
       array(
         'message' => $msg,
         'source' => new CURLFile($imgPath, 'image/jpg'),
-        'privacy' => '{ value: "SELF" }',
         'place' => '113208555377897',
         'tags' => '['.(implode(',', $tags)).']'
       )

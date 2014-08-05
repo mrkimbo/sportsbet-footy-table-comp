@@ -10,9 +10,18 @@
 // ---------------------------- DATABASE HELPERS ---------------------------- //
 
 // DB Connection:
-$mysqli = new mysqli("localhost", "root", "root", "sb-footytable-comp");
+$mysqli = new mysqli(
+  $dbConfig['host'],
+  $dbConfig['user'],
+  $dbConfig['pass'],
+  $dbConfig['name']
+);
+
 if ($mysqli->connect_errno) {
-  error(2, "Failed to connect to MySQL {" . $mysqli->connect_errno . "} " . $mysqli->connect_error);
+  error(
+    2, "Failed to connect to MySQL {" . $mysqli->connect_errno . "} " .
+    $mysqli->connect_error
+  );
 }
 
 // Execute SQL on DB:

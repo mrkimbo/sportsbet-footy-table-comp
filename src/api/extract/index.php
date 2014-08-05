@@ -1,12 +1,8 @@
 <?
+require "../lib/config.php";
 require "../lib/json.php";
 require "../lib/db.php";
 
-
-$mysqli = new mysqli("localhost", "root", "root", "sb-footytable-comp");
-if ($mysqli->connect_errno) {
-  error(2, "Failed to connect to MySQL {" . $mysqli->connect_errno . "} " . $mysqli->connect_error);
-}
 
 /**
  * Extract rows from Database
