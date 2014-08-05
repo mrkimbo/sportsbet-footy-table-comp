@@ -2,31 +2,57 @@
 
 #confirm-screen {
 
-  background : url(/../img/blue_curtain-blur-Desktop-repeat.jpg) repeat-x;
+  .container {
+    width            : 100%;
+    height           : 100%;
+
+    background-image : url(../img/curtains-small.jpg);
+    background-size  : 100%;
+  }
 
   .header {
     height : 90px;
+
+    img {
+      vertical-align : bottom;
+
+      &:first-child {
+        width     : 41%;
+        max-width : 152px;
+      }
+      &:last-child {
+        width     : 32%;
+        max-width : 140px;
+      }
+    }
   }
+
   .title-img {
     position : relative;
     margin   : auto;
-    padding  : 30px 40px;
+    padding  : 5px 0 10px 0;
 
     img {
-      width  : 448px;
-      margin : auto;
+      width   : 76%;
+      display : block;
+      margin  : auto;
     }
   }
 
   .message {
-    margin : 0 20px;
+    margin : 0 20px 25px 20px;
   }
 
   p {
-    font-size : 14px;
+    font-size     : 12px;
+    margin-bottom : 6px;
 
     &:nth-child(2) {
       width : 185px;
+    }
+
+    &:last-child {
+      margin-bottom : 0;
     }
   }
 
@@ -34,38 +60,141 @@
     position : relative;
     width    : 100%;
     height   : 152px;
+    bottom   : 0;
   }
 
+  .promo {
+    cursor : pointer;
+    
+    .bg {
+      position   : relative;
+      height     : 102px;
+      padding    : 14px 19px;
+
+      background : url(../img/promo-bg.jpg) -154px -9px no-repeat;
+    }
+
+    .content {
+      position            : relative;
+      width               : 276px;
+      height              : 74px;
+      padding             : 10px 0;
+      margin              : auto;
+      background-color    : rgba(20, 40, 65, 0.85);
+      background-image    : url(../img/promo-message-mobile.png);
+      background-position : center center;
+      background-repeat   : no-repeat;
+
+      img {
+        display : block;
+        margin  : auto;
+      }
+    }
+
+    .cta {
+      height      : 55px;
+      padding-top : 5px;
+
+      .gradient(#0054A0, #29A3DC, #0054A0);
+    }
+
+    .button {
+      width   : 150px;
+      height  : 44px;
+      padding : 7px 18px;
+    }
+  }
 }
 
 // break-points:
-// break-points:
-@media screen and (min-width : 360px ) {
+@media screen and (min-width : 449px ) {
   #confirm-screen {
-    p:nth-child(1) {
-      width : 85%;
+    .title-img {
+      padding : 20px 0;
+      img {
+        width : auto;
+      }
     }
-    p:nth-child(2) {
-      width : 100%;
+
+    .message {
+      p {
+        font-size     : 14px;
+        margin-bottom : 0;
+
+        &:nth-child(2) {
+          width : auto;
+        }
+      }
+    }
+
+    .footer {
+      .bg {
+        background-position : center;
+      }
     }
   }
 }
 
-@media screen and (max-width : 448px) {
-
+// center background when wider than image width:
+@media screen and (min-width : 693px) {
   #confirm-screen {
-    .title-img img {
-      width : 100%;
+    .promo {
+      .cta {
+        background : transparent;
+      }
     }
-    p {
-      font-size : 12px;
+
+    .container {
+      background-image : url(../img/curtains-large.jpg);
     }
   }
 }
 
-@media screen and (max-height : 480px) {
-
+@media screen and (min-width : 970px) {
   #confirm-screen {
+    .title-img {
+      padding : 52px 0 30px 0;
+    }
 
+    .container {
+      height : 570px;
+    }
+
+    .footer {
+      position : absolute;
+    }
+
+    .promo {
+      font-size : 0;
+
+      & > * {
+        display        : inline-block;
+        vertical-align : top;
+      }
+
+      .bg {
+        width               : 692px;
+        height              : 111px;
+        background-position : left;
+      }
+
+      .content {
+        width            : 522px;
+        height           : 85px;
+        background-image : url(../img/promo-message-desktop.png);
+      }
+
+      .cta {
+        width       : 205px;
+        height      : 111px;
+        padding-top : 33px;
+
+        .gradient(#0054A0, #29A3DC, #0054A0);
+
+        .button {
+          font-size : 19px;
+        }
+      }
+    }
   }
 }
