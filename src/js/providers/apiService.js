@@ -34,24 +34,18 @@ angular.module('App').service('APIService', function(
   };
 
   /**
-   * Queries DB for pre-existing entry for current user
+   * Check with server that valid session exists
    */
-  this.checkForEntry = function() {
-    log(this + '::checkUserEntries()');
-    this.executeRequest('retrieve');
-  };
-
   this.verifySession = function() {
     log(this + '::verifySession()');
     this.executeRequest('verify');
   };
 
-  this.postPhoto = function(data) {
-    log(this + '::postPhoto()');
-    this.executeRequest('post', data);
-  };
-
-
+  /**
+   * Execute a server request and bind result callbacks
+   * @param {string} type
+   * @param {object} data
+   */
   this.executeRequest = function(type, data) {
     log(this + '::executeRequest(' + type + ')');
 

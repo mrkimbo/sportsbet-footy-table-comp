@@ -54,6 +54,9 @@
 
   AppModel.prototype = {
 
+    /**
+     * Initialisation
+     */
     init: function() {
       APIService.apiSuccessHandler = angular.bind(this, this._onAPIResponse);
       APIService.apiErrorHandler = angular.bind(this, this._onAPIError);
@@ -80,7 +83,7 @@
     },
 
     /**
-     * Pre-populate entry form with user's FB details:
+     * Pre-populate entry form with user's FB details
      * @param {Object} fbInfo
      */
     applyFBInfo: function(fbInfo) {
@@ -88,30 +91,12 @@
       this.firstName = fbInfo.first_name;
       this.lastName = fbInfo.last_name;
       this.email = fbInfo.email;
-
-      // ** DEV **
-      if(Config.DEBUG) {
-        //this.state = Config.TestEntry.state;
-        //this.phone = Config.TestEntry.phone;
-      }
     },
 
     /**
-     * Load previous entry for user from DB.
+     * Check if we have all required info for a valid entry
+     * @return {boolean}
      */
-    checkForEntry: function() {
-      APIService.checkForEntry();
-    },
-
-    makeDummyPost: function(tagIDs) {
-      log(this.selections);
-
-      APIService.postPhoto({
-        img: 'http://footyshowtable.com/dev/api/img/10152141206386090.jpg',
-        tags: tagIDs.join(',')
-      });
-    },
-
     entryComplete: function() {
       return this.tableIsFull() &&
         this.firstName !== '' &&
@@ -132,9 +117,7 @@
       angular.forEach(this.selections, function(friend) {
         names.push(friend.name);
         images.push(friend.img);
-        if(friend.name.toLowerCase() in Config.TestEntry.tagWhiteList){
-          tags.push(friend.id);
-        }
+        if(friend.id) tags.push(friend.id);
       });
       var data = {
         first_name: this.firstName,

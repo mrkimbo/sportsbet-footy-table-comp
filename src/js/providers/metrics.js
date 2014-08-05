@@ -30,33 +30,6 @@ angular.module('App').service('Metrics',function(Config){
     // suppress unwanted counters //
     /*if(this.getImpressionCount(type) >= maxImpressions){
       return;
-    }
-
-    //log(this + '::sendCounter(' + type + ')');
-    switch(type){
-    case this.COUNTERS.MADE_SELECTION:
-      Enabler.counter('Selection: Single',false);
-      break;
-
-    case this.COUNTERS.MADE_MULTIBET:
-      Enabler.counter('Selection: Multibet',false);
-      break;
-
-    case this.COUNTERS.ADDED_STAKE:
-      Enabler.counter('Stake: Changed',false);
-      break;
-
-    case this.COUNTERS.EXIT_NO_SELECTION:
-      Enabler.counter('Session: No selection',false);
-      break;
-     getLoginStatus
-    case this.COUNTERS.EXIT_SINGLE_SELECTION:
-      Enabler.counter('Session: Single selection',false);
-      break;
-
-    case this.COUNTERS.EXIT_MULTI_SELECTION:
-      Enabler.counter('Session: Multibet',false);
-      break;
     }*/
 
     // log impression //

@@ -56,6 +56,9 @@
 
   SelectionScreenController.prototype = {
 
+    /**
+     * Initialisation
+     */
     init: function() {
       log(this + '::init()');
       this._getElements();
@@ -70,6 +73,10 @@
       }
     },
 
+    /**
+     * Store refs to dom elements for later use
+     * @private
+     */
     _getElements: function() {
       //log(this + '::getElements()');
       this._inputField = this._el[0].querySelector('#search-input');
@@ -78,6 +85,10 @@
       this._content = this._el[0].querySelector('.lower-content');
     },
 
+    /**
+     * Add watchers and event listeners
+     * @private
+     */
     _addListeners: function() {
       var _this = this;
 
@@ -110,22 +121,6 @@
       );
     },
 
-    _autoFill: function() {
-      // ** DEV - ADD FROM WHITELIST **
-      angular.forEach(this._fbModel.friends, function(friend) {
-        if(friend.name.toLowerCase() in Config.TestEntry.tagWhiteList) {
-          this.toggleFriend(friend);
-        }
-      }, this);
-
-      // fill empty seats:
-      while(!this.tableIsFull()) {
-        this.toggleFriend(this._fbModel.friends[
-          Math.floor(Math.random()*this._fbModel.friends.length)
-        ]);
-      }
-    },
-
     /**
      * Filter friend list based on input
      * @private
@@ -142,14 +137,16 @@
       //log($scope.filteredFriends);
     },
 
+    /**
+     * Handle friend list info response from fb
+     * @param {Array} newvalue
+     * @private
+     */
     _onFriendsListPopulated: function(newvalue) {
       if(!newvalue) return;
 
       this._applyFriendFilter();
       this._onResize();
-
-      // DEV //
-      this._autoFill();
     },
 
     /**
@@ -175,6 +172,10 @@
       this._appModel.viewState = Config.State.Screen.LANDING;
     },
 
+    /**
+     * Initialise and show the entry form
+     * @param {object} evt
+     */
     showEntryForm: function(evt) {
       log(this + '::showEntryForm()');
       if(!evt || (/disabled/).test(evt.target.className)) return;
@@ -191,10 +192,17 @@
       );
     },
 
+    /**
+     * Hide the entry form
+     * @param {boolean} newvalue
+     */
     hideEntryForm: function(newvalue) {
       $scope.formIsVisible = false;
     },
 
+    /**
+     * Set focus to the input field when user clicks the top bar
+     */
     focusInput: function() {
       this._inputField.focus();
     },
@@ -282,6 +290,10 @@
       delete this._appModel.selections[seat_idx];
     },
 
+    /**
+     * Check whether all seats around the table are taken
+     * @return {boolean}
+     */
     tableIsFull: function() {
       for(var i=0; i<this._appModel.selections.length; i++) {
         if(!this.seatTaken(i)) return false;
@@ -289,6 +301,10 @@
       return true;
     },
 
+    /**
+     * Class identifier
+     * @return {string}
+     */
     toString: function() {
       return 'SelectionScreenController';
     }

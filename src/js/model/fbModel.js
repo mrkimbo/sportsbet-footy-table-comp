@@ -35,6 +35,10 @@
 
   FBModel.prototype = {
 
+    /**
+     * Initialisation
+     * @param appId
+     */
     init: function(appId) {
       log(this + '::init(' + appId + ')');
 
@@ -48,6 +52,10 @@
       FBService.getLoginStatus();
     },
 
+    /**
+     * Add watchers and event listeners
+     * @private
+     */
     _addFBListeners: function() {
       var _this = this;
 
@@ -61,6 +69,11 @@
       FB.Event.subscribe('edge.remove', angular.bind(this, this._onPageUnlike));
     },
 
+    /**
+     * Handle page like event
+     * @param {string} href
+     * @private
+     */
     _onPageLike: function(href) {
       if(href.indexOf('sportsbetcomau') === -1) return;
       log(this + '::FB:SportsbetPageLiked()');
@@ -69,6 +82,11 @@
       $rootScope.$digest();
     },
 
+    /**
+     * Handle page unlike event
+     * @param {string} href
+     * @private
+     */
     _onPageUnlike: function(href) {
       if(href.indexOf('sportsbetcomau') === -1) return;
       log(this + '::FB:SportsbetPageUnliked()');
@@ -77,6 +95,11 @@
       $rootScope.$digest();
     },
 
+    /**
+     * Handle facebook status update
+     * @param {object} response
+     * @private
+     */
     _onStatusChange: function(response) {
       log(this + '::onStatusChange()', response);
 
@@ -110,6 +133,12 @@
       $rootScope.$broadcast(Config.Event.FB_MODEL_UPDATED, 'status');
     },
 
+    /**
+     * Handle response from APIService
+     * @param {string} requestType
+     * @param {object} response
+     * @private
+     */
     _onAPIResponse: function(requestType, response) {
       log(this + '::onAPIResponse(' + requestType + ')');
 
@@ -154,27 +183,27 @@
       $rootScope.$broadcast(Config.Event.FB_MODEL_UPDATED, requestType);
     },
 
+    /**
+     * Handle error from APIService
+     * @param {string} responseType
+     * @param {object} response
+     * @private
+     */
     _onAPIError: function(responseType, response) {
       log(this + '::onAPIError()',arguments);
     },
 
+    /**
+     * Check if we has full authentication for the app
+     * @return {boolean}
+     */
     isAuthorised: function() {
       return this.state === Config.State.FB.APP_AUTH;
     },
 
-    getUserId: function() {
-      return this.userInfo ? this.userInfo.id : null;
-    },
-
-    getFriendImage: function(fb_id) {
-      if(this.friends) {
-        for (var i = 0; i < this.friends.length; i++) {
-          //if(this.friends.)
-        }
-      }
-      return '';
-    },
-
+    /**
+     * Request user information from the facebook api
+     */
     fetchUserInfo: function() {
       FBService.getProfileImage();
       FBService.getTaggableFriends();
@@ -182,6 +211,9 @@
       FBService.checkPermissions();
     },
 
+    /**
+     * Request a login for facebook.
+     */
     login: function() {
       // facebook doesn't allow OAUTH in Chrome on iOS:
       if(utils.isChromeIOS()){
@@ -196,14 +228,17 @@
       }
     },
 
+    /**
+     * Request extra permissions (publish)
+     */
     requestPublishPerms: function() {
       FBService.login(extendedPermissions);
     },
 
-    logout: function() {
-      FBService.logout();
-    },
-
+    /**
+     * Class identifier
+     * @return {string}
+     */
     toString: function() {
       return 'FBModel';
     }

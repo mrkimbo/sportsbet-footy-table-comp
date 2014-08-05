@@ -24,11 +24,16 @@
         var cls = attrs.toggleclass;
         scope.selected = element.hasClass(cls);
 
-        element.on('click', function() {
+        element.on('click', toggle);
+
+        /**
+         * Toggle the class
+         */
+        function toggle() {
           scope.selected = !scope.selected;
           element.toggleClass(cls, scope.selected);
           scope.$apply();
-        });
+        }
       }
 
     };

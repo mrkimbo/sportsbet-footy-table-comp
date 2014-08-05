@@ -39,11 +39,18 @@
 
   EntryForm.prototype = {
 
+    /**
+     * Initialisation
+     */
     init: function() {
       this._getElements();
       this._addListeners();
     },
 
+    /**
+     * Store refs to DOM elements for later use
+     * @private
+     */
     _getElements: function() {
       this._form = this._el.find('form')[0];
 
@@ -56,6 +63,10 @@
       };
     },
 
+    /**
+     * Add watchers and event listeners
+     * @private
+     */
     _addListeners: function() {
 
       $scope.$on(

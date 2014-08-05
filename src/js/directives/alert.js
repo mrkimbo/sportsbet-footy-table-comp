@@ -40,9 +40,17 @@
 
         var msgBox = angular.element($element[0].querySelector('.msg-box'));
 
-        log('Alert::addListeners()');
+        // set up scope properties/event listeners
+        $scope.$on(Config.Event.ALERT_SHOW, show);
+        $scope.$on(Config.Event.ALERT_HIDE, hide);
+        $scope.hasImage = hasImage();
 
-        $scope.$on(Config.Event.ALERT_SHOW, function(evt, data) {
+        /**
+         * Show the alert
+         * @param {object} evt
+         * @param {object} data
+         */
+        function show(evt, data) {
           log('Alert::show()', data);
 
           $scope.isVisible = true;
@@ -57,20 +65,27 @@
           $window.scrollTo(0,0);
 
           msgBox.toggleClass('img', angular.isDefined(data.image));
-        });
+        }
 
-        $scope.$on(Config.Event.ALERT_HIDE, function(evt) {
+        /**
+         * Hide the alert
+         */
+        function hide() {
           log('Alert::hide()');
           $scope.isVisible = false;
           delete $scope.title;
           delete $scope.message;
           delete $scope.action;
           delete $scope.image;
-        });
+        }
 
-        $scope.hasImage = function() {
+        /**
+         * Check if image is required
+         * @return {boolean}
+         */
+        function hasImage() {
           return angular.isDefined($scope.image);
-        };
+        }
 
       }
 

@@ -38,6 +38,9 @@
 
   LandingScreenController.prototype = {
 
+    /**
+     * Initialisation
+     */
     init: function() {
       log(this + '::init()');
 
@@ -55,12 +58,20 @@
       }
     },
 
+    /**
+     * Store refs to DOM elements for later use
+     * @private
+     */
     _getElements: function() {
       // store references to view elements
       this._enterBtn = angular.element(this._el[0].querySelector('.button'));
       this._footer = this._el[0].querySelector('.footer');
     },
 
+    /**
+     * Add watchers and event listeners
+     * @private
+     */
     _addListeners: function() {
       // watch facebook user state and fb basic info:
       log(this + '::addListeners()');
@@ -73,6 +84,10 @@
       );
     },
 
+    /**
+     * Disable enter button if browser fails checks
+     * @private
+     */
     _onAbort: function() {
       log(this + '::abort()');
       this._enterBtn.toggleClass('disabled', true);
@@ -148,6 +163,10 @@
       this._appModel.viewState = Config.State.Screen.SELECTION;
     },
 
+    /**
+     * Class identifier
+     * @return {string}
+     */
     toString: function() {
       return 'LandingScreenController';
     }
