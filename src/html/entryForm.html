@@ -33,12 +33,12 @@
                   ng-options="state.value as state.name for state in appModel.states"></select>
         </li>
         <li class="field">
-          <input name="input_phone" type="tel" placeholder="Phone Number"
+          <input name="input_phone" type="tel" placeholder="Home or Mobile"
                  required
                  placeholder-class="placeholder"
                  ng-model="appModel.phone"
                  numeric-only
-                 ng-pattern="/^0(\d{1}\s?\d{4}\s?\d{4}|\d{3}\s?\d{3}\s?\d{3})$/"/>
+                 ng-pattern="/^0\d{9}$/"/>
         </li>
       </ul>
       <div class="like-gate left">

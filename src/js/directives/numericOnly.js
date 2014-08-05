@@ -21,18 +21,22 @@
 
       link: function(scope, element, attrs) {
 
-        // allow numbers, dashes and spaces only:
-        var regex = /[0-9\s-]/;
+        // allow numbers only:
+        var regex = /[0-9]/;
+        element.bind('keypress', onKeyPress);
 
-        //log(scope.restrictChars);
-
-        element.bind('keypress', function(evt) {
+        /**
+         * Disallow invalid character input
+         * @param evt
+         * @return {boolean}
+         */
+        function onKeyPress(evt) {
           //log('numericOnly::change()', evt);
           if(!regex.test(String.fromCharCode(evt.keyCode))) {
             evt.preventDefault();
             return false;
           }
-        });
+        }
       }
 
     };

@@ -9,7 +9,7 @@
 
 angular.module('App').value('Config', {
 
-  DEBUG: (/test/i).test(window.location.host),
+  DEBUG: true,
 
   API: '/api/',
 
@@ -17,17 +17,6 @@ angular.module('App').value('Config', {
     test  : '616021898517380',
     live  : '604289759690594',
     sbPage: '113208555377897'
-  },
-
-  TestEntry: {
-    first_name: 'teste',
-    last_name : 'pok',
-    phone     : '99999999',
-    state     : 'VIC',
-    email     : 'kim.holland@sportsbet.com.au',
-    tagWhiteList: {
-      'kimmy dev': true
-    }
   },
 
   State: {
@@ -44,11 +33,6 @@ angular.module('App').value('Config', {
       FB_AUTH   : 1,
       APP_AUTH  : 2
     }
-  },
-
-  UserState: {
-    IDLE    : 'UserState:Idle',
-    ACTIVE  : 'UserState:Active'
   },
 
   Event: {
@@ -72,8 +56,7 @@ angular.module('App').value('Config', {
     },
     ALERT_SELECTIONS: {
       title: 'Too many invites',
-      message: 'Two\'s company, three\'s a crowd,<br/>' +
-        'ten\'s a table!<br/>Remove someone to add another.',
+      message: 'Two\'s company, three\'s a crowd,<br/> ten\'s a table!<br/>Remove someone to add another.',
       buttonLabel: 'OK'
     },
     ALERT_SUBMIT: {
@@ -82,15 +65,11 @@ angular.module('App').value('Config', {
     },
 
     VALIDATION: {
-      first_name  : 'We need your real first name. No 1337 speak, symbols ' +
-        'or nicknames.',
-      last_name   : 'We need your real last name. No 1337 speak, symbols ' +
-        'or nicknames.',
-      email       : 'We need a real email address so we can celebrate if ' +
-        'you win.',
+      first_name  : 'We need your real first name. No 1337 speak, symbols or nicknames.',
+      last_name   : 'We need your real last name. No 1337 speak, symbols or nicknames.',
+      email       : 'We need a real email address so we can celebrate if you win.',
       state       : 'Where the bloody hell are you? Select your state.',
-      phone       : 'We need a real phone number so we can celebrate if ' +
-        'you win.',
+      phone       : 'We need a real home or mobile number so we can celebrate if you win (no spaces).',
       checkboxes  : 'You must be 18+ and agree to our T&Cs to enter.',
       like        : 'This competition is exclusive to fans. Like us!',
       default     : 'Please review the highlighted fields.'
