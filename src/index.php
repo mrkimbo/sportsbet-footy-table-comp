@@ -1,8 +1,6 @@
 <?
 require "api/lib/validation.php";
 
-session_start();
-
 // check competition is still running:
 if(competitionIsClosed()) {
   header('Location: /closed.html');
@@ -15,10 +13,12 @@ if(competitionIsClosed()) {
   <title>FootyTable Microsite</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-  <meta property="og:title" content="The Sportsbet Footy Show Table Competition" />
-  <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.footyshowtable.com" />
-  <meta property="og:image" content="" />
+  <meta property="fb:app_id" content="604289759690594" />
+  <meta property="og:title" content="Win Sportsbet’s table at the Grand Final Footy Show!" />
+  <meta property="og:description" content="You and your wolfpack could win a table at the Grand Final Footy Show." />
+  <meta property="og:url" content="https://footyshowtable.com/" />
+  <meta property="og:type" content="footyshowtest:competition" />
+  <meta property="og:image" content="http://footyshowtable.com/dev/img/ogImage.jpg" />
   <script type="text/javascript" src="https://connect.facebook.net/en_US/sdk.js"></script>
   <!--~ AngularJS included in head so it can manage element visibility during page-load/initial setup -->
   <!--+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.20/angular.min.js"></script>-->
@@ -51,6 +51,7 @@ if(competitionIsClosed()) {
   <script src="js/utils.js"></script>
   <script src="js/app.js"></script>
   <script src="js/directives/alert.js"></script>
+  <script src="js/directives/numericOnly.js"></script>
   <script src="js/directives/resizable.js"></script>
   <script src="js/directives/toggleclass.js"></script>
   <script src="js/controllers/main.js"></script>

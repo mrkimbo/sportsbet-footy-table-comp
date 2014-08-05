@@ -21,9 +21,9 @@ html, body {
 }
 
 #content, *[id$=screen] {
-  position   : relative;
-  width      : 100%;
-  height     : 100%;
+  position : relative;
+  width    : 100%;
+  height   : 100%;
 }
 
 h2 {
@@ -38,29 +38,53 @@ h3 {
 }
 
 #closed-screen {
-  background : url(../img/blue_curtain-blur-Desktop-repeat.jpg) repeat-x;
+
+  .container {
+    width             : 100%;
+
+    background-image  : url(../img/curtains-small.jpg);
+    background-size   : 100%;
+    background-repeat : repeat-x;
+  }
 
   .header {
     height : 90px;
+
+    img {
+      vertical-align : bottom;
+
+      &:first-child {
+        width     : 41%;
+        max-width : 152px;
+      }
+      &:last-child {
+        width     : 32%;
+        max-width : 140px;
+      }
+    }
   }
+
   .title-img {
     position : relative;
     margin   : auto;
-    padding  : 30px 0;
+    padding  : 15px 0 25px 0;
 
     img {
-      width     : 100%;
-      max-width : 448px;
-      margin    : auto;
+      width   : 96%;
+      display : block;
+      margin  : auto;
     }
   }
+
   .curtains {
     position    : absolute;
-    width       : 930px;
+
     height      : 427px;
     top         : 0;
     left        : 50%;
-    margin-left : -462px;
+
+    width       : 860px;
+    margin-left : -425px;
 
     img {
       position : absolute;
@@ -76,7 +100,7 @@ h3 {
   .footer {
     position         : relative;
     width            : 100%;
-    height           : 173px;
+    height           : 170px;
     background-color : @darkblue;
 
     .table-cell {
@@ -100,27 +124,26 @@ h3 {
 }
 
 // break-points:
-@media screen and (max-width : 320px) {
+@media screen and (min-width : 449px ) {
   #closed-screen {
-    .curtains {
-      width       : 880px !important;
-      margin-left : -440px !important;
+    .title-img {
+      padding : 20px 0 30px 0;
+      img {
+        width : auto;
+      }
     }
-  }
-}
-
-@media screen and (max-width : 400px) {
-  #main {
-    overflow : hidden;
-  }
-
-  #closed-screen {
     .footer {
-      height : 100%;
-    }
-    .curtains {
-      width       : 900px;
-      margin-left : -450px;
+      .table-cell {
+        padding : 20px 10px;
+      }
+
+      p {
+        font-size : inherit;
+
+        &:nth-child(2) {
+          width : auto;
+        }
+      }
     }
   }
 }
@@ -137,26 +160,11 @@ h3 {
   }
 }
 
-@media screen and (max-height : 480px) {
-
+@media screen and (min-width : 700px) {
   #closed-screen {
-    .title-img {
-      padding : 10px 0;
-    }
-
-    .footer {
-      .table-cell {
-        padding : 10px 10px;
-      }
-      a {
-        margin-top : 0;
-      }
+    .container {
+      background-image : url(../img/curtains-large.jpg);
     }
   }
 }
 
-@media screen and (max-height : 320px) {
-  #main {
-    height : auto !important;
-  }
-}
