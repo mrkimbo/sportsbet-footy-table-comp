@@ -1,7 +1,8 @@
 <div id="selection-screen" ng-controller="SelectionScreenController">
-  <div class="header">
+  <div class="header" ng-switch="formIsVisible">
     <img src="img/selection-title.png" />
-    <p>Invite nine of your Facebook friends!</p>
+    <p ng-switch-when="false">Invite nine of your Facebook friends!</p>
+    <p ng-switch-when="true">Complete your entry</p>
   </div>
 
   <div class="content center">

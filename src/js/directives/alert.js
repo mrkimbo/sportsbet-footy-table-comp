@@ -53,6 +53,9 @@
           $scope.action = data.action;
           $scope.image = data.image;
 
+          // ensure alert is visible:
+          $window.scrollTo(0,0);
+
           msgBox.toggleClass('img', angular.isDefined(data.image));
         });
 
