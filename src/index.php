@@ -17,8 +17,8 @@ if(competitionIsClosed()) {
   <meta property="og:title" content="Win Sportsbet’s table at the Grand Final Footy Show!" />
   <meta property="og:description" content="You and your wolfpack could win a table at the Grand Final Footy Show." />
   <meta property="og:url" content="https://footyshowtable.com/" />
-  <meta property="og:type" content="footyshowtest:competition" />
-  <meta property="og:image" content="http://footyshowtable.com/dev/img/ogImage.jpg" />
+  <meta property="og:type" content="article" />
+  <meta property="og:image" content="http://i.sbstatic.com.au/marketing/images/banners/2014/socialmedia/fb-open-graph-tag-footyshow-11927.jpg" />
   <script type="text/javascript" src="https://connect.facebook.net/en_US/sdk.js"></script>
   <!--~ AngularJS included in head so it can manage element visibility during page-load/initial setup -->
   <!--+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.20/angular.min.js"></script>-->

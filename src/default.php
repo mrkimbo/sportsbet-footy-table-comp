@@ -9,7 +9,7 @@
   <meta property="og:description" content="You and your wolfpack could win a table at the Grand Final Footy Show." />
   <meta property="og:url" content="https://footyshowtable.com/" />
   <meta property="og:type" content="article" />
-  <meta property="og:image" content="https://footyshowtable.com/img/fbImage.jpg" />
+  <meta property="og:image" content="http://i.sbstatic.com.au/marketing/images/banners/2014/socialmedia/fb-open-graph-tag-footyshow-11927.jpg" />
 </head>
 <body>You should not be looking at this. Close your eyes immediately!</body>
 </html>
