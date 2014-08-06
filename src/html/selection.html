@@ -35,7 +35,7 @@
                   <img ng-src="{{getSeatImage(4)}}"/>
                 </div>
                 <div class="center-img">
-                  <img src="img/table.jpg" width="280"/>
+                  <img src="img/table.jpg" />
                 </div>
                 <div ng-click="clearSeat(5)">
                   <img ng-src="{{getSeatImage(5)}}"/>
@@ -85,7 +85,7 @@
 
       <div id="friends" ng-show="!formIsVisible">
         <div class="search-box">
-          <div class="field-container" ng-click="focusInput()">
+          <div class="field-container">
             <input id="search-input" type="text" ng-model="friendFilter"
                    placeholder="Search your friends" />
             <div class="icon search"></div>

@@ -4,13 +4,13 @@
 @redtext: #FF0000;
 
 #entry-form {
-  position         : absolute;
-  width            : 100%;
-  top              : 0;
-  padding-top      : 20px;
-  background-color : #FFFFFF;
+  position                   : relative;
+  width                      : 100%;
+  padding-top                : 20px;
+  background-color           : #FFFFFF;
 
-  overflow-y       : auto;
+  overflow-y                 : auto;
+  -webkit-overflow-scrolling : touch;
 
   p {
     color       : @bluetext;
@@ -109,10 +109,11 @@
 
   .error {
     p {
-      min-height : 35px;
+      min-height    : 35px;
+      margin-bottom : 0;
 
-      font-size  : 11px;
-      color      : #FF0000;
+      font-size     : 11px;
+      color         : #FF0000;
     }
   }
 
@@ -135,7 +136,9 @@
 @media screen and (min-width : 970px) {
 
   #entry-form {
-    left       : 90px;
+    display    : inline-block;
+    position   : relative;
+    left       : 9px;
     max-width  : @maxContentWidth;
     max-height : 451px !important;
     height     : auto !important;

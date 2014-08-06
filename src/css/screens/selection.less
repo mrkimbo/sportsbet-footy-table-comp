@@ -38,7 +38,6 @@
   }
 
   .selection-table {
-    width  : 96%;
     margin : auto;
   }
 
@@ -46,19 +45,22 @@
     width : 100%;
 
     .row {
+      height    : 70px;
       font-size : 0;
 
       & > * {
         display        : inline-block;
         position       : relative;
-        width          : 16.666667%;
+        width          : 52px;
+        height         : 52px;
         padding        : 8px 8px;
 
         vertical-align : middle;
         cursor         : pointer;
 
         &.center-img {
-          width : 66.66666666666668%;
+          width  : 210px;
+          height : 71px;
         }
 
         img {
@@ -69,6 +71,10 @@
         &:last-child {
           margin-right : 0;
         }
+      }
+
+      &:first-child, &:last-child {
+        height : 52px;
       }
 
       &:nth-child(2) > *:first-child {
@@ -88,7 +94,7 @@
   .button {
     display  : none;
     bottom   : 10px;
-    left     : 73px;
+    left     : 40px;
     position : absolute;
   }
 
@@ -218,6 +224,58 @@
 }
 
 // break-points:
+
+// iPhone 4:
+@media screen and (max-height : 320px) {
+
+  #selection-screen {
+    .friend-list {
+      height : auto !important;
+    }
+  }
+}
+
+// Allow full scroll on landscape:
+@media screen and (min-width : @maxContentWidth) and (max-height : 568px) {
+
+  #selection-screen {
+    .lower-content, .friend-list, #entry-form {
+      position : relative;
+      height   : auto !important;
+    }
+  }
+}
+
+@media screen and (min-width : 480px) {
+
+  #selection-screen {
+    .selection-table {
+
+      .selection-table-inner {
+
+        .row {
+          height : 86px;
+
+          & > * {
+            width  : 68px;
+            height : 68px;
+
+            &.center-img {
+              width  : 226px;
+              height : 87px;
+            }
+          }
+
+          &:first-child, &:last-child {
+            height : 68px;
+          }
+        }
+      }
+    }
+  }
+}
+
+// desktop:
 @media screen and (min-width : 970px) {
 
   #selection-screen {
@@ -234,11 +292,19 @@
     .center-bar {
       display : none;
     }
+
+    .lower-content {
+      display    : inline;
+      height     : auto !important;
+      max-height : 412px;
+      overflow-y : inherit;
+    }
   }
 
   #selections, #friends {
-    float : right;
-    width : @maxContentWidth;
+    float  : right;
+    width  : @maxContentWidth;
+    margin : 0 18px;
 
     &:last-child {
       margin-right : 30px;
@@ -288,38 +354,6 @@
 
     .search-box {
       margin-bottom : 10px;
-    }
-  }
-}
-
-// iPhone 4:
-@media screen and (max-height : 320px) {
-
-  #selection-screen {
-    .friend-list {
-      height : auto !important;
-    }
-  }
-}
-
-// Allow full scroll on landscape:
-@media screen and (min-width : @maxContentWidth) and (max-height : 568px) {
-
-  #selection-screen {
-    .lower-content, .friend-list, #entry-form {
-      position : relative;
-      height   : auto !important;
-    }
-  }
-}
-
-// desktop:
-@media screen and (min-width : 970px) {
-  #selection-screen {
-    .lower-content {
-      height     : auto !important;
-      max-height : 412px;
-      overflow-y : inherit;
     }
   }
 }
