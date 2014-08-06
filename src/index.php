@@ -12,7 +12,7 @@ if(competitionIsClosed()) {
 <head prefix="og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# website: http://ogp.me/ns/website#">
   <title>FootyTable Microsite</title>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
   <meta property="fb:app_id" content="604289759690594" />
   <meta property="og:title" content="Win Sportsbet’s table at the Grand Final Footy Show!" />
   <meta property="og:description" content="You and your wolfpack could win a table at the Grand Final Footy Show." />
