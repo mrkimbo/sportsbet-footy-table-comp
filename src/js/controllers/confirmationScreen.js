@@ -13,9 +13,7 @@
 
   angular.module('App').controller('ConfirmationScreenController', Controller);
 
-  function Controller(Config, $scope, $element, $timeout, FBModel,
-                      AppModel, Metrics) {
-
+  function Controller() {
 
     // No functionality required
 

@@ -91,12 +91,6 @@
         }
       }, this);
 
-      // re-validate phone:
-      /*if((/[0-9]{8,10}/).test($scope.entryForm.input_phone.$modelValue)) {
-        $scope.entryForm.input_phone.$dirty = true;
-        this._fields.phone.addClass('ng-invalid');
-      }*/
-
       // mark form as dirty:
       $scope.entryForm.$setDirty();
     },
