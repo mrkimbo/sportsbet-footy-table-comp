@@ -5,7 +5,7 @@
  * Time: 14:45
  */
 
-/* global angular */
+/* global angular, log */
 
 (function() {
 
@@ -16,13 +16,13 @@
     return {
 
       restrict: 'A',
-      scope: {
-      },
+      scope: {},
 
-      link: function(scope, element, attrs) {
+      link: function(scope, element) {
 
         // allow numbers only:
         var regex = /[0-9]/;
+        var fnKey = [8,37,39,46]; //arrow keys, backspace, delete
         element.bind('keypress', onKeyPress);
 
         /**
@@ -31,11 +31,17 @@
          * @return {boolean}
          */
         function onKeyPress(evt) {
-          //log('numericOnly::change()', evt);
-          if(!regex.test(String.fromCharCode(evt.keyCode))) {
-            evt.preventDefault();
-            return false;
-          }
+          var key = (evt.keyCode||evt.which);
+          //log('numericOnly::onKeyPress()', key, evt);
+
+          if(
+            fnKey.indexOf(key) !== -1 ||
+            regex.test(String.fromCharCode(key))
+          ) return;
+
+          // invalid key - disallow:
+          evt.preventDefault();
+          return false;
         }
       }
 
