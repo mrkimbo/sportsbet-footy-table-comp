@@ -1,4 +1,5 @@
 <?
+require "api/lib/config.php";
 require "api/lib/validation.php";
 
 // check competition is still running:

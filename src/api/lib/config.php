@@ -3,6 +3,8 @@
 // SITE CONFIG:
 $config = array(
 
+  'close_date' => '2014-09-17 12:00:00',
+
   // live config:
   'live' => array(
     'db' => array(

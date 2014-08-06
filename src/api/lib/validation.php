@@ -10,12 +10,14 @@
 
 /**
  * Check if competition has ended
+ * (tested 5/8 : Australia/Melbourne timezone)
  */
 function competitionIsClosed() {
-  // Test server time: (tested 5/8 : Australia/Melbourne timezone)
+  global $config;
+
   //addToOutput('ts',new DateTime());
 
-  $entryCloseDate = new DateTime('2014-09-17 12:00:00');
+  $entryCloseDate = new DateTime($config['close_date']);
   $diff = $entryCloseDate->diff(new DateTime('now'));
   //print_r($diff);
   return $diff->invert === 0;
