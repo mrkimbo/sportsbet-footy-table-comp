@@ -10,16 +10,18 @@
 (function() {
   'use strict';
 
-  var $rootScope, $scope, Config;
+  var $rootScope, $scope, Config, Metrics;
 
 
   function MainController(
-    _$scope, _$rootScope, $element, $timeout, _Config, AppModel, FBModel) {
+    _$scope, _$rootScope, $element, _Config, AppModel, FBModel, _Metrics
+    ) {
 
     // globals:
     Config    = _Config;
     $scope    = _$scope;
     $rootScope = _$rootScope;
+    Metrics   = _Metrics;
 
     // class props:
     this._el  = $element;
@@ -64,6 +66,8 @@
       this._fbModel.init(
         Config.DEBUG ? Config.ID.test : Config.ID.live
       );
+
+      Metrics.trackPageView(Config.State.Screen.LANDING.replace(/\.?html/gi,''));
     },
 
     /**
@@ -91,7 +95,7 @@
       });
 
       // watch for authentication/fatal errors:
-      $scope.$on(Config.Event.APP_ERROR, function() {
+      $scope.$on(Config.Event.APP_ERROR, function(evt, type, isFatal) {
         $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
           title: Config.Messages.ALERT_FATAL.title,
           message: Config.Messages.ALERT_FATAL.message,
@@ -99,6 +103,14 @@
           state: 'button',
           action: 'reload'
         });
+
+        Metrics.trackError(type, isFatal);
+      });
+
+      // dispatch ga pageviews on navigation:
+      $scope.$watch('appModel.viewState', function(nval, oval) {
+        if(oval === nval) return;
+        Metrics.trackPageView(nval.replace(/\.?html/gi,''));
       });
     },
 
@@ -120,8 +132,8 @@
   };
 
   MainController.$inject = [
-    '$scope', '$rootScope', '$element', '$timeout',
-    'Config', 'AppModel', 'FBModel'
+    '$scope', '$rootScope', '$element', 'Config',
+    'AppModel', 'FBModel', 'Metrics'
   ];
   angular.module('App').controller('MainController', MainController);
 

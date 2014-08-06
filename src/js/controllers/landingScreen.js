@@ -14,8 +14,7 @@
   var Config, $timeout, $scope, $rootScope;
 
   function LandingScreenController(
-    _$scope, $element, _$timeout, _Config, FBModel, AppModel,
-    Metrics, _$rootScope
+    _$scope, $element, _$timeout, _Config, FBModel, AppModel, _$rootScope
     ) {
 
     // globals:
@@ -174,9 +173,8 @@
   };
 
   LandingScreenController.$inject = [
-    '$scope', '$element', '$timeout',
-    'Config', 'FBModel',  'AppModel',
-    'Metrics', '$rootScope'
+    '$scope', '$element', '$timeout', 'Config',
+    'FBModel',  'AppModel', '$rootScope'
   ];
   angular.module('App').controller(
     'LandingScreenController', LandingScreenController

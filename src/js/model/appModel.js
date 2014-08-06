@@ -11,12 +11,15 @@
 
   'use strict';
 
-  var APIService, Config, $rootScope, $timeout;
+  var APIService, Config, $rootScope, $timeout, Metrics;
 
-  var AppModel = function(_$rootScope, _$timeout, _APIService, _Config) {
+  var AppModel = function(
+    _$rootScope, _$timeout, _APIService, _Config, _Metrics
+    ) {
 
     APIService = _APIService;
     Config = _Config;
+    Metrics = _Metrics;
     $rootScope = _$rootScope;
     $timeout = _$timeout;
 
@@ -79,6 +82,7 @@
       for(var i=0, len=this.selections.length; i<len; i++) {
         if(!angular.isDefined(this.selections[i])) return false;
       }
+      Metrics.trackEvent(Metrics.Event.TABLE_FILLED, 1);
       return true;
     },
 
@@ -111,6 +115,8 @@
      * @param canPost
      */
     save: function(canPost) {
+
+      Metrics.trackEvent(Metrics.Event.ENTRY_SUBMITTED, 1);
 
       // Create entry data:
       var names = [], images = [], tags = [];
@@ -244,7 +250,9 @@
 
   };
 
-  AppModel.$inject = ['$rootScope', '$timeout', 'APIService', 'Config'];
+  AppModel.$inject = [
+    '$rootScope', '$timeout', 'APIService', 'Config', 'Metrics'
+  ];
   angular.module('App').service('AppModel', AppModel);
 
 })();

@@ -5,23 +5,26 @@
  * Time: 16:11
  */
 
-/* global angular, FB, log, utils */
+/* global angular, FB, Metrics, log, utils */
 
 (function() {
 
   'use strict';
 
-  var $rootScope, FBService, APIService, Config;
+  var $rootScope, FBService, APIService, Config, Metrics;
   var basicPermissions    = 'public_profile,email,user_likes,user_friends';
   var extendedPermissions = 'publish_actions, ';
 
-  var FBModel = function(_$rootScope, _FacebookService, _APIService, _Config) {
+  var FBModel = function(
+    _$rootScope, _FacebookService, _APIService, _Config, _Metrics
+    ) {
 
     // globals:
     $rootScope = _$rootScope;
     FBService = _FacebookService;
     APIService = _APIService;
     Config = _Config;
+    Metrics = _Metrics;
 
     this.state = Config.State.FB.NOT_SET;
     this.appId = null;
@@ -77,6 +80,8 @@
     _onPageLike: function(href) {
       if(href.indexOf('sportsbetcomau') === -1) return;
       log(this + '::FB:SportsbetPageLiked()');
+
+      Metrics.trackEvent(Metrics.Event.FB_PAGE_LIKED, 1);
 
       this.hasLike = true;
       $rootScope.$digest();
@@ -173,6 +178,11 @@
               this.canPost = value.status === 'granted';
             }
           }, this);
+
+          // capture event if user has accepted post perms when submitting:
+          if(this.canPost) {
+            Metrics.trackEvent(Metrics.Event.FB_PUBLISH_APPROVED, 1);
+          }
           break;
 
         case 'check-sb-like':
@@ -262,7 +272,9 @@
     return false;
   }
 
-  FBModel.$inject = ['$rootScope', 'FacebookService', 'APIService', 'Config'];
+  FBModel.$inject = [
+    '$rootScope', 'FacebookService', 'APIService', 'Config', 'Metrics'
+  ];
   angular.module('App').service('FBModel', FBModel);
 
 })();

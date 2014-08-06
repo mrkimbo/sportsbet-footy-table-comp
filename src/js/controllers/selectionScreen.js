@@ -11,14 +11,16 @@
 
   'use strict';
 
-  var $scope, $rootScope, $timeout, $window, Config;
+  var $scope, $rootScope, $timeout, $window, Config, Metrics;
 
   function SelectionScreenController(
-    _$scope, _$rootScope, _$timeout, _$window, $element, _Config,
-    FBModel, AppModel, Metrics) {
+    _$scope, _$rootScope, _$timeout, _$window, $element,
+    _Config, FBModel, AppModel, _Metrics
+    ) {
 
     // globals:
     Config = _Config;
+    Metrics = _Metrics;
     $scope = _$scope;
     $rootScope = _$rootScope;
     $timeout = _$timeout;
@@ -182,6 +184,8 @@
 
       $scope.formIsVisible = true;
 
+      Metrics.trackEvent(Metrics.Event.FORM_SHOWN);
+
       // wrap in timeout as scrolltop and FB.parse will only work if
       // content is displayed.
       $timeout(
@@ -196,8 +200,12 @@
      * Hide the entry form
      * @param {boolean} newvalue
      */
-    hideEntryForm: function(newvalue) {
-      $scope.formIsVisible = false;
+    hideEntryForm: function(oval, nval) {
+      if(oval === nval) return;
+      if($scope.formIsVisible && nval) {
+        Metrics.trackEvent(Metrics.Event.FORM_HIDDEN);
+        $scope.formIsVisible = false;
+      }
     },
 
     /**
