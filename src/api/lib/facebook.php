@@ -85,6 +85,7 @@ function postToWall($imgPath, $tags) {
   $msg = 'The wolfpack and I could win a table at the Grand Final Footy Show! '.
          'Visit www.facebook.com/sportsbetcomau to enter the draw.';
 
+  // ToDo: Remove privacy property in submission!
   try {
     $request = new FacebookRequest(
       $fbSession,
@@ -94,7 +95,8 @@ function postToWall($imgPath, $tags) {
         'message' => $msg,
         'source' => new CURLFile($imgPath, 'image/jpg'),
         'place' => '113208555377897',
-        'tags' => '['.(implode(',', $tags)).']'
+        'tags' => '['.(implode(',', $tags)).']',
+        'privacy' => '{ value: "SELF" }'
       )
     );
     $response = $request->execute();
@@ -103,35 +105,10 @@ function postToWall($imgPath, $tags) {
   } catch(Exception $ex) {
     // api call failed:
     error(0, $ex->getMessage());
+    error(0, $ex->getMessage());
   }
 
   return false;
 }
-
-
-
-
-
-// ---- DEV ----
-/**
- * Request FB profile for current user and return id:
- */
-/*function getFBProfileId() {
-  global $session;
-
-  try {
-    $request = new FacebookRequest($session, 'GET', '/me');
-    $response = $request->execute();
-
-  } catch(Exception $ex) {
-    // api call failed - return NULL;
-    return NULL;
-  }
-
-  // extract and return id from returned profile:
-  $profile = $response->getGraphObject('Facebook\GraphUser');
-  return $profile ? $profile->getId() : NULL;
-}*/
-
 
 ?>
