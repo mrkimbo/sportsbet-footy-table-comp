@@ -95,7 +95,7 @@
         </div>
         <div class="friend-list">
           <ul class="table">
-            <li class="friend-item table-row" ng-repeat="friend in filteredFriends"
+            <li class="friend-item table-row" ng-repeat="friend in filteredFriends | orderBy:'name'"
                 ng-click="toggleFriend(friend)" ng-class="{selected: isFriendSelected(friend.id)}">
               <div>
                 <div class="icon radio" ng-class="{selected: isFriendSelected(friend.id)}"></div>
