@@ -36,7 +36,13 @@ $config = array(
 );
 
 // Detect environment and set appropriate configs:
-if(preg_match('/footyshowtable/', $_SERVER['HTTP_HOST']) === 1) {
+$live = php_sapi_name() === 'cli' ||
+ (
+   isset($_SERVER['HTTP_HOST']) &&
+   preg_match('/footyshowtable/', $_SERVER['HTTP_HOST']) === 1
+ );
+
+if($live) {
 
   // **** LIVE ****
 
