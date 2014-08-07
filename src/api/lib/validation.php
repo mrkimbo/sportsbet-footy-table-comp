@@ -7,6 +7,7 @@
   3 - Security Error
   4 - Missing Info
 */
+// -------------------------- VALIDATION HELPERS ---------------------------- //
 
 /**
  * Check if competition has ended
@@ -30,7 +31,7 @@ function validate($name, $value) {
   global $paramValidations;
 
   // all fields are mandatory:
-  if(isEmpty($value)) {
+  if($value === '') {
     error(4, "Param {$name} is undefined");
     return $value;
   }

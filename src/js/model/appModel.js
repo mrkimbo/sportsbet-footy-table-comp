@@ -27,7 +27,6 @@
     this.abortApp = false;
 
     this.viewState = Config.State.Screen.LANDING;
-    this.isReturningUser = null;
     this.accessToken = null;
 
     // Form data:
@@ -134,7 +133,7 @@
         selections: names.join(','),
         avatars: images.join(','),
         tags: tags.join(','),
-        canPost: canPost
+        canPost: canPost ? '1' : '0'
       };
 
       // Show user alert to confirm submission initiated:

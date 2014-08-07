@@ -49,7 +49,7 @@ switch($cmd) {
       "email" => FILTER_SANITIZE_EMAIL,
       "selections" => FILTER_SANITIZE_SPECIAL_CHARS,
       "avatars" => FILTER_UNSAFE_RAW,
-      "canPost" => FILTER_SANITIZE_STRING,
+      "canPost" => FILTER_UNSAFE_RAW,
       "tags" => FILTER_UNSAFE_RAW
     );
     $params = getParams($vars);
@@ -58,7 +58,7 @@ switch($cmd) {
     $success = insertEntry($fb_id, $params);
 
     // if errors generated from insert/update or no post perms, quit here:
-    if(hasErrors() || !$params['canPost'] == '1') {
+    if(hasErrors() || $params['canPost'] != '1') {
       writeResponse($success);
     }
 
@@ -75,13 +75,8 @@ switch($cmd) {
       writeResponse($success);
     }
 
-    $result = postToWall($filename,$params['tags']);
-    if($result) {
-      addToOutput('data', $result->asArray());
-      $success = true;
-    } else {
-      $success = false;
-    }
+    // just send post without waiting for response:
+    postToWall($filename,$params['tags']);
     break;
 
   default:
