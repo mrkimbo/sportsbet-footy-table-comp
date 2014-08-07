@@ -203,7 +203,7 @@ module.exports = function (grunt) {
           },
           {
             // Remove link protocols:
-            find: /(=['"])http:(?=\/\/)/gi,
+            find: /(=['"])https?:(?=\/\/)/gi,
             repl: '$1'
           },],
       	src: [	
