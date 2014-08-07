@@ -80,6 +80,7 @@ if(competitionIsClosed()) {
   <script src='js/third-party/tai-placeholder.js'></script>
   <script src="js/utils.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/directives/permit.js"></script>
   <script src="js/directives/alert.js"></script>
   <script src="js/directives/numericOnly.js"></script>
   <script src="js/directives/resizable.js"></script>

@@ -44,6 +44,8 @@ angular.module('App').value('Config', {
 
   Messages: {
 
+    PERMIT: 'NSW Permit No. LTPS/14/05529',
+
     ALERT_FATAL: {
       title: 'D\'OH!',
       message: 'Something went wrong. Give it another crack',

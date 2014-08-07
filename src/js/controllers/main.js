@@ -27,6 +27,7 @@
     this._el  = $element;
 
     // scope props:
+    $scope.permitCopy = Config.permitCopy;
 
     // scope refs:
     $scope.fbModel = this._fbModel = FBModel;
