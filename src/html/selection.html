@@ -72,7 +72,7 @@
       </div>
     </div>
 
-    <div class="lower-content" style="height: {{contentHeight}}px;">
+    <div class="lower-content">
 
       <div class="center-bar" ng-show="!formIsVisible"
            ng-switch="tableIsFull()">
@@ -93,7 +93,7 @@
                  ng-click="clearFilter()"></div>
           </div>
         </div>
-        <div class="friend-list" style="height: {{listHeight}}px;">
+        <div class="friend-list">
           <ul class="table">
             <li class="friend-item table-row" ng-repeat="friend in filteredFriends"
                 ng-click="toggleFriend(friend)" ng-class="{selected: isFriendSelected(friend.id)}">
@@ -110,8 +110,7 @@
       <div id="entry-form"
            ng-cloak
            ng-show="formIsVisible"
-           ng-include="'html/entryForm.html'"
-           style="height: {{contentHeight}}px;"></div>
+           ng-include="'html/entryForm.html'"></div>
 
     </div>
 

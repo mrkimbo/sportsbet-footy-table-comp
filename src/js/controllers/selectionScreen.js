@@ -157,13 +157,13 @@
      */
     _onResize: function() {
 
-      var h = $scope.windowHeight - utils.getElementOffset(this._content).top;
+      /*var h = $scope.windowHeight - utils.getElementOffset(this._content).top;
       if(!this._inputHeight) this._inputHeight = 53;
       if(!this._centerBarHeight) this._centerBarHeight =
         parseInt(window.getComputedStyle(this._centerBar).height);
 
       $scope.contentHeight = h;
-      $scope.listHeight = h - this._inputHeight - this._centerBarHeight;
+      $scope.listHeight = h - this._inputHeight - this._centerBarHeight;*/
     },
 
     /**

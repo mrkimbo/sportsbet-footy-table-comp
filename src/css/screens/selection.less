@@ -101,11 +101,9 @@
 }
 
 .lower-content {
-  position   : relative;
-  width      : 100%;
-  margin     : auto;
-
-  overflow-y : hidden;
+  position : relative;
+  width    : 100%;
+  margin   : auto;
 
   & > * {
     position : relative;
@@ -162,12 +160,9 @@
   }
 
   .friend-list {
-    width                      : 100%;
-    border                     : 0 #C0C0C0 solid;
-    border-top-width           : 1px;
-
-    overflow-y                 : auto;
-    -webkit-overflow-scrolling : touch;
+    width            : 100%;
+    border           : 0 #C0C0C0 solid;
+    border-top-width : 1px;
 
     ul {
       position : relative;;
@@ -327,10 +322,13 @@
     }
 
     .friend-list {
-      height       : 388px;
-      min-height   : 388px;
-      max-height   : 388px;
-      border-width : 1px;
+      height                     : 388px;
+      min-height                 : 388px;
+      max-height                 : 388px;
+      border-width               : 1px;
+
+      overflow-y                 : scroll;
+      -webkit-overflow-scrolling : touch;
     }
 
     .friend-item {
