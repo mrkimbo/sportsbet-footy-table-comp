@@ -1,4 +1,4 @@
-<div id="confirm-screen" ng-controller="ConfirmationScreenController">
+<div id="confirm-screen" ng-controller="ConfirmScreenController">
 
   <div class="container">
     <div class="header">
@@ -17,12 +17,12 @@
   </div>
 
   <div class="footer table">
-    <div class="promo table-cell middle">
+    <div class="promo table-cell middle" ng-click="promoExit()">
       <div class="bg">
         <div class="content"></div>
       </div>
       <div class="cta">
-        <a href="#" class="button">CLICK HERE</a>
+        <a href="#" onclick="return false" class="button">CLICK HERE</a>
       </div>
     </div>
   </div>

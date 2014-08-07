@@ -11,13 +11,16 @@
 
   'use strict';
 
-  var $scope, Config;
+  var $scope, Config, Metrics;
 
-  var EntryForm = function(_$scope, _Config, $element, AppModel, FBModel) {
+  var EntryForm = function(
+    _$scope, _Config, $element, AppModel, FBModel, _Metrics
+    ) {
 
     // globals:
     Config = _Config;
     $scope = _$scope;
+    Metrics = _Metrics;
 
     // class props:
     this._el = $element;
@@ -28,11 +31,13 @@
     // scope props:
     $scope.termsAccept = false;
     $scope.ageAccept = true;
+    $scope.termsUrl = Config.URL.TERMS;
 
     // scope methods:
     $scope.isEntryComplete = angular.bind(this, this.isEntryComplete);
     $scope.submitEntry = angular.bind(this, this.submitEntry);
     $scope.getFormError = angular.bind(this, this.getFormError);
+    $scope.showTerms = angular.bind(this, this.showTerms);
 
     this.init();
   };
@@ -146,6 +151,14 @@
     },
 
     /**
+     * Show terms and conditions and record metric
+     */
+    showTerms: function() {
+      Metrics.trackEvent(Metrics.Event.TERMS_CLICKED);
+      return true;
+    },
+
+    /**
      * Request extended permissions if required and submit entry
      */
     submitEntry: function() {
@@ -193,7 +206,7 @@
 
 
   EntryForm.$inject = [
-    '$scope', 'Config', '$element', 'AppModel', 'FBModel'
+    '$scope', 'Config', '$element', 'AppModel', 'FBModel', 'Metrics'
   ];
   angular.module('App').controller('EntryForm', EntryForm);
 

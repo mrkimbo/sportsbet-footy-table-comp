@@ -13,6 +13,11 @@ angular.module('App').value('Config', {
 
   API: '/api/',
 
+  URL: {
+    TERMS: 'http://www.sportsbet.com.au/blog/sportsbet-offers-promotions-stuff/free-competitions/win-sportsbets-footy-show-table-terms-conditions',
+    PROMO: 'http://ad.doubleclick.net/ddm/clk/283701638;110526924;d'
+  },
+
   ID: {
     test  : '616021898517380',
     live  : '604289759690594',
@@ -73,7 +78,7 @@ angular.module('App').value('Config', {
       state       : 'Where the bloody hell are you? Select your state.',
       phone       : 'We need a real home or mobile number so we can celebrate if you win (no spaces).',
       checkboxes  : 'You must be 18+ and agree to our T&Cs to enter.',
-      like        : 'This competition is exclusive to fans. Like us!',
+      like        : 'Press the like button!',
       default     : 'Please review the highlighted fields.'
     }
 

@@ -19,7 +19,9 @@ angular.module('App').service('Metrics',function(Config){
     FORM_HIDDEN: 'form-hidden',
     FB_PAGE_LIKED: 'fb-page-liked',
     FB_PUBLISH_APPROVED: 'fb-publish-approved',
-    ENTRY_SUBMITTED: 'entry-submitted'
+    ENTRY_SUBMITTED: 'entry-submitted',
+    TERMS_CLICKED: 'terms-clicked',
+    PROMO_CLICKED: 'promo-clicked'
   };
 
   /**
@@ -51,11 +53,7 @@ angular.module('App').service('Metrics',function(Config){
       return;
     }
 
-    log(this + '::trackEvent(' + name + ')');
-
-    // ToDo: Facebook like clicked
-    // ToDo: Entry posted to wall
-
+//    log(this + '::trackEvent(' + name + ')');
     ga('send', 'event', 'click', name);
 
     // log impression //
@@ -63,7 +61,7 @@ angular.module('App').service('Metrics',function(Config){
   };
 
   this.trackError = function(name, isFatal) {
-    log(this + '::trackError(' + name + ',' + isFatal + ')');
+    //log(this + '::trackError(' + name + ',' + isFatal + ')');
 
     ga('send', 'exception', {
       'exDescription': name,

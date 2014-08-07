@@ -42,7 +42,7 @@
         </li>
       </ul>
       <div class="like-gate left">
-        <p ng-if="!fbModel.hasLike">This competition is exclusive to fans. Like us!</p>
+        <p ng-if="!fbModel.hasLike">This draw is exclusive to fans. Like us!</p>
         <div class="fb-like"
              ng-if="!fbModel.hasLike"
              data-href="https://www.facebook.com/sportsbetcomau?rf=119062418113739"
@@ -67,7 +67,7 @@
               <span id="checkbox_terms" class="icon checkbox"
                     ng-model="termsAccept"
                     toggleclass="checked"></span>
-              <p><a href="http://www.sportsbet.com.au/blog/sportsbet-offers-promotions-stuff/free-competitions/win-sportsbets-footy-show-table-terms-conditions"
+              <p><a ng-href="{{termsUrl}}" ng-click="showTerms()"
                     target="_blank">I agree to the boring stuff (T&Cs)</a></p>
             </li>
             <li>

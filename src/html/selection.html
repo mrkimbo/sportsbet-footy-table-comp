@@ -76,7 +76,7 @@
 
       <div class="center-bar" ng-show="!formIsVisible"
            ng-switch="tableIsFull()">
-        <p ng-switch-when="false">Invite 9 of your Facebook friends!</p>
+        <p ng-switch-when="false">Invite nine of your Facebook friends!</p>
         <div ng-switch-when="true" class="continue">
           <a href="#" onclick="return false;" class="button"
              ng-click="showEntryForm($event)">CONTINUE</a>
@@ -87,7 +87,7 @@
         <div class="search-box">
           <div class="field-container">
             <input id="search-input" type="text" ng-model="friendFilter"
-                   placeholder="Search your friends" />
+                   placeholder="Find friends" />
             <div class="icon search"></div>
             <div class="icon clear" ng-style="{opacity: (friendFilter.length > 0 ? 1 : 0)}"
                  ng-click="clearFilter()"></div>
