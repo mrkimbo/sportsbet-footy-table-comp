@@ -12,8 +12,9 @@
 // ---------------------------- IMAGE GENERATION ---------------------------- //
 
 $rootFolder = realpath('./img');
-$cols = array(121,182,243,304,366,428);
-$rows = array(54,122,192);
+$cols = array(226,343,480,615,753,871);
+$rows = array(105,242,384);
+
 $positions = array(
   array($cols[1],$rows[0]),
   array($cols[2],$rows[0]),
@@ -42,7 +43,8 @@ function generateEntryImage($fb_id, $db_id, $params) {
 
   // load template:
   $template = new Imagick();
-  $template->readImage($rootFolder.'/template.jpg');
+  $template->readImage($rootFolder.'/template.png');
+
 
   $friends = explode(',',$params['avatars']);
   if(count($friends) < 10) {
@@ -58,14 +60,13 @@ function generateEntryImage($fb_id, $db_id, $params) {
 
   // Add fb-id and db-id as exif data in image for double-security:
   // * NOT CURRENTLY SAVING CORRECTLY * (may need to look at IPTC tags)
-  $date = (new DateTime())->format('dmY:His');
+  /*$date = (new DateTime())->format('dmY:His');
   $template->setImageProperty(
     'Exif:MakerNote', "$fb_id-$db_id-$date"
   );
   $template->setImageProperty(
     'exif:Author', 'sportsbetcomau'
-  );
-
+  );*/
 
   // Save final image and return path:
   $template->writeImage($filename);
@@ -80,6 +81,7 @@ function addAvatar($template, $url, $x, $y) {
   $img = new Imagick();
   try {
     $img->readImage(rawurldecode($url));
+    $img->resizeImage(104, 104, Imagick::FILTER_UNDEFINED, 0.8);
     $template->compositeImage($img, Imagick::COMPOSITE_DEFAULT, $x, $y);
   } catch(Exception $err) {
     error(5, $err->getMessage());
