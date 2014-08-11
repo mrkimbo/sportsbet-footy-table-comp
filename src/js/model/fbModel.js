@@ -34,6 +34,15 @@
     this.friends = null;
     this.hasLike = null;
     this.canPost = null;
+
+    // Dev friends:
+    /*this.friends = [
+      { id: 0, name: 'test1', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}},
+      { id: 1, name: 'test2', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}},
+      { id: 2, name: 'test3', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}},
+      { id: 3, name: 'test4', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}},
+      { id: 4, name: 'test5', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}}
+    ];*/
   };
 
   FBModel.prototype = {
