@@ -51,7 +51,7 @@ if($live) {
 
   // specify db + fb config:
   $dbConfig = $config['live']['db'];
-  $fbConfig = $config['dev']['fb'];
+  $fbConfig = $config['live']['fb'];
 
 } else {
 

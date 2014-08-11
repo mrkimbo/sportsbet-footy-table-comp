@@ -9,7 +9,7 @@
 
 angular.module('App').value('Config', {
 
-  DEBUG: true,
+  LIVE: true,
 
   API: '/api/',
 
@@ -53,7 +53,7 @@ angular.module('App').value('Config', {
 
     ALERT_FATAL: {
       title: 'D\'OH!',
-      message: 'Something went wrong. Give it another crack',
+      message: 'Something went wrong. Give it another crack.',
       buttonLabel: 'OK'
     },
     ALERT_BROWSER: {
