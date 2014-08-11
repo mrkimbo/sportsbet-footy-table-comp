@@ -90,7 +90,7 @@
      * @param {Object} fbInfo
      */
     applyFBInfo: function(fbInfo) {
-      //log(this + '::applyFBInfo()',fbInfo);
+      log(this + '::applyFBInfo()',fbInfo);
       this.firstName = fbInfo.first_name;
       this.lastName = fbInfo.last_name;
       this.email = fbInfo.email;

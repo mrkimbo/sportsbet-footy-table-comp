@@ -157,7 +157,8 @@
      */
     _showSelectionScreen: function() {
       //log(this + '::showSelectionScreen()');
-      // pre-populate entry form with FB details:
+      // pre-populate entry form with FB details if available:
+      if(!this._fbModel.userInfo) return;
       this._appModel.applyFBInfo(this._fbModel.userInfo);
       this._appModel.viewState = Config.State.Screen.SELECTION;
     },
