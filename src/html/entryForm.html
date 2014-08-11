@@ -25,6 +25,7 @@
           <input name="input_email" type="email" placeholder="Email"
                  required
                  placeholder-class="placeholder"
+                 ng-pattern="/^[a-z0-9._-]+@[a-z0-9.-]+\.[a-z]{2,4}$/i"
                  ng-model="appModel.email" />
         </li>
         <li class="field">
