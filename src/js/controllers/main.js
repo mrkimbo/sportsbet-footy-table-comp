@@ -65,10 +65,12 @@
       this._addListeners();
 
       this._fbModel.init(
-        Config.DEBUG ? Config.ID.test : Config.ID.live
+        Config.LIVE ? Config.ID.live : Config.ID.test
       );
 
-      Metrics.trackPageView(Config.State.Screen.LANDING.replace(/\.?html/gi,''));
+      Metrics.trackPageView(
+        Config.State.Screen.LANDING.replace(/\.?html/gi,'')
+      );
     },
 
     /**
