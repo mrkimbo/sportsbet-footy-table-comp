@@ -1,0 +1,81 @@
+/* ----------------------------------------------------
+   created with http://www.codeandweb.com/texturepacker 
+   ----------------------------------------------------
+   $TexturePacker:SmartUpdate:b25b738c710171f96f5bae6a78c93b24:102ad7cc9456c66c9ad346144b46bc8d:f1ca9f615efd41ee6d583ace452461d3$
+   ----------------------------------------------------
+
+   usage: <span class="{-spritename-} sprite"></span>
+
+   replace {-spritename-} with the sprite you like to use
+*/
+
+.icon {
+  display           : block;
+  overflow          : hidden;
+  background-repeat : no-repeat;
+  background-image  : url(../img/icons.png);
+
+  &.checkbox {
+    width               : 15px;
+    height              : 14px;
+    background-position : -2px -2px;
+
+    &.checked {
+      width               : 15px;
+      height              : 14px;
+      background-position : -19px -2px;
+    }
+  }
+
+  &.clear {
+    width:20px;
+    height:19px;
+    background-position: -36px -2px;
+  }
+
+  &.close {
+    width:22px;
+    height:22px;
+    background-position: -58px -2px;
+  }
+
+  &.radio {
+    width               : 14px;
+    height              : 14px;
+    background-position : -130px -2px;
+
+    &.selected {
+      width               : 14px;
+      height              : 14px;
+      background-position : -146px -2px;
+    }
+  }
+
+  &.remove {
+    width               : 24px;
+    height              : 25px;
+    background-position : -162px -2px;
+  }
+
+  &.search {
+    width               : 16px;
+    height              : 16px;
+    background-position : -188px -2px;
+  }
+}
+
+// desktop version of radio button:
+@media screen and (min-width : 970px ) {
+
+  .icon.radio {
+    width               : 22px;
+    height              : 22px;
+    background-position : -82px -2px;
+
+    &.selected {
+      width               : 22px;
+      height              : 22px;
+      background-position : -106px -2px;
+    }
+  }
+}

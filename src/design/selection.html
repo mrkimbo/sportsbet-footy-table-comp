@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Design Harness</title>
+  <base href="http://10.0.2.2/Stash/FootyTableMicrosite/src/" />
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <link href='http://fonts.googleapis.com/css?family=Roboto:400,900' rel='stylesheet' type='text/css' />
+  <script src="js/third-party/angular.min.js"></script>
+  <link rel="stylesheet" type="text/css" href="css/main.css"/>
+</head>
+<body>
+
+<div id="main">
+  <div id="content">
+
+
+    <div id="selection-screen" ng-controller="SelectionScreenController">
+      <div class="header">
+        <img src="img/selection-title.png" />
+        <p>Invite 9 of your Facebook friends!</p>
+      </div>
+
+      <div class="content center">
+
+        <div id="selections">
+          <div class="table">
+            <div class="table-cell middle">
+              <div class="selection-table">
+                <div class="selection-table-inner">
+                  <div class="row">
+                    <div ng-click="clearSeat(0)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(0)"></div>
+                    </div>
+                    <div ng-click="clearSeat(1)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(1)"></div>
+                    </div>
+                    <div ng-click="clearSeat(2)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(2)"></div>
+                    </div>
+                    <div ng-click="clearSeat(3)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(3)"></div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div>
+                      <img src="img/test-avatar.jpg"/>
+                    </div>
+                    <div class="center-img">
+                      <img src="img/table.jpg" width="280"/>
+                    </div>
+                    <div ng-click="clearSeat(5)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(5)"></div>
+                    </div>
+                  </div>
+                  <div class="row">
+                    <div ng-click="clearSeat(6)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(6)"></div>
+                    </div>
+                    <div ng-click="clearSeat(7)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(7)"></div>
+                    </div>
+                    <div ng-click="clearSeat(8)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(8)"></div>
+                    </div>
+                    <div ng-click="clearSeat(9)">
+                      <img src="img/unselected.png"/>
+                      <div class="icon remove" ng-show="seatTaken(9)"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <a href="#" onclick="return false;" class="button"
+                 ng-class="{disabled: !tableIsFull()}"
+                 ng-show="!formIsVisible"
+                 ng-click="showEntryForm($event)">CONTINUE</a>
+
+            </div>
+          </div>
+        </div>
+
+        <div class="lower-content">
+
+          <div class="center-bar" ng-switch="tableIsFull()">
+            <p ng-switch-when="false">Invite 9 of your Facebook friends!</p>
+            <div ng-switch-when="true" class="continue">
+              <a href="#" onclick="return false;" class="button"
+                 ng-click="showEntryForm($event)">CONTINUE</a>
+            </div>
+          </div>
+
+          <div id="friends" ng-show="friendListIsVisible">
+            <div class="search-box">
+              <div class="field-container" ng-click="focusInput()">
+                <input id="search-input" type="text" ng-model="friendFilter"
+                       placeholder="Search your friends" />
+                <div class="icon search"></div>
+                <div class="icon clear" ng-style="{opacity: (friendFilter.length > 0 ? 1 : 0)}"
+                     ng-click="clearFilter()"></div>
+              </div>
+            </div>
+            <div class="friend-list" style="height: {{friendListHeight}}px;">
+              <ul class="table">
+                <li class="friend-item table-row">
+                  <div>
+                    <div class="icon radio"></div>
+                  </div>
+                  <div class="avatar left"><img src="img/test-avatar.jpg" /></div>
+                  <div class="name left">Test 1</div>
+                </li>
+                <li class="friend-item table-row selected">
+                  <div>
+                    <div class="icon radio selected"></div>
+                  </div>
+                  <div class="avatar left"><img src="img/test-avatar.jpg" /></div>
+                  <div class="name left">Test 2</div>
+                </li>
+                <li class="friend-item table-row">
+                  <div>
+                    <div class="icon radio"></div>
+                  </div>
+                  <div class="avatar left"><img src="img/test-avatar.jpg" /></div>
+                  <div class="name left">Test 3</div>
+                </li>
+                <li class="friend-item table-row">
+                  <div>
+                    <div class="icon radio"></div>
+                  </div>
+                  <div class="avatar left"><img src="img/test-avatar.jpg" /></div>
+                  <div class="name left">Test 4</div>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+
+
+  </div>
+</div>
+
+</body>
+</html>
