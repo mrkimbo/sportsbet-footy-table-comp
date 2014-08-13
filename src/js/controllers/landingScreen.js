@@ -29,6 +29,9 @@
     this._fbModel = FBModel;
     this._enterBtnClicked = false;
 
+    // scope props:
+    $scope.enterBtnImg = 'img/btn-facebook-loading.png';
+
     // scope refs:
     $scope.enterApp = angular.bind(this, this.onEnterBtnClick);
 
@@ -133,7 +136,9 @@
         ready = this._fbModel.state !== Config.State.FB.NOT_SET;
       }
 
-      this._enterBtn.text(ready ? 'GET STARTED' : 'LOADING...');
+      $scope.enterBtnImg = 'img/btn-facebook@.png'
+        .replace('@',ready ? '' : '-loading');
+      log(this + '::updateEnterBtn() - ' + $scope.enterBtnImg);
       this._enterBtn.toggleClass('disabled', !ready);
     },
 
