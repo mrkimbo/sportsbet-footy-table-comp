@@ -178,6 +178,10 @@
             $rootScope.$broadcast(Config.Event.APP_ERROR);
             return;
           }
+          // sort alphabetically:
+          this.friends.sort(function(a, b) {
+            return a.name < b.name ? -1 : 1;
+          });
           break;
 
         case 'perms':
