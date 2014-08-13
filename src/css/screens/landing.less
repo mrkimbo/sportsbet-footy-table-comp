@@ -65,9 +65,16 @@
       }
     }
   }
-  .button {
-    width  : 280px;
-    margin : 0 0 10px 0;
+  .enter-button {
+    position : relative;
+    display  : inline-block;
+    margin   : 0 0 10px 0;
+
+    cursor   : pointer;
+
+    &.disabled {
+      cursor : not-allowed;
+    }
   }
 }
 
