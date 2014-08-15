@@ -5,7 +5,7 @@
  * Time: 16:11
  */
 
-/* global angular, FB, Metrics, log, utils */
+/* global angular, FB, log, utils */
 
 (function() {
 
@@ -34,15 +34,6 @@
     this.friends = null;
     this.hasLike = null;
     this.canPost = null;
-
-    // Dev friends:
-    /*this.friends = [
-      { id: 0, name: 'test1', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}},
-      { id: 1, name: 'test2', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}},
-      { id: 2, name: 'test3', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}},
-      { id: 3, name: 'test4', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}},
-      { id: 4, name: 'test5', picture: { data: {url: 'api/img/dummy_avatar.jpg'}}}
-    ];*/
   };
 
   FBModel.prototype = {
@@ -61,7 +52,6 @@
       FBService.apiSuccessHandler = angular.bind(this, this._onAPIResponse);
 
       FBService.init(this.appId);
-      FBService.getLoginStatus();
     },
 
     /**
@@ -69,12 +59,16 @@
      * @private
      */
     _addFBListeners: function() {
-      var _this = this;
 
       // Handle FB logout events:
       FB.Event.subscribe('auth.logout', function(response) {
         $rootScope.$broadcast(Config.Event.APP_ERROR);
       });
+
+      // Handle FB status change events:
+      FB.Event.subscribe(
+        'auth.statusChange', angular.bind(this, this._onStatusChange)
+      );
 
       // Handle Sportsbet page like/unlike events:
       FB.Event.subscribe('edge.create', angular.bind(this, this._onPageLike));
@@ -117,7 +111,8 @@
     _onStatusChange: function(response) {
       log(this + '::onStatusChange()', response);
 
-      switch(response.status.toLowerCase()) {
+      var status = (response.status || '').toLowerCase();
+      switch(status) {
         case 'connected':
           // if already authorised, then this is a ext permissions request
           // callback
