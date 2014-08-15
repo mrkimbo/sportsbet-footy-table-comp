@@ -5,7 +5,7 @@
  * Time: 11:21
  */
 
-/* global utils, log, angular */
+/* global log, angular */
 
 (function() {
 
@@ -66,8 +66,9 @@
      */
     _getElements: function() {
       // store references to view elements
-      this._enterBtn = angular.element(this._el[0].querySelector('.button'));
-      this._footer = this._el[0].querySelector('.footer');
+      this._enterBtn = angular.element(
+        this._el[0].querySelector('.button')
+      );
     },
 
     /**
@@ -116,30 +117,7 @@
 
       if(this._fbModel.isAuthorised() && this._enterBtnClicked) {
         this._showSelectionScreen();
-      } else {
-        this._updateEnterBtn();
       }
-    },
-
-    /**
-     * Update view elements as per user state:
-     * @param ready
-     * @private
-     */
-    _updateEnterBtn: function() {
-      //log('this.updateEnterBtn()');
-
-      var ready = true;
-      if(this._fbModel.isAuthorised()) {
-        ready = this._fbModel.userInfo !== null;
-      } else {
-        ready = this._fbModel.state !== Config.State.FB.NOT_SET;
-      }
-
-      $scope.enterBtnImg = 'img/btn-facebook@.png'
-        .replace('@',ready ? '' : '-loading');
-      log(this + '::updateEnterBtn() - ' + $scope.enterBtnImg);
-      this._enterBtn.toggleClass('disabled', !ready);
     },
 
     /**
