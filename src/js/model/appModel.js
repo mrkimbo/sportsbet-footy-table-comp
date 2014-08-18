@@ -216,8 +216,10 @@
 
       switch(requestType) {
         case 'save':
-          // entry saved, store image page and show confirmation page:
-          this.entryImagePath = response.data;
+          // entry saved - show confirmation page:
+          if(response.data.hasOwnProperty('post_id')) {
+            Metrics.trackEvent(Metrics.Event.POST_PUBLISHED);
+          }
 
           // hide alert and navigate:
           $rootScope.$broadcast(Config.Event.ALERT_HIDE);

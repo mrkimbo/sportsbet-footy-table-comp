@@ -76,7 +76,8 @@ switch($cmd) {
     }
 
     // just send post without waiting for response:
-    postToWall($filename,$params['tags']);
+    $result = postToWall($filename,$params['tags']);
+    addToOutput('data', $result->asArray());
     break;
 
   default:

@@ -20,6 +20,7 @@ angular.module('App').service('Metrics',function(Config){
     FB_PAGE_LIKED: 'fb-page-liked',
     FB_PUBLISH_APPROVED: 'fb-publish-approved',
     ENTRY_SUBMITTED: 'entry-submitted',
+    POST_PUBLISHED: 'wall-post-published',
     TERMS_CLICKED: 'terms-clicked',
     PROMO_CLICKED: 'promo-clicked'
   };
