@@ -82,9 +82,6 @@ function postToWall($imgPath, $tags) {
     array_push($tags, "{ 'tag_uid': '$tag' }");
   }
 
-  $msg = 'The wolfpack and I could win a table at the Grand Final Footy Show! '.
-         'Visit www.facebook.com/sportsbetcomau to enter the draw.';
-
   // ToDo: Remove privacy property in submission!
   try {
     $request = new FacebookRequest(
@@ -92,10 +89,9 @@ function postToWall($imgPath, $tags) {
       'POST',
       '/me/photos',
       array(
-        'message' => $msg,
-        'source' => new CURLFile($imgPath, 'image/jpg'),
-        'place' => '113208555377897',
-        'tags' => '['.(implode(',', $tags)).']',
+        'source'  => new CURLFile($imgPath, 'image/jpg'),
+        'place'   => '113208555377897',
+        'tags'    => '['.(implode(',', $tags)).']',
         'privacy' => '{ value: "SELF" }'
       )
     );
@@ -104,7 +100,6 @@ function postToWall($imgPath, $tags) {
 
   } catch(Exception $ex) {
     // api call failed:
-    error(0, $ex->getMessage());
     error(0, $ex->getMessage());
   }
 

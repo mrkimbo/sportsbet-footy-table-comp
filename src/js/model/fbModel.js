@@ -156,8 +156,6 @@
         return;
       }
 
-      // ToDo: look into promises for handling multiple info requests
-
       switch(requestType) {
         case 'basic-info':
           this.userInfo = response;
@@ -189,7 +187,7 @@
 
           // capture event if user has accepted post perms when submitting:
           if(this.canPost) {
-            Metrics.trackEvent(Metrics.Event.FB_PUBLISH_APPROVED, 1);
+            Metrics.trackEvent(Metrics.Event.FB_CAN_PUBLISH, 1);
           }
           break;
 

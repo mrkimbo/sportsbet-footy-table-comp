@@ -12,6 +12,13 @@
 
   var $rootScope, $scope, Config, Metrics;
 
+  /**
+   * define class dependencies:
+   */
+  var dependencies = [
+    '$scope', '$rootScope', '$element', 'Config', 'AppModel', 'FBModel',
+    'Metrics'
+  ];
 
   function MainController(
     _$scope, _$rootScope, $element, _Config, AppModel, FBModel, _Metrics
@@ -48,6 +55,7 @@
     init: function() {
       log(this + '::init()');
 
+      // remove init event listener:
       this._unwatchInit();
 
       this._appModel.abortApp = !this._browserIsOK();
@@ -134,10 +142,10 @@
     }
   };
 
-  MainController.$inject = [
-    '$scope', '$rootScope', '$element', 'Config',
-    'AppModel', 'FBModel', 'Metrics'
-  ];
+  /**
+   * Setup dependencies:
+   */
+  MainController.$inject = dependencies;
   angular.module('App').controller('MainController', MainController);
 
 })();
