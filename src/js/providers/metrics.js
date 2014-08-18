@@ -18,7 +18,7 @@ angular.module('App').service('Metrics',function(Config){
     FORM_SHOWN: 'form-shown',
     FORM_HIDDEN: 'form-hidden',
     FB_PAGE_LIKED: 'fb-page-liked',
-    FB_PUBLISH_APPROVED: 'fb-publish-approved',
+    FB_CAN_PUBLISH: 'fb-can-publish',
     ENTRY_SUBMITTED: 'entry-submitted',
     POST_PUBLISHED: 'wall-post-published',
     TERMS_CLICKED: 'terms-clicked',
