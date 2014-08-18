@@ -12,6 +12,7 @@
   'use strict';
 
   var $scope, Config, Metrics;
+  var dependencies = ['$scope', '$element', 'Config', 'Metrics'];
 
   var ConfirmScreenController = function(_$scope, $element, _Config, _Metrics) {
 
@@ -58,7 +59,7 @@
 
   };
 
-  ConfirmScreenController.$inject = ['$scope', '$element', 'Config', 'Metrics'];
+  ConfirmScreenController.$inject = dependencies;
   angular.module('App').controller(
     'ConfirmScreenController', ConfirmScreenController
   );

@@ -12,6 +12,10 @@
   'use strict';
 
   var Config, $timeout, $scope, $rootScope;
+  var dependencies = [
+    '$scope', '$element', '$timeout', 'Config',
+    'FBModel',  'AppModel', '$rootScope'
+  ];
 
   function LandingScreenController(
     _$scope, $element, _$timeout, _Config, FBModel, AppModel, _$rootScope
@@ -156,10 +160,7 @@
 
   };
 
-  LandingScreenController.$inject = [
-    '$scope', '$element', '$timeout', 'Config',
-    'FBModel',  'AppModel', '$rootScope'
-  ];
+  LandingScreenController.$inject = dependencies;
   angular.module('App').controller(
     'LandingScreenController', LandingScreenController
   );

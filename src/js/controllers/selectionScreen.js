@@ -12,6 +12,10 @@
   'use strict';
 
   var $scope, $rootScope, $timeout, $window, Config, Metrics;
+  var dependencies = [
+    '$scope', '$rootScope', '$timeout', '$window', '$element',
+    'Config', 'FBModel', 'AppModel', 'Metrics'
+  ];
 
   function SelectionScreenController(
     _$scope, _$rootScope, _$timeout, _$window, $element,
@@ -319,10 +323,7 @@
   };
 
 
-  SelectionScreenController.$inject = [
-    '$scope', '$rootScope', '$timeout', '$window', '$element',
-    'Config', 'FBModel', 'AppModel', 'Metrics'
-  ];
+  SelectionScreenController.$inject = dependencies;
   angular.module('App').controller(
     'SelectionScreenController', SelectionScreenController
   );

@@ -12,6 +12,9 @@
   'use strict';
 
   var $scope, Config, Metrics;
+  var dependencies = [
+    '$scope', 'Config', '$element', 'AppModel', 'FBModel', 'Metrics'
+  ];
 
   var EntryForm = function(
     _$scope, _Config, $element, AppModel, FBModel, _Metrics
@@ -205,9 +208,7 @@
   };
 
 
-  EntryForm.$inject = [
-    '$scope', 'Config', '$element', 'AppModel', 'FBModel', 'Metrics'
-  ];
+  EntryForm.$inject = dependencies;
   angular.module('App').controller('EntryForm', EntryForm);
 
 })();

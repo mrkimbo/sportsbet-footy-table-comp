@@ -13,7 +13,10 @@
 
   var $rootScope, FBService, APIService, Config, Metrics;
   var basicPermissions    = 'public_profile,email,user_likes,user_friends';
-  var extendedPermissions = 'publish_actions, ';
+  var extendedPermissions = 'publish_actions';
+  var dependencies = [
+    '$rootScope', 'FacebookService', 'APIService', 'Config', 'Metrics'
+  ];
 
   var FBModel = function(
     _$rootScope, _FacebookService, _APIService, _Config, _Metrics
@@ -278,9 +281,7 @@
     return false;
   }
 
-  FBModel.$inject = [
-    '$rootScope', 'FacebookService', 'APIService', 'Config', 'Metrics'
-  ];
+  FBModel.$inject = dependencies;
   angular.module('App').service('FBModel', FBModel);
 
 })();
