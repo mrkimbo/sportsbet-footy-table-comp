@@ -70,7 +70,6 @@ if(competitionIsClosed()) {
   <!--~ CDN Scripts -->
   <!--+<script src="http://cdnjs.cloudflare.com/ajax/libs/gsap/1.10.3/TweenLite.min.js"></script>-->
   <!--+<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
-  <!--~<script src="http://cdnjs.cloudflare.com/ajax/libs/angular-retina/0.3.1/angular-retina.min.js"></script>-->
 
   <!--~ temp local scripts -->
   <script data-remove src="js/third-party/angular-touch.min.js"></script>
