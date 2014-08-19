@@ -11,7 +11,6 @@ require "lib/img.php";
 // -- MAIN --
 $success = false;
 $vars = array();
-$debug = true;
 
 // check competition is still running:
 if(competitionIsClosed()) {
