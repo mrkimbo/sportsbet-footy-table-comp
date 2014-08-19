@@ -47,7 +47,7 @@ if($live) {
   // **** LIVE ****
 
   // allow debug in output:
-  $debug = true;
+  $debug = false;
 
   // specify db + fb config:
   $dbConfig = $config['live']['db'];
