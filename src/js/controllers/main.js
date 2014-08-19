@@ -11,10 +11,6 @@
   'use strict';
 
   var $rootScope, $scope, Config, Metrics;
-
-  /**
-   * define class dependencies:
-   */
   var dependencies = [
     '$scope', '$rootScope', '$element', 'Config', 'AppModel', 'FBModel',
     'Metrics'

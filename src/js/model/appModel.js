@@ -12,6 +12,9 @@
   'use strict';
 
   var APIService, Config, $rootScope, $timeout, Metrics;
+  var dependencies = [
+    '$rootScope', '$timeout', 'APIService', 'Config', 'Metrics'
+  ];
 
   var AppModel = function(
     _$rootScope, _$timeout, _APIService, _Config, _Metrics
@@ -251,9 +254,7 @@
 
   };
 
-  AppModel.$inject = [
-    '$rootScope', '$timeout', 'APIService', 'Config', 'Metrics'
-  ];
+  AppModel.$inject = dependencies;
   angular.module('App').service('AppModel', AppModel);
 
 })();

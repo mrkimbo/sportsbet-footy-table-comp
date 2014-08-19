@@ -43,7 +43,7 @@
      */
     gteIE9: function() {
       if(!this.isIE()) return true;
-      var ver = navigator.userAgent.match(/MSIE ([0-9])/);
+      var ver = navigator.userAgent.match(/MSIE ([0-9]+)/);
       return ver ? parseInt(ver[1]||9) >= 9 : false;
     },
 
