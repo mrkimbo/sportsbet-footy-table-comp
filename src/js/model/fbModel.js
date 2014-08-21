@@ -12,7 +12,7 @@
   'use strict';
 
   var $rootScope, FBService, APIService, Config, Metrics;
-  var basicPermissions    = 'public_profile,email,user_likes,user_friends';
+  var basicPermissions    = 'public_profile,email,user_friends';
   var extendedPermissions = 'publish_actions';
   var dependencies = [
     '$rootScope', 'FacebookService', 'APIService', 'Config', 'Metrics'
@@ -35,7 +35,6 @@
 
     this.userInfo = null;
     this.friends = null;
-    this.hasLike = null;
     this.canPost = null;
   };
 
@@ -73,9 +72,8 @@
         'auth.statusChange', angular.bind(this, this._onStatusChange)
       );
 
-      // Handle Sportsbet page like/unlike events:
+      // Handle Sportsbet page like events:
       FB.Event.subscribe('edge.create', angular.bind(this, this._onPageLike));
-      FB.Event.subscribe('edge.remove', angular.bind(this, this._onPageUnlike));
     },
 
     /**
@@ -88,22 +86,6 @@
       log(this + '::FB:SportsbetPageLiked()');
 
       Metrics.trackEvent(Metrics.Event.FB_PAGE_LIKED, 1);
-
-      this.hasLike = true;
-      $rootScope.$digest();
-    },
-
-    /**
-     * Handle page unlike event
-     * @param {string} href
-     * @private
-     */
-    _onPageUnlike: function(href) {
-      if(href.indexOf('sportsbetcomau') === -1) return;
-      log(this + '::FB:SportsbetPageUnliked()');
-
-      this.hasLike = false;
-      $rootScope.$digest();
     },
 
     /**
@@ -193,10 +175,6 @@
             Metrics.trackEvent(Metrics.Event.FB_CAN_PUBLISH, 1);
           }
           break;
-
-        case 'check-sb-like':
-          this.hasLike = response.data.length >= 1;
-          break;
       }
 
       $rootScope.$broadcast(Config.Event.FB_MODEL_UPDATED, requestType);
@@ -226,7 +204,6 @@
     fetchUserInfo: function() {
       FBService.getProfileImage();
       FBService.getTaggableFriends();
-      FBService.checkSBLike();
       FBService.checkPermissions();
     },
 
