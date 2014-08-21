@@ -49,6 +49,7 @@ angular.module('App').value('Config', {
 
   Messages: {
 
+    GAMBLE: 'Gamble Responsibly',
     PERMIT: 'NSW Permit No. LTPS/14/05529',
 
     ALERT_FATAL: {

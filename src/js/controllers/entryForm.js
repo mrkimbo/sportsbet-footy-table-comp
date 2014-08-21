@@ -127,11 +127,6 @@
       // if user hasn't submitted form, only validate edited fields:
       if(!this._submitted) return '';
 
-      // check like gate:
-      if(!this._fbModel.hasLike) {
-        return Config.Messages.VALIDATION.like;
-      }
-
       // check terms and age checkboxes:
       if(!$scope.termsAccept || !$scope.ageAccept) {
         return Config.Messages.VALIDATION.checkboxes;
@@ -149,8 +144,7 @@
       return $scope.entryForm.$valid &&
         $scope.ageAccept &&
         $scope.termsAccept &&
-        this._appModel.entryComplete() &&
-        this._fbModel.hasLike;
+        this._appModel.entryComplete();
     },
 
     /**

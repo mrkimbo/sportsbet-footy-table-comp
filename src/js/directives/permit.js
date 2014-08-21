@@ -17,12 +17,13 @@
     return {
 
       restrict: 'A',
-      template: '<p class="permit"></p>',
+      template: '<div class="permit"><p>{{gamble}}</p><p>{{permit}}</p></div>',
       replace: true,
 
       link: function(scope, element) {
 
-        element.text(Config.Messages.PERMIT);
+        scope.gamble = Config.Messages.GAMBLE;
+        scope.permit = Config.Messages.PERMIT;
 
       }
 
