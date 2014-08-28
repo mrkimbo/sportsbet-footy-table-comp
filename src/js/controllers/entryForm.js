@@ -75,14 +75,7 @@
      * Add watchers and event listeners
      * @private
      */
-    _addListeners: function() {
-
-      $scope.$on(
-        Config.Event.FB_MODEL_UPDATED,
-        angular.bind(this, this._onFBModelUpdated)
-      );
-
-    },
+    _addListeners: function() {},
 
     /**
      * Validate form fields and show error messages
@@ -166,29 +159,7 @@
       }
 
       log(this + '::submitEntry()');
-
-      // user has already been asked for publish perms if on chrome iOS
-      // so don't ask again.
-      if(this._fbModel.canPost || utils.isChromeIOS()) {
-        this._appModel.save(this._fbModel.canPost);
-      } else {
-        this._fbModel.requestPublishPerms();
-      }
-    },
-
-    /**
-     * Watcher for fbModel.canPost
-     * @param {object} evt
-     * @param {string} type
-     * @private
-     */
-    _onFBModelUpdated: function(evt, type) {
-      //log(this + '::onFBModelUpdated(' + type + ')',arguments);
-      if(type === 'perms') {
-        if(this.isEntryComplete()) {
-          this._appModel.save(this._fbModel.canPost);
-        }
-      }
+      this._appModel.save();
     },
 
     /**

@@ -21,6 +21,7 @@ angular.module('App').service('Metrics',function(Config){
     FB_CAN_PUBLISH: 'fb-can-publish',
     ENTRY_SUBMITTED: 'entry-submitted',
     POST_PUBLISHED: 'wall-post-published',
+    SUBMIT_POST_CLICKED: 'submit-post-clicked',
     TERMS_CLICKED: 'terms-clicked',
     PROMO_CLICKED: 'promo-clicked'
   };

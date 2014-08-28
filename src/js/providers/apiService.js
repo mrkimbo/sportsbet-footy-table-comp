@@ -34,6 +34,15 @@ angular.module('App').service('APIService', function(
   };
 
   /**
+   * Post a generated entry image to users' facebook timeline.
+   * @param {Object} info
+   */
+  this.submitPost = function(info) {
+    log(this + '::save()');
+    this.executeRequest('post', info);
+  };
+
+  /**
    * Check with server that valid session exists
    */
   this.verifySession = function() {

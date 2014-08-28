@@ -71,6 +71,10 @@ angular.module('App').value('Config', {
       title: 'Submitting',
       message: 'Please wait while we enter you in the draw.'
     },
+    ALERT_FB_POST: {
+      title: 'Posting to Facebook',
+      message: 'Please wait while we share your table with your mates.'
+    },
 
     VALIDATION: {
       first_name  : 'We need your real first name. No 1337 speak, symbols or nicknames.',

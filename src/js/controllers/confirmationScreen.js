@@ -5,16 +5,20 @@
  * Time: 11:23
  */
 
-/* global log, angular, TweenLite, Quad */
+/* global angular, utils, log */
 
 (function() {
 
   'use strict';
 
   var $scope, Config, Metrics;
-  var dependencies = ['$scope', '$element', 'Config', 'Metrics'];
+  var dependencies = [
+    '$scope', '$element', 'Config', 'AppModel', 'FBModel', 'Metrics'
+  ];
 
-  var ConfirmScreenController = function(_$scope, $element, _Config, _Metrics) {
+  var ConfirmScreenController = function(
+    _$scope, $element, _Config, AppModel, FBModel, _Metrics
+    ) {
 
     // No functionality required
     // globals:
@@ -24,11 +28,13 @@
 
     // class props:
     this._el = $element;
+    this._appModel = AppModel;
+    this._fbModel = FBModel;
 
     // scope props:
 
     // scope methods:
-    $scope.promoExit = angular.bind(this, this.promoExit);
+    $scope.postToFacebook = angular.bind(this, this.postToFacebook);
 
     this.init();
   };
@@ -39,14 +45,47 @@
 
     _getElements: function() {},
 
-    _addListeners: function() {},
+    /**
+     * Add watchers and event listeners
+     * @private
+     */
+    _addListeners: function() {
+
+      $scope.$on(
+        Config.Event.FB_MODEL_UPDATED,
+        angular.bind(this, this._onFBModelUpdated)
+      );
+
+    },
 
     /**
-     * Trigger promo exit and record metric
+     * Check for perms and submit request to generate image and post
+     * to FB timeline.
      */
-    promoExit: function() {
-      Metrics.trackEvent(Metrics.Event.PROMO_CLICKED);
-      window.open(Config.URL.PROMO);
+    postToFacebook: function() {
+      // user has already been asked for publish perms if on chrome iOS
+      // so don't ask again.
+      if(this._fbModel.canPost || utils.isChromeIOS()) {
+        this._appModel.postToFacebook();
+      } else {
+        this._fbModel.requestPublishPerms();
+      }
+    },
+
+    /**
+     * Watcher for fbModel.canPost
+     * Submits postToFacebook request
+     * @param {object} evt
+     * @param {string} type
+     * @private
+     */
+    _onFBModelUpdated: function(evt, type) {
+      log(this + '::onFBModelUpdated(' + type + ')',arguments);
+      if(type === 'perms') {
+        if(this.isEntryComplete()) {
+          this._appModel.postToFacebook();
+        }
+      }
     },
 
     /**

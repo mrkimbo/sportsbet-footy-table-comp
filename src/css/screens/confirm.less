@@ -6,7 +6,7 @@
     width            : 100%;
     height           : 100%;
 
-    padding-bottom   : 15px;
+    padding-bottom   : 5px;
     background-image : url(../img/curtains-small.jpg);
   }
 
@@ -30,32 +30,69 @@
   .title-img {
     position : relative;
     margin   : auto;
-    padding  : 5px 0 10px 0;
+    padding  : 3px 0;
 
     img {
-      width   : 76%;
+      width   : 90%;
       display : block;
       margin  : auto;
     }
   }
 
-  .message {
-    margin : 0 20px 0 20px;
-  }
+  .avatars {
+    width  : 320px;
+    margin : auto auto 7px auto;
 
-  p {
-    font-size     : 12px;
-    margin-bottom : 6px;
-
-    &:nth-child(2) {
-      width : 185px;
+    li {
+      display   : inline-block;
+      padding   : 5px;
+      font-size : 0;
     }
   }
 
-  .permit p {
-    font-size     : 10px;
-    color         : #A0A0A0;
-    margin-bottom : 0px;
+  .share-content {
+    height      : 95px;
+    margin      : auto auto 5px auto;
+    padding     : 0 40px;
+
+    line-height : 20px;
+
+    > * > * {
+      width : 250px;
+    }
+  }
+
+  .share-cta {
+
+    p {
+      font-size     : 18px;
+      margin-bottom : 10px;
+    }
+
+  }
+
+  .message {
+    margin : 0 20px 0 20px;
+
+    p {
+      font-size     : 12px;
+      margin-bottom : 0px;
+      line-height   : 15px;
+
+      &:nth-child(2) {
+        width : 185px;
+      }
+    }
+  }
+
+  .permit {
+    margin-top : 5px;
+
+    p {
+      font-size     : 10px;
+      color         : #A0A0A0;
+      margin-bottom : 0px;
+    }
   }
 
   .footer {
@@ -65,94 +102,6 @@
     bottom   : 0;
   }
 
-  .promo {
-    position : relative;
-    cursor   : pointer;
-
-    .bg {
-      position   : relative;
-      height     : 90px;
-      padding    : 12px 19px;
-
-      background : url(../img/promo-bg.jpg) center left no-repeat;
-    }
-
-    .content {
-      position            : relative;
-      width               : 250px;
-      height              : 53px;
-      padding             : 10px 0;
-      margin              : auto;
-      background-color    : rgba(20, 40, 65, 0.85);
-      background-image    : url(../img/promo-message-mobile.png);
-      background-position : center center;
-      background-repeat   : no-repeat;
-
-      img {
-        display : block;
-        margin  : auto;
-      }
-    }
-
-    .msg {
-      display          : none;
-      position         : relative;
-      width            : 276px;
-      height           : 32px;
-      bottom           : 7px;
-
-      margin           : auto;
-      background-image : url(../img/promo-message-desktop2.png);
-    }
-
-    .disclaimer {
-      position       : absolute;
-      width          : 100%;
-      font-size      : 8px;
-      color          : #0B0B0C;
-      margin         : 0;
-      bottom         : 64px;
-      font-weight    : bold;
-      letter-spacing : -0.3px;
-    }
-
-    .cta {
-      position    : relative;
-      max-width   : 564px;
-      height      : 55px;
-
-      clear       : both;
-      margin      : auto;
-      padding-top : 10px;
-
-      .gradient(#0054A0, #29A3DC, #0054A0);
-
-      .logo {
-        display  : none;
-        position : relative;
-        width    : 125px;
-        margin   : auto auto 10px auto;
-      }
-
-    }
-
-    .button {
-      width   : 150px;
-      height  : 44px;
-      padding : 7px 18px;
-      bottom  : 4px;
-    }
-
-    .conditions {
-      position  : absolute;
-      width     : auto;
-      bottom    : 3px;
-      right     : 5px;
-
-      margin    : 0;
-      font-size : 7px;
-    }
-  }
 }
 
 // break-points:
@@ -220,61 +169,27 @@
       height : 570px;
     }
 
-    .footer {
-      position : absolute;
-    }
-
-    .promo {
-      font-size : 0;
-
-      & > * {
-        display        : inline-block;
-        vertical-align : top;
-      }
-
-      .bg {
-        padding-top : 14px;
-      }
-
-      .content {
-        width            : 520px;
-        height           : 34px;
-        background-image : url(../img/promo-message-desktop.png);
-      }
-
-      .msg {
-        display : block;
-      }
-
-      .cta {
-        width       : 164px;
-        height      : 90px;
-        padding-top : 9px;
-
-        .gradient(#0054A0, #29A3DC, #0054A0);
-
-        .logo {
-          display : block;
-        }
-      }
-
-      .button {
-        width     : 125px;
-        height    : 33px;
-        padding   : 2px 18px;
-
-        font-size : 19px;
-      }
-
-      .disclaimer {
-        right : 102px;
-      }
-      .conditions {
-        bottom : 39px;
-        right  : -21px;
-
-        .rotation(-90deg);
+    .avatars, .share-content {
+      width : auto;
+      > * > * {
+        width : auto;
       }
     }
+
+    .avatars {
+      margin-bottom : 50px;
+    }
+    .share-content {
+      margin-bottom : 30px;
+    }
+
+    .share-cta p {
+      margin-bottom : 20px;
+    }
+
+    .message p {
+      line-height : normal;
+    }
+
   }
 }
