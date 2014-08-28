@@ -31,7 +31,7 @@ $positions = array(
 /**
  * Load and composite facebook avatars onto template image and save
  */
-function generateEntryImage($fb_id, $db_id, $params) {
+function generateEntryImage($fb_id, $params) {
   global $rootFolder, $positions;
 
   if (extension_loaded('imagick') !== TRUE) {
@@ -58,17 +58,6 @@ function generateEntryImage($fb_id, $db_id, $params) {
     addAvatar($template, $friend, $pos[0], $pos[1]);
   }
 
-  // Add fb-id and db-id as exif data in image for double-security:
-  // * NOT CURRENTLY SAVING CORRECTLY * (may need to look at IPTC tags)
-  /*$date = (new DateTime())->format('dmY:His');
-  $template->setImageProperty(
-    'Exif:MakerNote', "$fb_id-$db_id-$date"
-  );
-  $template->setImageProperty(
-    'exif:Author', 'sportsbetcomau'
-  );*/
-
-  // Save final image and return path:
   $template->writeImage($filename);
   return $filename;
 }

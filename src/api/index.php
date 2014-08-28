@@ -64,9 +64,7 @@ switch($cmd) {
     // --------- ONLY EXECUTES IF USER HAS POST PERMS --------- //
 
     // Generate image:
-    $db_id = getEntryId();
-    debug('entryId',$db_id);
-    $filename = generateEntryImage($fb_id, $db_id, $params);
+    $filename = generateEntryImage($fb_id, $params);
     $success = !is_null($filename);
 
     // if errors generated from image generation quit here:
