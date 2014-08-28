@@ -34,11 +34,13 @@ addToOutput('action', $cmd);
 
 switch($cmd) {
 
+  /* -- SESSION VALIDATION -- */
   case 'verify':
     // nothing to do here - just making sure our fbSession is valid
     $success = true;
     break;
 
+  /* -- SAVE COMPETITION ENTRY -- */
   case 'save':
     $vars = array(
       "first_name" => FILTER_SANITIZE_SPECIAL_CHARS,
@@ -46,27 +48,24 @@ switch($cmd) {
       "phone" => FILTER_SANITIZE_SPECIAL_CHARS,
       "state" => FILTER_SANITIZE_SPECIAL_CHARS,
       "email" => FILTER_SANITIZE_EMAIL,
-      "selections" => FILTER_SANITIZE_SPECIAL_CHARS,
-      "avatars" => FILTER_UNSAFE_RAW,
-      "canPost" => FILTER_UNSAFE_RAW,
-      "tags" => FILTER_UNSAFE_RAW
+      "selections" => FILTER_SANITIZE_SPECIAL_CHARS
     );
     $params = getParams($vars);
 
     // Add to DB:
     $success = insertEntry($fb_id, $params);
+    break;
 
-    // if errors generated from insert/update or no post perms, quit here:
-    if(hasErrors() || $params['canPost'] != '1') {
-      writeResponse($success);
-    }
-
-    // --------- ONLY EXECUTES IF USER HAS POST PERMS --------- //
+  /* -- GENERATE IMAGE AND POST TO FACEBOOK -- */
+  case 'post':
+    $vars = array(
+      "avatars" => FILTER_UNSAFE_RAW,
+      "tags" => FILTER_UNSAFE_RAW
+    );
+    $params = getParams($vars);
 
     // Generate image:
-    $db_id = getEntryId();
-    debug('entryId',$db_id);
-    $filename = generateEntryImage($fb_id, $db_id, $params);
+    $filename = generateEntryImage($fb_id, $params);
     $success = !is_null($filename);
 
     // if errors generated from image generation quit here:
@@ -74,11 +73,13 @@ switch($cmd) {
       writeResponse($success);
     }
 
-    // just send post without waiting for response:
+    // send post:
     $result = postToWall($filename,$params['tags']);
     addToOutput('data', $result->asArray());
+    $success = true;
     break;
 
+  /* -- CATCH UNKNOWN COMMANDS -- */
   default:
     error(4, 'Unrecognised command');
     $success = false;

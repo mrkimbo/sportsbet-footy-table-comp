@@ -37,10 +37,7 @@ $config = array(
 
 // Detect environment and set appropriate configs:
 $live = php_sapi_name() === 'cli' ||
- (
-   isset($_SERVER['HTTP_HOST']) &&
-   preg_match('/footyshowtable/', $_SERVER['HTTP_HOST']) === 1
- );
+  substr(realpath('./'), 0, 15) === "/home/footys14/";
 
 if($live) {
 

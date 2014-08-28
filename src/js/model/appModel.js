@@ -31,6 +31,7 @@
 
     this.viewState = Config.State.Screen.LANDING;
     this.accessToken = null;
+    this.fbPostComplete = false;
 
     // Form data:
     this.firstName = '';
@@ -114,18 +115,15 @@
 
     /**
      * Save entry to DB.
-     * @param canPost
      */
-    save: function(canPost) {
+    save: function() {
 
       Metrics.trackEvent(Metrics.Event.ENTRY_SUBMITTED, 1);
 
       // Create entry data:
-      var names = [], images = [], tags = [];
+      var names = [];
       angular.forEach(this.selections, function(friend) {
         names.push(friend.name);
-        images.push(friend.img);
-        if(friend.id) tags.push(friend.id);
       });
       var data = {
         first_name: this.firstName,
@@ -133,10 +131,7 @@
         email: this.email,
         state: this.state,
         phone: this.phone.replace(/[^0-9]/g, ''),
-        selections: names.join(','),
-        avatars: images.join(','),
-        tags: tags.join(','),
-        canPost: canPost ? '1' : '0'
+        selections: names.join(',')
       };
 
       // Show user alert to confirm submission initiated:
@@ -146,9 +141,39 @@
         state: 'loader'
       });
 
-      log(this + '::save()', data, tags);
+      log(this + '::save()', data);
 
       APIService.save(data);
+    },
+
+    /**
+     * Post to users' FB timeline.
+     */
+    postToFacebook: function() {
+
+      Metrics.trackEvent(Metrics.Event.SUBMIT_POST_CLICKED, 1);
+
+      // Create entry data:
+      var images = [], tags = [];
+      angular.forEach(this.selections, function(friend) {
+        images.push(friend.img);
+        if(friend.id) tags.push(friend.id);
+      });
+      var data = {
+        avatars: images.join(','),
+        tags: tags.join(',')
+      };
+
+      // Show user alert to confirm post submission initiated:
+      $rootScope.$broadcast(Config.Event.ALERT_SHOW, {
+        title: Config.Messages.ALERT_FB_POST.title,
+        message: Config.Messages.ALERT_FB_POST.message,
+        state: 'loader'
+      });
+
+      log(this + '::postToFacebook()', data);
+
+      APIService.submitPost(data);
     },
 
     /**
@@ -219,14 +244,15 @@
 
       switch(requestType) {
         case 'save':
-          // entry saved - show confirmation page:
-          if(response.data.hasOwnProperty('post_id')) {
-            Metrics.trackEvent(Metrics.Event.POST_PUBLISHED);
-          }
-
-          // hide alert and navigate:
+          // entry saved - hide alert and navigate to confirmation screen:
           $rootScope.$broadcast(Config.Event.ALERT_HIDE);
           this.viewState = Config.State.Screen.CONFIRMATION;
+          break;
+
+        case 'post':
+          $rootScope.$broadcast(Config.Event.ALERT_HIDE);
+          this.fbPostComplete = true;
+          Metrics.trackEvent(Metrics.Event.POST_PUBLISHED);
           break;
       }
     },
