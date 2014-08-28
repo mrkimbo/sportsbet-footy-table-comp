@@ -41,7 +41,10 @@
 
   ConfirmScreenController.prototype = {
 
-    init: function() {},
+    init: function() {
+      this._getElements();
+      this._addListeners();
+    },
 
     _getElements: function() {},
 
@@ -80,11 +83,10 @@
      * @private
      */
     _onFBModelUpdated: function(evt, type) {
-      log(this + '::onFBModelUpdated(' + type + ')',arguments);
+      log(this + '::onFBModelUpdated(' + type + ')');
+      // perms has been updated in the model - continue posting to fb:
       if(type === 'perms') {
-        if(this.isEntryComplete()) {
-          this._appModel.postToFacebook();
-        }
+        this._appModel.postToFacebook();
       }
     },
 
