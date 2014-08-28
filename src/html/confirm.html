@@ -8,26 +8,29 @@
     <div class="title-img">
       <img src="img/confirm-title.png"/>
     </div>
+    <div class="avatars">
+      <ul>
+        <li ng-repeat="item in appModel.selections">
+          <img ng-src="{{item.img}}" />
+        </li>
+      </ul>
+    </div>
+    <div class="share-content table" ng-switch="appModel.fbPostComplete">
+      <div class="share-cta table-cell middle" ng-switch-when="false">
+        <p>Tell your mates by sharing your table to Facebook.</p>
+        <a href="#" onclick="return false" ng-click="postToFacebook()">
+          <img src="img/share-btn.png" />
+        </a>
+      </div>
+      <div class="share-confirm table-cell middle" ng-switch-when="true">
+        <p>Your mates have been notified.<br/>Good luck!</p>
+      </div>
+    </div>
     <div class="message">
       <p>You can replace your existing table with a new one between now and 12:00pm AEST on 17/09/14.</p>
       <p>This competition will be drawn at 10am AEST on 18/09/14.</p>
       <p>The winner will be contacted by phone and email.</p>
       <p permit></p>
-    </div>
-  </div>
-
-  <div class="footer table">
-    <div class="promo table-cell" ng-click="promoExit()">
-      <div class="bg">
-        <div class="content"></div>
-        <div class="msg"></div>
-      </div>
-      <p class="disclaimer">*Maximum Free Bet is $250. Free Bet ex VIC & NSW. Conditions apply. Gamble responsibly.</p>
-      <div class="cta">
-        <img class="logo" src="img/sb-logo-rgb.svg" width="125" />
-        <a href="#" onclick="return false" class="button">BET NOW</a>
-        <p class="conditions">*Conditions apply</p>
-      </div>
     </div>
   </div>
 
