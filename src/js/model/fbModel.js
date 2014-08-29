@@ -37,8 +37,11 @@
     this.friends = null;
     this.canPost = null;
 
-    // DEV
-    // this.friends = Config.getDummyFriends(500);
+    if(!Config.LIVE) {
+      this.state = Config.State.FB.APP_AUTH;
+      this.userInfo = Config.getDummyProfile();
+      this.friends = Config.getDummyFriends(500);
+    }
   };
 
   FBModel.prototype = {

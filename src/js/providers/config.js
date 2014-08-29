@@ -80,9 +80,9 @@ angular.module('App').value('Config', {
     VALIDATION: {
       first_name  : 'We need your real first name. No 1337 speak, symbols or nicknames.',
       last_name   : 'We need your real last name. No 1337 speak, symbols or nicknames.',
-      email       : 'We need a real email address so we can celebrate if you win.',
+      email       : 'We need your email so we can contact you if you win',
       state       : 'Where the bloody hell are you? Select your state.',
-      phone       : 'We need a real home or mobile number so we can celebrate if you win (no spaces).',
+      phone       : 'We need a landline/mobile so we can contact you if you win (incl. area code)',
       checkboxes  : 'You must be 18+ and agree to our T&Cs to enter.',
       like        : 'Press the like button!',
       default     : 'Please review the highlighted fields.'
@@ -93,6 +93,7 @@ angular.module('App').value('Config', {
   /**
    * Generate test friends using fakerJS
    * @param {number} count
+   * @return {Array}
    */
   getDummyFriends: function(count) {
     'use strict';
@@ -111,6 +112,28 @@ angular.module('App').value('Config', {
       });
     }
     return arr;
+  },
+
+  /**
+   * Generate test fb profile
+   * @return {Object}
+   */
+  getDummyProfile: function() {
+    'use strict';
+    return {
+      id: '10152173754811090',
+      first_name: 'Dummy',
+      gender: 'male',
+      last_name: 'McFakename',
+      link: 'https://www.facebook.com/app_scoped_user_id/10152173754811090/',
+      locale: 'en_GB',
+      name: 'Dummy McFakename',
+      timezone: 10,
+      updated_time: new Date().toISOString(),
+      verified: true,
+      profileImg: 'img/test-avatar.jpg',
+      email: 'test@email.com'
+    };
   }
 
 });

@@ -91,8 +91,7 @@ function postToWall($imgPath, $tags) {
       array(
         'source'  => new CURLFile($imgPath, 'image/jpg'),
         'place'   => '113208555377897',
-        'tags'    => '['.(implode(',', $tags)).']',
-        'privacy' => '{ value: "SELF" }'
+        'tags'    => '['.(implode(',', $tags)).']'
       )
     );
     $response = $request->execute();
