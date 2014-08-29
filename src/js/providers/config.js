@@ -80,9 +80,9 @@ angular.module('App').value('Config', {
     VALIDATION: {
       first_name  : 'We need your real first name. No 1337 speak, symbols or nicknames.',
       last_name   : 'We need your real last name. No 1337 speak, symbols or nicknames.',
-      email       : 'We need a real email address so we can celebrate if you win.',
+      email       : 'We need your email so we can contact you if you win',
       state       : 'Where the bloody hell are you? Select your state.',
-      phone       : 'We need a real home or mobile number so we can celebrate if you win (no spaces).',
+      phone       : 'We need a landline/mobile so we can contact you if you win (incl. area code)',
       checkboxes  : 'You must be 18+ and agree to our T&Cs to enter.',
       like        : 'Press the like button!',
       default     : 'Please review the highlighted fields.'
