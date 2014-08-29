@@ -137,7 +137,7 @@
      * @private
      */
     _onAPIResponse: function(requestType, response) {
-      log(this + '::onAPIResponse(' + requestType + ')');
+      log(this + '::onAPIResponse(' + requestType + ')', response);
 
       if(!response || angular.isDefined(response.error)) {
         this._onAPIError.apply(this, arguments);

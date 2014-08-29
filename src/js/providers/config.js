@@ -64,7 +64,8 @@ angular.module('App').value('Config', {
     },
     ALERT_SELECTIONS: {
       title: 'Too many invites',
-      message: 'Two\'s company, three\'s a crowd,<br/> ten\'s a table!<br/>Remove someone to add another.',
+      message: 'Two\'s company, three\'s a crowd,<br/> ten\'s a table!<br/>' +
+        'Remove someone to add another.',
       buttonLabel: 'OK'
     },
     ALERT_SUBMIT: {
