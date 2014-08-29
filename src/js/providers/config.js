@@ -121,16 +121,18 @@ angular.module('App').value('Config', {
   getDummyProfile: function() {
     'use strict';
     return {
-      'id': '10152173754811090',
-      'first_name': 'Dummy',
-      'gender': 'male',
-      'last_name': 'McFakename',
-      'link': 'https://www.facebook.com/app_scoped_user_id/10152173754811090/',
-      'locale': 'en_GB',
-      'name': 'Dummy McFakename',
-      'timezone': 10,
-      'updated_time': new Date().toISOString(),
-      'verified': true
+      id: '10152173754811090',
+      first_name: 'Dummy',
+      gender: 'male',
+      last_name: 'McFakename',
+      link: 'https://www.facebook.com/app_scoped_user_id/10152173754811090/',
+      locale: 'en_GB',
+      name: 'Dummy McFakename',
+      timezone: 10,
+      updated_time: new Date().toISOString(),
+      verified: true,
+      profileImg: 'img/test-avatar.jpg',
+      email: 'test@email.com'
     };
   }
 

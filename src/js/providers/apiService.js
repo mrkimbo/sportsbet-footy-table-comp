@@ -58,6 +58,11 @@ angular.module('App').service('APIService', function(
   this.executeRequest = function(type, data) {
     log(this + '::executeRequest(' + type + ')');
 
+    if(!Config.LIVE) {
+      _onAPISuccess.call(this, type, { success: true });
+      return;
+    }
+
     $http(createPayload(type, this.auth, data))
       .success(angular.bind(this, _onAPISuccess, type))
       .error(angular.bind(this, _onAPIError, type));
