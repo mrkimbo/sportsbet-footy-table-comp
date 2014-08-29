@@ -36,6 +36,9 @@
     this.userInfo = null;
     this.friends = null;
     this.canPost = null;
+
+    // DEV
+    // this.friends = Config.getDummyFriends(500);
   };
 
   FBModel.prototype = {

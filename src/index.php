@@ -74,6 +74,7 @@ if(competitionIsClosed()) {
   <!--~ temp local scripts -->
   <script data-remove src="js/third-party/angular-touch.min.js"></script>
   <script data-remove src="js/third-party/TweenLite.min.js"></script>
+  <script data-remove src="../node_modules/faker/faker.js"></script>
 
   <!-- build:js({.tmp,src}) js/main.min.js -->
   <script src='js/third-party/tai-placeholder.js'></script>
