@@ -85,7 +85,7 @@
     _onFBModelUpdated: function(evt, type) {
       log(this + '::onFBModelUpdated(' + type + ')');
       // perms has been updated in the model - continue posting to fb:
-      if(type === 'perms') {
+      if(type === 'perms' && this._fbModel.canPost) {
         this._appModel.postToFacebook();
       }
     },
