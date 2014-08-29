@@ -36,6 +36,9 @@
     this.userInfo = null;
     this.friends = null;
     this.canPost = null;
+
+    // DEV
+    // this.friends = Config.getDummyFriends(500);
   };
 
   FBModel.prototype = {
@@ -134,7 +137,7 @@
      * @private
      */
     _onAPIResponse: function(requestType, response) {
-      log(this + '::onAPIResponse(' + requestType + ')');
+      log(this + '::onAPIResponse(' + requestType + ')', response);
 
       if(!response || angular.isDefined(response.error)) {
         this._onAPIError.apply(this, arguments);

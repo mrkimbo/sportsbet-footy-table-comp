@@ -5,7 +5,7 @@
  * Time: 12:18 PM
  */
 
-/* global angular */
+/* global angular, faker */
 
 angular.module('App').value('Config', {
 
@@ -64,7 +64,8 @@ angular.module('App').value('Config', {
     },
     ALERT_SELECTIONS: {
       title: 'Too many invites',
-      message: 'Two\'s company, three\'s a crowd,<br/> ten\'s a table!<br/>Remove someone to add another.',
+      message: 'Two\'s company, three\'s a crowd,<br/> ten\'s a table!<br/>' +
+        'Remove someone to add another.',
       buttonLabel: 'OK'
     },
     ALERT_SUBMIT: {
@@ -87,6 +88,29 @@ angular.module('App').value('Config', {
       default     : 'Please review the highlighted fields.'
     }
 
+  },
+
+  /**
+   * Generate test friends using fakerJS
+   * @param {number} count
+   */
+  getDummyFriends: function(count) {
+    'use strict';
+    var arr = [];
+    if(!window.hasOwnProperty('faker')) return arr;
+    while(arr.length < count) {
+      arr.push({
+        'id': faker.Image.avatar() + '' + faker.random.number(),
+        'name': faker.Name.firstName() + ' ' + faker.Name.lastName(),
+        'picture': {
+          'data': {
+            'is_silhouette': false,
+            'url': faker.Image.avatar()
+          }
+        }
+      });
+    }
+    return arr;
   }
 
 });
