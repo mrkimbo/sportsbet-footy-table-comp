@@ -44,6 +44,9 @@
     init: function() {
       this._getElements();
       this._addListeners();
+
+      var reveal = angular.element(document.querySelector('#reveal')).scope();
+      setTimeout(reveal.hide);
     },
 
     _getElements: function() {},

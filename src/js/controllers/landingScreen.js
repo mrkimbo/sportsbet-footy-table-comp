@@ -62,6 +62,9 @@
       if(this._fbModel.state !== Config.State.FB.NOT_SET) {
         this._onFBModelUpdated();
       }
+
+      angular.element(document.querySelector('#reveal'))
+        .scope().hide();
     },
 
     /**

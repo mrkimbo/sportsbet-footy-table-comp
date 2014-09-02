@@ -65,6 +65,7 @@ if(competitionIsClosed()) {
     <div resizable id="content" ng-include="getCurrentScreen()"></div>
   </div>
 
+  <div reveal></div>
   <div alert></div>
 
   <!--~ CDN Scripts -->
@@ -82,6 +83,7 @@ if(competitionIsClosed()) {
   <script src="js/app.js"></script>
   <script src="js/directives/permit.js"></script>
   <script src="js/directives/alert.js"></script>
+  <script src="js/directives/reveal.js"></script>
   <script src="js/directives/numericOnly.js"></script>
   <script src="js/directives/resizable.js"></script>
   <script src="js/directives/toggleclass.js"></script>
