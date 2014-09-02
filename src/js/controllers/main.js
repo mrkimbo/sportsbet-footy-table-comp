@@ -31,6 +31,8 @@
 
     // scope props:
     $scope.permitCopy = Config.permitCopy;
+    $scope.name = 'MainScreen';
+    $rootScope.API = {};
 
     // scope refs:
     $scope.fbModel = this._fbModel = FBModel;
@@ -47,8 +49,9 @@
 
     /**
      * Initialise class
+     * Executed when first view is loaded.
      */
-    init: function() {
+    init: function(evt) {
       log(this + '::init()');
 
       // remove init event listener:
@@ -120,10 +123,8 @@
         Metrics.trackPageView(nval.replace(/\.?html/gi,''));
 
         // show reveal overlay:
-        //log('MainController::onViewStateChanged() - show reveal');
-        angular.element(document.querySelector('#reveal')).scope().show();
+        $scope.API.reveal.show();
       });
-
     },
 
     /**

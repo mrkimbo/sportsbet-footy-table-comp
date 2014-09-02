@@ -36,6 +36,7 @@
     this._fbModel = FBModel;
 
     // scope props:
+    $scope.name = 'SelectionScreen';
     $scope.friendFilter = '';
     $scope.filteredFriends = [];
     $scope.friendListHeight = 0;
@@ -78,8 +79,8 @@
         this._appModel.verifySession();
       }
 
-      var reveal = angular.element(document.querySelector('#reveal')).scope();
-      setTimeout(reveal.hide);
+      // hide reveal overlay:
+      $scope.API.reveal.hide();
     },
 
     /**

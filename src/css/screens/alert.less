@@ -29,16 +29,21 @@
 
     background-color : #001B3A;
 
+    & > img {
+      display       : none;
+      width         : 115px;
+      margin-bottom : 11px;
+    }
+
     &.img {
       height : 338px;
       .message {
         width : 175px;
       }
-    }
 
-    & > img {
-      width         : 115px;
-      margin-bottom : 11px;
+      img {
+        display : inline;
+      }
     }
   }
 }

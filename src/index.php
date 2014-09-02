@@ -23,7 +23,7 @@ if(competitionIsClosed()) {
   <script type="text/javascript" src="https://connect.facebook.net/en_US/sdk.js"></script>
   <!--~ AngularJS included in head so it can manage element visibility during page-load/initial setup -->
   <!--+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.20/angular.min.js"></script>-->
-  <script data-remove src="js/third-party/angular.min.js"></script>
+  <script data-remove src="js/third-party/angular.js"></script>
   <link href='http://fonts.googleapis.com/css?family=Roboto:400,900' rel='stylesheet' type='text/css' />
   <!-- build:css css/main.min.css -->
   <link rel="stylesheet" type="text/css" href="css/main.css" />
@@ -65,7 +65,7 @@ if(competitionIsClosed()) {
     <div resizable id="content" ng-include="getCurrentScreen()"></div>
   </div>
 
-  <div reveal></div>
+  <div reveal api="API"></div>
   <div alert></div>
 
   <!--~ CDN Scripts -->
@@ -73,7 +73,7 @@ if(competitionIsClosed()) {
   <!--+<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
 
   <!--~ temp local scripts -->
-  <script data-remove src="js/third-party/angular-touch.min.js"></script>
+  <script data-remove src="js/third-party/angular-touch.js"></script>
   <script data-remove src="js/third-party/TweenLite.min.js"></script>
   <script data-remove src="../node_modules/faker/faker.js"></script>
 
@@ -81,12 +81,6 @@ if(competitionIsClosed()) {
   <script src='js/third-party/tai-placeholder.js'></script>
   <script src="js/utils.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/directives/permit.js"></script>
-  <script src="js/directives/alert.js"></script>
-  <script src="js/directives/reveal.js"></script>
-  <script src="js/directives/numericOnly.js"></script>
-  <script src="js/directives/resizable.js"></script>
-  <script src="js/directives/toggleclass.js"></script>
   <script src="js/controllers/main.js"></script>
   <script src="js/controllers/landingScreen.js"></script>
   <script src="js/controllers/selectionScreen.js"></script>
@@ -98,6 +92,12 @@ if(competitionIsClosed()) {
   <script src="js/providers/apiService.js"></script>
   <script src="js/providers/config.js"></script>
   <script src="js/providers/metrics.js"></script>
+  <script src="js/directives/permit.js"></script>
+  <script src="js/directives/alert.js"></script>
+  <script src="js/directives/reveal.js"></script>
+  <script src="js/directives/numericOnly.js"></script>
+  <script src="js/directives/resizable.js"></script>
+  <script src="js/directives/toggleclass.js"></script>
   <!-- endbuild -->
 
 </body>

@@ -5,7 +5,7 @@
  * Time: 12:22
  */
 
-/* global angular, log */
+/* global angular, log, utils, TweenLite, Quad */
 
 (function() {
 
@@ -20,30 +20,34 @@
       replace: true,
       priority: -1000, // low priority so initialises last
       link: function(scope, element) {
-        scope.isVisible = false;
-        scope.onButtonClick = function() {
 
-          scope.isVisible = false;
-          switch (scope.action) {
-            case 'reload':
-              window.location.reload();
-              break;
+        element.toggleClass('ng-hide', true);
+        element.css('opacity', 0);
 
-            case 'upgrade':
-              window.location = 'http://www.browsehappy.com';
-              break;
-          }
-        };
+        scope.name = 'Alert';
+
       },
 
-      controller: function($scope, $element, $sce, $rootScope) {
+      controller: function($scope, $element, $sce) {
 
         var msgBox = angular.element($element[0].querySelector('.msg-box'));
+        var anim = null;
 
         // set up scope properties/event listeners
         $scope.$on(Config.Event.ALERT_SHOW, show);
         $scope.$on(Config.Event.ALERT_HIDE, hide);
-        $scope.hasImage = hasImage();
+        $scope.onButtonClick = onButtonClick;
+
+        /**
+         * Reset animation
+         */
+        function reset() {
+          if(anim) {
+            anim.kill();
+            anim = null;
+          }
+        }
+
 
         /**
          * Show the alert
@@ -53,7 +57,6 @@
         function show(evt, data) {
           log('Alert::show()', data);
 
-          $scope.isVisible = true;
           $scope.title = data.title;
           $scope.message = $sce.trustAsHtml(data.message);
           $scope.buttonLabel = data.buttonLabel || 'OK';
@@ -61,10 +64,19 @@
           $scope.action = data.action;
           $scope.image = data.image;
 
-          // ensure alert is visible:
+          // alert is shown at top of page, so make sure page is
+          // scrolled to top:
           $window.scrollTo(0,0);
 
           msgBox.toggleClass('img', angular.isDefined(data.image));
+          $element.toggleClass('ng-hide', false);
+          reset();
+          anim = TweenLite.to($element[0], 0.2, {
+            opacity: 1,
+            ease: Quad.easeOut,
+            onUpdate: utils.applyCSS,
+            onComplete: reset
+          });
         }
 
         /**
@@ -72,19 +84,37 @@
          */
         function hide() {
           log('Alert::hide()');
-          $scope.isVisible = false;
+
           delete $scope.title;
           delete $scope.message;
           delete $scope.action;
           delete $scope.image;
+
+          reset();
+          anim = TweenLite.to($element[0], 0.2, {
+            opacity: 0,
+            ease: Quad.easeOut,
+            onUpdate: utils.applyCSS,
+            onComplete: function() {
+              $element.toggleClass('ng-hide', true);
+              reset();
+            }
+          });
         }
 
-        /**
-         * Check if image is required
-         * @return {boolean}
-         */
-        function hasImage() {
-          return angular.isDefined($scope.image);
+        function onButtonClick(evt) {
+
+          switch ($scope.action) {
+            case 'reload':
+              window.location.reload();
+              break;
+
+            case 'upgrade':
+              window.location = 'http://www.browsehappy.com';
+              break;
+          }
+
+          hide();
         }
 
       }

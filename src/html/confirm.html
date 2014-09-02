@@ -2,7 +2,9 @@
 
   <div class="container">
     <div class="header">
-      <img src="img/sb-logo.png" />
+      <a href="http://record.sportsbetaffiliates.com.au/_ptqm7yxHajChJjIwNC_yVWNd7ZgqdRLk/1/betting/australian-rules/afl?CMP=POM|SBT|SOC">
+        <img src="img/sb-logo.png" />
+      </a>
       <img src="img/footyshow-logo.png" />
     </div>
     <div class="title-img">
@@ -11,7 +13,7 @@
     <div class="avatars">
       <ul>
         <li ng-repeat="item in appModel.selections">
-          <img ng-src="{{item.img}}" />
+          <img ng-src="{{item.img}}" title="{{item.name}}"/>
         </li>
       </ul>
     </div>

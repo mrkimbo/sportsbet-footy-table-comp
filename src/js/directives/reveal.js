@@ -18,6 +18,9 @@
       restrict  : 'A',
       template  : '<div id="reveal"></div>',
       replace   : true,
+      scope     : {
+        api: '='
+      },
 
       controller: function($scope, $element) {
 
@@ -33,12 +36,7 @@
           $element.toggleClass('ng-hide', false);
         }
 
-        $scope.show = function() {
-          reset();
-        };
-
-        $scope.hide = function() {
-
+        function hide() {
           reset();
           anim = TweenLite.to(el, 0.4, {
             opacity     : 0,
@@ -47,11 +45,16 @@
             onComplete  : function() {
               el.removeAttribute('style');
               $element.toggleClass('ng-hide', true);
+              anim = null;
             }
           });
+        }
 
+        // add methods to exposed API:
+        $scope.api.reveal = {
+          show: reset,
+          hide: hide
         };
-
       }
 
     };

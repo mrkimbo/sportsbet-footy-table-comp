@@ -19,6 +19,7 @@
       restrict: 'A',
       template: '<div class="permit"><p>{{gamble}}</p><p>{{permit}}</p></div>',
       replace: true,
+      scope: {},
 
       link: function(scope, element) {
 

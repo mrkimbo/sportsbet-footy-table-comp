@@ -52,16 +52,14 @@ h3 {
     height : 80px;
 
     img {
+      width          : 32%;
+      max-width      : 140px;
       vertical-align : bottom;
+    }
 
-      &:first-child {
-        width     : 41%;
-        max-width : 152px;
-      }
-      &:last-child {
-        width     : 32%;
-        max-width : 140px;
-      }
+    a img {
+      width     : 41%;
+      max-width : 152px;
     }
   }
 
@@ -78,14 +76,16 @@ h3 {
   }
 
   .curtains {
-    position    : absolute;
+    position       : absolute;
 
-    height      : 427px;
-    top         : 0;
-    left        : 50%;
+    height         : 427px;
+    top            : 0;
+    left           : 50%;
 
-    width       : 860px;
-    margin-left : -425px;
+    width          : 860px;
+    margin-left    : -425px;
+
+    pointer-events : none;
 
     img {
       position : absolute;
