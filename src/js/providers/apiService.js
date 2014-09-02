@@ -59,7 +59,10 @@ angular.module('App').service('APIService', function(
     log(this + '::executeRequest(' + type + ')');
 
     if(!Config.LIVE) {
-      _onAPISuccess.call(this, type, { success: true });
+      var _this = this;
+      setTimeout(function() {
+        _onAPISuccess.call(_this, type, { success: true });
+      }, 500);
       return;
     }
 
