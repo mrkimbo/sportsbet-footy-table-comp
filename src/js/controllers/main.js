@@ -118,7 +118,12 @@
       $scope.$watch('appModel.viewState', function(nval, oval) {
         if(oval === nval) return;
         Metrics.trackPageView(nval.replace(/\.?html/gi,''));
+
+        // show reveal overlay:
+        //log('MainController::onViewStateChanged() - show reveal');
+        angular.element(document.querySelector('#reveal')).scope().show();
       });
+
     },
 
     /**

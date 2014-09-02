@@ -77,6 +77,9 @@
         this._fbModel.fetchUserInfo();
         this._appModel.verifySession();
       }
+
+      var reveal = angular.element(document.querySelector('#reveal')).scope();
+      setTimeout(reveal.hide);
     },
 
     /**
