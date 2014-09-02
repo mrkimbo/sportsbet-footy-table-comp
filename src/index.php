@@ -81,12 +81,6 @@ if(competitionIsClosed()) {
   <script src='js/third-party/tai-placeholder.js'></script>
   <script src="js/utils.js"></script>
   <script src="js/app.js"></script>
-  <script src="js/directives/permit.js"></script>
-  <script src="js/directives/alert.js"></script>
-  <script src="js/directives/reveal.js"></script>
-  <script src="js/directives/numericOnly.js"></script>
-  <script src="js/directives/resizable.js"></script>
-  <script src="js/directives/toggleclass.js"></script>
   <script src="js/controllers/main.js"></script>
   <script src="js/controllers/landingScreen.js"></script>
   <script src="js/controllers/selectionScreen.js"></script>
@@ -98,6 +92,12 @@ if(competitionIsClosed()) {
   <script src="js/providers/apiService.js"></script>
   <script src="js/providers/config.js"></script>
   <script src="js/providers/metrics.js"></script>
+  <script src="js/directives/permit.js"></script>
+  <script src="js/directives/alert.js"></script>
+  <script src="js/directives/reveal.js"></script>
+  <script src="js/directives/numericOnly.js"></script>
+  <script src="js/directives/resizable.js"></script>
+  <script src="js/directives/toggleclass.js"></script>
   <!-- endbuild -->
 
 </body>
