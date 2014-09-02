@@ -31,11 +31,23 @@
       controller: function($scope, $element, $sce) {
 
         var msgBox = angular.element($element[0].querySelector('.msg-box'));
+        var anim = null;
 
         // set up scope properties/event listeners
         $scope.$on(Config.Event.ALERT_SHOW, show);
         $scope.$on(Config.Event.ALERT_HIDE, hide);
         $scope.onButtonClick = onButtonClick;
+
+        /**
+         * Reset animation
+         */
+        function reset() {
+          if(anim) {
+            anim.kill();
+            anim = null;
+          }
+        }
+
 
         /**
          * Show the alert
@@ -58,13 +70,12 @@
 
           msgBox.toggleClass('img', angular.isDefined(data.image));
           $element.toggleClass('ng-hide', false);
-          TweenLite.to($element[0], 0.2, {
+          reset();
+          anim = TweenLite.to($element[0], 0.2, {
             opacity: 1,
             ease: Quad.easeOut,
             onUpdate: utils.applyCSS,
-            onComplete: function() {
-
-            }
+            onComplete: reset
           });
         }
 
@@ -79,12 +90,14 @@
           delete $scope.action;
           delete $scope.image;
 
-          TweenLite.to($element[0], 0.2, {
+          reset();
+          anim = TweenLite.to($element[0], 0.2, {
             opacity: 0,
             ease: Quad.easeOut,
             onUpdate: utils.applyCSS,
             onComplete: function() {
               $element.toggleClass('ng-hide', true);
+              reset();
             }
           });
         }

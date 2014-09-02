@@ -45,6 +45,7 @@
             onComplete  : function() {
               el.removeAttribute('style');
               $element.toggleClass('ng-hide', true);
+              anim = null;
             }
           });
         }
