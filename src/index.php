@@ -23,7 +23,7 @@ if(competitionIsClosed()) {
   <script type="text/javascript" src="https://connect.facebook.net/en_US/sdk.js"></script>
   <!--~ AngularJS included in head so it can manage element visibility during page-load/initial setup -->
   <!--+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.2.20/angular.min.js"></script>-->
-  <script data-remove src="js/third-party/angular.min.js"></script>
+  <script data-remove src="js/third-party/angular.js"></script>
   <link href='http://fonts.googleapis.com/css?family=Roboto:400,900' rel='stylesheet' type='text/css' />
   <!-- build:css css/main.min.css -->
   <link rel="stylesheet" type="text/css" href="css/main.css" />
@@ -73,7 +73,7 @@ if(competitionIsClosed()) {
   <!--+<script src="http://cdnjs.cloudflare.com/ajax/libs/angular.js/1.2.20/angular-touch.min.js"></script>-->
 
   <!--~ temp local scripts -->
-  <script data-remove src="js/third-party/angular-touch.min.js"></script>
+  <script data-remove src="js/third-party/angular-touch.js"></script>
   <script data-remove src="js/third-party/TweenLite.min.js"></script>
   <script data-remove src="../node_modules/faker/faker.js"></script>
 
