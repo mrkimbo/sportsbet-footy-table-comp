@@ -32,6 +32,7 @@
     // scope props:
     $scope.permitCopy = Config.permitCopy;
     $scope.name = 'MainScreen';
+    $rootScope.API = {};
 
     // scope refs:
     $scope.fbModel = this._fbModel = FBModel;
@@ -51,7 +52,7 @@
      * Executed when first view is loaded.
      */
     init: function(evt) {
-      log(this + '::init()', evt.revealControl);
+      log(this + '::init()');
 
       // remove init event listener:
       this._unwatchInit();
@@ -122,8 +123,7 @@
         Metrics.trackPageView(nval.replace(/\.?html/gi,''));
 
         // show reveal overlay:
-        //log('MainController::onViewStateChanged() - show reveal');
-        $scope.reveal.show();
+        $scope.API.reveal.show();
       });
     },
 

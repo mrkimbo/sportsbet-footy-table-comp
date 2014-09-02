@@ -11,8 +11,6 @@
 
   'use strict';
 
-  var _control;
-
   angular.module('App').directive('reveal', function() {
 
     return {
@@ -20,6 +18,9 @@
       restrict  : 'A',
       template  : '<div id="reveal"></div>',
       replace   : true,
+      scope     : {
+        api: '='
+      },
 
       controller: function($scope, $element) {
 
@@ -48,12 +49,11 @@
           });
         }
 
-        // expose methods to global:
-        $scope.reveal = {
+        // add methods to exposed API:
+        $scope.api.reveal = {
           show: reset,
           hide: hide
         };
-
       }
 
     };

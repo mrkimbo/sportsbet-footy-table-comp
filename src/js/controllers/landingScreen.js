@@ -65,7 +65,7 @@
       }
 
       // hide reveal overlay:
-      $scope.reveal.hide();
+      $scope.API.reveal.hide();
     },
 
     /**

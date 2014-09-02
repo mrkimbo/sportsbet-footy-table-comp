@@ -65,7 +65,7 @@ if(competitionIsClosed()) {
     <div resizable id="content" ng-include="getCurrentScreen()"></div>
   </div>
 
-  <div reveal></div>
+  <div reveal api="API"></div>
   <div alert></div>
 
   <!--~ CDN Scripts -->
