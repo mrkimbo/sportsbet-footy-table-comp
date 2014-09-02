@@ -35,6 +35,7 @@
 
     // scope props:
     $scope.enterBtnImg = 'img/btn-facebook-loading.png';
+    $scope.name = 'LandingScreen';
 
     // scope refs:
     $scope.enterApp = angular.bind(this, this.onEnterBtnClick);
@@ -63,8 +64,8 @@
         this._onFBModelUpdated();
       }
 
-      angular.element(document.querySelector('#reveal'))
-        .scope().hide();
+      // hide reveal overlay:
+      $scope.reveal.hide();
     },
 
     /**

@@ -31,6 +31,7 @@
 
     // scope props:
     $scope.permitCopy = Config.permitCopy;
+    $scope.name = 'MainScreen';
 
     // scope refs:
     $scope.fbModel = this._fbModel = FBModel;
@@ -47,9 +48,10 @@
 
     /**
      * Initialise class
+     * Executed when first view is loaded.
      */
-    init: function() {
-      log(this + '::init()');
+    init: function(evt) {
+      log(this + '::init()', evt.revealControl);
 
       // remove init event listener:
       this._unwatchInit();
@@ -121,9 +123,8 @@
 
         // show reveal overlay:
         //log('MainController::onViewStateChanged() - show reveal');
-        angular.element(document.querySelector('#reveal')).scope().show();
+        $scope.reveal.show();
       });
-
     },
 
     /**

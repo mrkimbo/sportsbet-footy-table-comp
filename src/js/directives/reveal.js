@@ -11,6 +11,8 @@
 
   'use strict';
 
+  var _control;
+
   angular.module('App').directive('reveal', function() {
 
     return {
@@ -33,12 +35,7 @@
           $element.toggleClass('ng-hide', false);
         }
 
-        $scope.show = function() {
-          reset();
-        };
-
-        $scope.hide = function() {
-
+        function hide() {
           reset();
           anim = TweenLite.to(el, 0.4, {
             opacity     : 0,
@@ -49,7 +46,12 @@
               $element.toggleClass('ng-hide', true);
             }
           });
+        }
 
+        // expose methods to global:
+        $scope.reveal = {
+          show: reset,
+          hide: hide
         };
 
       }
