@@ -3,7 +3,8 @@
 // SITE CONFIG:
 $config = array(
 
-  'close_date' => '2014-09-17 12:00:00',
+  // random future date:
+  'close_date' => '2020-01-01 12:00:00',
 
   // live config:
   'live' => array(
