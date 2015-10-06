@@ -1,4 +1,4 @@
-SportsBet FootyTable Competition - Install/Run Instructions
+SportsBet FootyTable Competition - An early Angular project
 =====================================================
 
 ##Installation:
